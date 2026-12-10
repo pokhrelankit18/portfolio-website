@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js')</script>
-  <title>Aakha: Walking Guidance for Blind Users | Ankit Pokhrel</title>
-  <meta name="description" content="Turns a phone camera into short spoken cues for blind and low-vision walkers, with no LLM anywhere in the safety loop." />
+  <title>Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users | Ankit Pokhrel</title>
+  <meta name="description" content="An Android app and FastAPI server that turn a phone camera feed into short spoken cues using object detection, tracking and depth estimation. No LLM is involved in the safety path." />
   <link rel="canonical" href="https://www.pokhrelankit.com.np/projects/aakha.html" />
   <meta name="author" content="Ankit Pokhrel" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -13,17 +13,17 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.pokhrelankit.com.np/projects/aakha.html" />
-  <meta property="og:title" content="Aakha: Walking Guidance for Blind Users | Ankit Pokhrel" />
-  <meta property="og:description" content="Turns a phone camera into short spoken cues for blind and low-vision walkers, with no LLM anywhere in the safety loop." />
+  <meta property="og:title" content="Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users | Ankit Pokhrel" />
+  <meta property="og:description" content="An Android app and FastAPI server that turn a phone camera feed into short spoken cues using object detection, tracking and depth estimation. No LLM is involved in the safety path." />
   <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/projects/aakha/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Aakha: Walking Guidance for Blind Users" />
+  <meta property="og:image:alt" content="Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users" />
   <meta property="og:site_name" content="Ankit Pokhrel" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Aakha: Walking Guidance for Blind Users | Ankit Pokhrel" />
-  <meta name="twitter:description" content="Turns a phone camera into short spoken cues for blind and low-vision walkers, with no LLM anywhere in the safety loop." />
+  <meta name="twitter:title" content="Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users | Ankit Pokhrel" />
+  <meta name="twitter:description" content="An Android app and FastAPI server that turn a phone camera feed into short spoken cues using object detection, tracking and depth estimation. No LLM is involved in the safety path." />
   <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/projects/aakha/og.jpg" />
   <meta name="twitter:site" content="@_pokhrelankit" />
   <meta name="twitter:creator" content="@_pokhrelankit" />
@@ -36,7 +36,7 @@
         "@type": "WebPage",
         "@id": "https://www.pokhrelankit.com.np/projects/aakha.html#webpage",
         "url": "https://www.pokhrelankit.com.np/projects/aakha.html",
-        "name": "Aakha: Walking Guidance for Blind Users | Ankit Pokhrel",
+        "name": "Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users | Ankit Pokhrel",
         "isPartOf": {
           "@id": "https://www.pokhrelankit.com.np/#website"
         },
@@ -47,8 +47,8 @@
       {
         "@type": "SoftwareSourceCode",
         "@id": "https://www.pokhrelankit.com.np/projects/aakha.html#work",
-        "name": "Aakha: Walking Guidance for Blind Users",
-        "description": "Turns a phone camera into short spoken cues for blind and low-vision walkers, with no LLM anywhere in the safety loop.",
+        "name": "Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users",
+        "description": "An Android app and FastAPI server that turn a phone camera feed into short spoken cues using object detection, tracking and depth estimation. No LLM is involved in the safety path.",
         "url": "https://www.pokhrelankit.com.np/projects/aakha.html",
         "image": "https://www.pokhrelankit.com.np/assets/projects/aakha/og.jpg",
         "dateCreated": "2026",
@@ -76,7 +76,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Aakha: Walking Guidance for Blind Users",
+            "name": "Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users",
             "item": "https://www.pokhrelankit.com.np/projects/aakha.html"
           }
         ]
@@ -88,7 +88,8 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -99,8 +100,9 @@
       <a href="../" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
       <div class="nav-links">
         <a href="../">home</a>
-        <a href="../projects.html" class="active">projects</a>
         <a href="../about.html">about</a>
+        <a href="../projects.html" class="active">projects</a>
+        <a href="../writing.html">writing</a>
         <a href="../gallery.html">gallery</a>
         <a href="../contact.html">contact</a>
       </div>
@@ -111,8 +113,9 @@
   </nav>
   <div class="nav-mobile" id="nav-mobile">
     <a href="../">home</a>
-    <a href="../projects.html" class="active">projects</a>
     <a href="../about.html">about</a>
+    <a href="../projects.html" class="active">projects</a>
+    <a href="../writing.html">writing</a>
     <a href="../gallery.html">gallery</a>
     <a href="../contact.html">contact</a>
   </div>
@@ -120,9 +123,9 @@
   <main id="main" class="cs article">
     <a class="art-back" href="../projects.html">← all projects</a>
     <header class="art-head">
-      <div class="art-kicker">hackathon · assistive computer vision</div>
-      <h1>Aakha: Walking Guidance for Blind Users</h1>
-      <p class="art-sub">Turns a phone camera into short spoken cues for blind and low-vision walkers, with no LLM anywhere in the safety loop.</p>
+      <div class="art-kicker">hackathon · team of 3</div>
+      <h1>Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users</h1>
+      <p class="art-sub">An Android app and FastAPI server that turn a phone camera feed into short spoken cues using object detection, tracking and depth estimation. No LLM is involved in the safety path.</p>
       <div class="byline">
         <img src="../assets/profile.webp" width="44" height="44" alt="" />
         <div>
@@ -134,7 +137,7 @@
 
     <figure class="cs-hero cs-hero-pair">
       <div class="cs-pair"><video class="cs-video is-portrait" src="../assets/projects/aakha/zebra-crossing.mp4" poster="../assets/projects/aakha/zebra-crossing-poster.webp" muted loop playsinline preload="none" controls data-autoplay></video><video class="cs-video is-portrait" src="../assets/projects/aakha/car-ahead.mp4" poster="../assets/projects/aakha/car-ahead-poster.webp" muted loop playsinline preload="none" controls data-autoplay></video></div>
-      <figcaption>Real street footage through the pipeline. Cyan is the walking corridor, yellow marks zebra stripes, and the top-left text is the cue it speaks.</figcaption>
+      <figcaption>Street footage run through the pipeline. Cyan marks the walking corridor, yellow the zebra crossing, and the text at the top left is the spoken cue.</figcaption>
     </figure>
 
     <article class="art-body">
@@ -149,7 +152,7 @@
           <li><b>One voice.</b> Every part of the system posts to one priority queue, and exactly one consumer speaks, so cues never talk over each other. A soft beep means the path ahead is clear.</li>
           <li><b>Hold to talk:</b> offline Vosk speech recognition handles "read this" (on-device OCR), "what am I holding" and "repeat that".</li>
         </ul>
-        <h2>Designed to be used without sight</h2>
+        <h2>Using it without sight</h2>
         <p>The whole phone screen is one button: tap to start or pause, hold to speak. There are no menus to find. Critical cues jump the queue but never cut off a sentence already playing, which can delay them a second or two, so every cue is kept short.</p>
     </article>
 
@@ -163,8 +166,8 @@
 
     <div class="art-more" role="navigation" aria-label="more case studies">
       <div class="art-more-label">More from Ankit</div>
-      <a href="english-nepali-translation.html"><span>previous</span>English to Nepali Translation, From Scratch</a>
-      <a href="voice-bridge.html"><span>next</span>Voice Bridge: Calls Without a Language Barrier</a>
+      <a href="nanosql.html"><span>previous</span>nanoSQL: A Text-to-SQL Language Model Built from Scratch</a>
+      <a href="voice-bridge.html"><span>next</span>Voice Bridge: Video Calls with Live Translated Captions</a>
     </div>
   </main>
 

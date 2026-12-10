@@ -20,8 +20,8 @@ const { CASE_STUDIES, MORE_PROJECTS, ARCHIVE, HOME_FEATURED, WRITING } = loadDat
 );
 
 const GROUPS = [
-  ['research', 'Research', 'Papers, theses and capstones, with the numbers behind them.'],
-  ['builds', 'Builds', 'Things I built because the problem was worth solving.'],
+  ['research', 'Research', 'Papers, the major project and capstone work.'],
+  ['builds', 'Builds', 'Apps and models, built alone or in small teams.'],
   ['work', 'Work', 'Client work at Layman AI.'],
 ];
 
@@ -49,7 +49,7 @@ const sizeAttrs = (slug, file) => {
 /* ---------------------------------------------------------------- shared page shell */
 
 const nav = (prefix, active) => {
-  const pages = [['home', './'], ['projects', 'projects.html'], ['about', 'about.html'], ['gallery', 'gallery.html'], ['contact', 'contact.html']];
+  const pages = [['home', './'], ['about', 'about.html'], ['projects', 'projects.html'], ['writing', 'writing.html'], ['gallery', 'gallery.html'], ['contact', 'contact.html']];
   const links = pages
     .map(([name, href]) => `<a href="${prefix}${href === './' && prefix ? '' : href}"${name === active ? ' class="active"' : ''}>${name}</a>`)
     .join('\n        ');
@@ -116,7 +116,8 @@ ${JSON.stringify(jsonld, null, 2).replace(/^/gm, '  ')}
   <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="stylesheet" href="${prefix}style.css" />
 </head>
 <body>
@@ -431,19 +432,66 @@ const featured = HOME_FEATURED.map(slug => {
   if (!c) throw new Error(`HOME_FEATURED: unknown slug ${slug}`);
   return row(c, './', '          ', false);
 }).join('\n');
-const writing = WRITING.map(w => {
-  const img = join(root, 'assets/writing', w.img);
-  if (!existsSync(img)) throw new Error(`WRITING: missing assets/writing/${w.img}`);
-  const [iw, ih] = webpSize(img);
-  return `          <article class="post">
-            <div class="post-media"><img src="./assets/writing/${w.img}" width="${iw}" height="${ih}" alt="" loading="lazy" decoding="async" /></div>
+const tagTint = t => TAG_TINTS[[...t].reduce((n, c) => n + c.charCodeAt(0), 0) % TAG_TINTS.length];
+const tagList = tags => (tags || []).map(t => `<span class="tag tag-${tagTint(t)}">${esc(t)}</span>`).join("");
+const TAG_TINTS = ['lav', 'mint', 'sun', 'sky'];
+
+/* home: the three newest posts as text cards */
+const writing = WRITING.slice(0, 3).map(w => `          <article class="post">
             <div class="post-body">
               <div class="post-date">${esc(w.date)} · medium</div>
               <h3 class="post-title"><a href="${w.href}" target="_blank" rel="noopener">${esc(w.title)}</a></h3>
               <p>${esc(w.desc)}</p>
+              <div class="post-tags">${tagList(w.tags)}</div>
             </div>
-          </article>`;
-}).join('\n');
+          </article>`).join('\n');
+
+/* writing.html: every post, newest first, with its cover */
+const postRow = w => {
+  const img = join(root, 'assets/writing', w.img);
+  if (!existsSync(img)) throw new Error(`WRITING: missing assets/writing/${w.img}`);
+  const [iw, ih] = webpSize(img);
+  return `        <article class="wpost">
+          <div class="wpost-media"><img src="./assets/writing/${w.img}" width="${iw}" height="${ih}" alt="" loading="lazy" decoding="async" /></div>
+          <div class="wpost-body">
+            <div class="post-date">${esc(w.date)} · medium</div>
+            <h2 class="wpost-title"><a href="${w.href}" target="_blank" rel="noopener">${esc(w.title)}</a></h2>
+            <p>${esc(w.desc)}</p>
+            <div class="post-tags">${tagList(w.tags)}<span class="wpost-cta">Read on Medium <span aria-hidden="true">↗</span></span></div>
+          </div>
+        </article>`;
+};
+writeFileSync(join(root, 'writing.html'), shell({
+  title: 'Writing | Ankit Pokhrel',
+  desc: 'Articles by Ankit Pokhrel on Medium about language models, computer vision and machine learning.',
+  url: `${SITE}/writing.html`,
+  ogImage: `${SITE}/assets/og-card.jpg`,
+  ogAlt: 'Ankit Pokhrel',
+  prefix: './',
+  active: 'writing',
+  jsonld: {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Writing',
+    url: `${SITE}/writing.html`,
+    author: { '@type': 'Person', name: 'Ankit Pokhrel', url: `${SITE}/` },
+    hasPart: WRITING.map(w => ({ '@type': 'BlogPosting', headline: w.title, url: w.href, description: w.desc })),
+  },
+  main: `  <main id="main">
+    <div class="page-head">
+      <div class="crumb"><b>~/ankit</b> $ ls ./writing</div>
+      <h1>Writing.</h1>
+      <p>Notes on what I'm learning and building, mostly about language models and computer vision. Everything is on <a href="https://medium.com/@pokhrelankit" target="_blank" rel="noopener">Medium</a>.</p>
+    </div>
+    <section class="section">
+      <div class="sec-head"><h2>All posts</h2><div class="sec-line"></div><span class="sec-note">${WRITING.length} articles</span></div>
+      <div class="wpost-list">
+${WRITING.map(postRow).join('\n')}
+      </div>
+    </section>
+  </main>`,
+}));
+
 let home = readFileSync(indexPath, 'utf8');
 home = replaceBetween(home, 'featured', featured);
 home = replaceBetween(home, 'writing', writing);
@@ -451,7 +499,7 @@ writeFileSync(indexPath, home);
 
 const today = new Date().toISOString().slice(0, 10);
 const pages = [
-  ['', '1.0', 'weekly'], ['projects.html', '0.9', 'monthly'],
+  ['', '1.0', 'weekly'], ['projects.html', '0.9', 'monthly'], ['writing.html', '0.8', 'monthly'],
   ...ordered.map(c => [`projects/${c.slug}.html`, '0.8', 'monthly']),
   ['about.html', '0.8', 'monthly'], ['gallery.html', '0.6', 'monthly'], ['contact.html', '0.6', 'yearly'],
 ];

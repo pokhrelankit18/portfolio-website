@@ -56,54 +56,60 @@
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "Catching Attacks in Named Data Networking",
+            "name": "Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis",
             "url": "https://www.pokhrelankit.com.np/projects/ndn-anomaly-detection.html"
           },
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "MIDAS: When a Road Sign Hijacks the Model",
+            "name": "MIDAS: Multimodal Injection Detection via Attention and State Analysis",
             "url": "https://www.pokhrelankit.com.np/projects/midas.html"
           },
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "SPYDER: One Photo, Hours of Footage",
+            "name": "SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video",
             "url": "https://www.pokhrelankit.com.np/projects/spyder.html"
           },
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "English to Nepali Translation, From Scratch",
+            "name": "English-Nepali Neural Machine Translation",
             "url": "https://www.pokhrelankit.com.np/projects/english-nepali-translation.html"
           },
           {
             "@type": "ListItem",
             "position": 5,
-            "name": "Aakha: Walking Guidance for Blind Users",
-            "url": "https://www.pokhrelankit.com.np/projects/aakha.html"
+            "name": "nanoSQL: A Text-to-SQL Language Model Built from Scratch",
+            "url": "https://www.pokhrelankit.com.np/projects/nanosql.html"
           },
           {
             "@type": "ListItem",
             "position": 6,
-            "name": "Voice Bridge: Calls Without a Language Barrier",
-            "url": "https://www.pokhrelankit.com.np/projects/voice-bridge.html"
+            "name": "Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users",
+            "url": "https://www.pokhrelankit.com.np/projects/aakha.html"
           },
           {
             "@type": "ListItem",
             "position": 7,
-            "name": "Kanun Sathi: Nepal's Law, With Sources",
-            "url": "https://www.pokhrelankit.com.np/projects/kanun-sathi.html"
+            "name": "Voice Bridge: Video Calls with Live Translated Captions",
+            "url": "https://www.pokhrelankit.com.np/projects/voice-bridge.html"
           },
           {
             "@type": "ListItem",
             "position": 8,
-            "name": "TOFU: An AI Trainer in Five Minutes a Day",
-            "url": "https://www.pokhrelankit.com.np/projects/gym-guru.html"
+            "name": "Kanun Sathi: Bilingual Legal Assistant for Nepali Law",
+            "url": "https://www.pokhrelankit.com.np/projects/kanun-sathi.html"
           },
           {
             "@type": "ListItem",
             "position": 9,
+            "name": "TOFU: AI Personal Trainer with Camera-Based Form Tracking",
+            "url": "https://www.pokhrelankit.com.np/projects/gym-guru.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
             "name": "Padel Match Analytics",
             "url": "https://www.pokhrelankit.com.np/projects/padel.html"
           }
@@ -134,7 +140,8 @@
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -145,8 +152,9 @@
       <a href="./" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
       <div class="nav-links">
         <a href="./">home</a>
-        <a href="./projects.html" class="active">projects</a>
         <a href="./about.html">about</a>
+        <a href="./projects.html" class="active">projects</a>
+        <a href="./writing.html">writing</a>
         <a href="./gallery.html">gallery</a>
         <a href="./contact.html">contact</a>
       </div>
@@ -157,8 +165,9 @@
   </nav>
   <div class="nav-mobile" id="nav-mobile">
     <a href="./">home</a>
-    <a href="./projects.html" class="active">projects</a>
     <a href="./about.html">about</a>
+    <a href="./projects.html" class="active">projects</a>
+    <a href="./writing.html">writing</a>
     <a href="./gallery.html">gallery</a>
     <a href="./contact.html">contact</a>
   </div>
@@ -168,7 +177,7 @@
     <div class="page-head">
       <div class="crumb"><b>~/ankit</b> $ ls ./projects --all</div>
       <h1>Things I've built.</h1>
-      <p>Case studies first: the problem, what I built, and what the numbers say.
+      <p>Research and larger builds each have a case study with results.
          Smaller projects and older experiments are <a href="#more">further down</a>.</p>
     </div>
 
@@ -177,7 +186,7 @@
       <div class="sec-head">
         <h2>Research</h2>
         <div class="sec-line"></div>
-        <span class="sec-note">Papers, theses and capstones, with the numbers behind them.</span>
+        <span class="sec-note">Papers, the major project and capstone work.</span>
       </div>
       <div class="proj-list">
       <article class="proj">
@@ -185,9 +194,9 @@
           <img src="./assets/projects/ndn-anomaly-detection/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
-          <div class="proj-kicker">research · journal paper under revision · 2026</div>
-          <h3 class="proj-title"><a href="./projects/ndn-anomaly-detection.html">Catching Attacks in Named Data Networking</a></h3>
-          <p class="proj-sum">One unsupervised Isolation Forest, trained only on clean traffic, that detects two different NDN attacks on emulated and simulated networks.</p>
+          <div class="proj-kicker">journal paper · under revision · 2026</div>
+          <h3 class="proj-title"><a href="./projects/ndn-anomaly-detection.html">Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis</a></h3>
+          <p class="proj-sum">An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation.</p>
           
           <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
         </div>
@@ -197,9 +206,9 @@
           <img src="./assets/projects/midas/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
-          <div class="proj-kicker">research · undergraduate major project · ongoing · 2026</div>
-          <h3 class="proj-title"><a href="./projects/midas.html">MIDAS: When a Road Sign Hijacks the Model</a></h3>
-          <p class="proj-sum">Reproducing an attack where one sign in the camera view flips a vision-language model's driving decision, then finding where the hijack lives inside the model.</p>
+          <div class="proj-kicker">undergraduate major project · ongoing · 2026</div>
+          <h3 class="proj-title"><a href="./projects/midas.html">MIDAS: Multimodal Injection Detection via Attention and State Analysis</a></h3>
+          <p class="proj-sum">Our major project on prompt injection in vision-language models. We reproduced the CHAI sign-injection attack on InternVL2.5 using DriveLM driving scenes, and we are probing the model's hidden states to detect it.</p>
           
           <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
         </div>
@@ -209,9 +218,9 @@
           <img src="./assets/projects/spyder/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
-          <div class="proj-kicker">research · Samsung Innovation Campus AI capstone · 2026</div>
-          <h3 class="proj-title"><a href="./projects/spyder.html">SPYDER: One Photo, Hours of Footage</a></h3>
-          <p class="proj-sum">Find a person in low-resolution surveillance video from a single photo, and say &quot;no match&quot; honestly instead of always guessing.</p>
+          <div class="proj-kicker">Samsung Innovation Campus · AI capstone · 2026</div>
+          <h3 class="proj-title"><a href="./projects/spyder.html">SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video</a></h3>
+          <p class="proj-sum">Given one photo of a person, SPYDER searches recorded CCTV footage for them using face embeddings and FAISS. It reports &quot;no match&quot; when similarity falls below a calibrated threshold.</p>
           
           <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
         </div>
@@ -223,7 +232,7 @@
       <div class="sec-head">
         <h2>Builds</h2>
         <div class="sec-line"></div>
-        <span class="sec-note">Things I built because the problem was worth solving.</span>
+        <span class="sec-note">Apps and models, built alone or in small teams.</span>
       </div>
       <div class="proj-list">
       <article class="proj">
@@ -231,9 +240,21 @@
           <img src="./assets/projects/english-nepali-translation/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
-          <div class="proj-kicker">deep learning · nlp · 2026</div>
-          <h3 class="proj-title"><a href="./projects/english-nepali-translation.html">English to Nepali Translation, From Scratch</a></h3>
-          <p class="proj-sum">A 35M-parameter Transformer I wrote from the paper up and trained on a laptop, translating everyday English into fluent Nepali.</p>
+          <div class="proj-kicker">transformer from scratch · 2026</div>
+          <h3 class="proj-title"><a href="./projects/english-nepali-translation.html">English-Nepali Neural Machine Translation</a></h3>
+          <p class="proj-sum">A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200.</p>
+          
+          <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="proj-media">
+          <img src="./assets/projects/nanosql/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="proj-body">
+          <div class="proj-kicker">language models · ongoing · 2026</div>
+          <h3 class="proj-title"><a href="./projects/nanosql.html">nanoSQL: A Text-to-SQL Language Model Built from Scratch</a></h3>
+          <p class="proj-sum">A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database.</p>
           
           <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
         </div>
@@ -243,9 +264,9 @@
           <img src="./assets/projects/aakha/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
-          <div class="proj-kicker">hackathon · assistive computer vision · 2026</div>
-          <h3 class="proj-title"><a href="./projects/aakha.html">Aakha: Walking Guidance for Blind Users</a></h3>
-          <p class="proj-sum">Turns a phone camera into short spoken cues for blind and low-vision walkers, with no LLM anywhere in the safety loop.</p>
+          <div class="proj-kicker">hackathon · team of 3 · 2026</div>
+          <h3 class="proj-title"><a href="./projects/aakha.html">Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users</a></h3>
+          <p class="proj-sum">An Android app and FastAPI server that turn a phone camera feed into short spoken cues using object detection, tracking and depth estimation. No LLM is involved in the safety path.</p>
           
           <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
         </div>
@@ -255,9 +276,9 @@
           <img src="./assets/projects/voice-bridge/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
-          <div class="proj-kicker">real-time speech · webrtc · 2026</div>
-          <h3 class="proj-title"><a href="./projects/voice-bridge.html">Voice Bridge: Calls Without a Language Barrier</a></h3>
-          <p class="proj-sum">A video-calling app where each person speaks their own language and reads the other in theirs, as live captions.</p>
+          <div class="proj-kicker">webrtc · speech recognition · 2026</div>
+          <h3 class="proj-title"><a href="./projects/voice-bridge.html">Voice Bridge: Video Calls with Live Translated Captions</a></h3>
+          <p class="proj-sum">A WebRTC video-calling app that transcribes each person's speech with faster-whisper and shows it to the other person as captions in their chosen language.</p>
           
           <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
         </div>
@@ -268,8 +289,8 @@
         </div>
         <div class="proj-body">
           <div class="proj-kicker">hackathon · retrieval-augmented generation · 2026</div>
-          <h3 class="proj-title"><a href="./projects/kanun-sathi.html">Kanun Sathi: Nepal's Law, With Sources</a></h3>
-          <p class="proj-sum">Ask a legal question in Nepali or English and get an answer grounded in the actual law, with the source cited.</p>
+          <h3 class="proj-title"><a href="./projects/kanun-sathi.html">Kanun Sathi: Bilingual Legal Assistant for Nepali Law</a></h3>
+          <p class="proj-sum">A retrieval-augmented assistant that answers questions about Nepali law in Nepali or English and cites the document it used. I built the RAG pipeline with Morphik, pgvector and Gemini 2.5 Flash.</p>
           
           <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
         </div>
@@ -279,9 +300,9 @@
           <img src="./assets/projects/gym-guru/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
-          <div class="proj-kicker">mobile app · on-device pose tracking · 2026</div>
-          <h3 class="proj-title"><a href="./projects/gym-guru.html">TOFU: An AI Trainer in Five Minutes a Day</a></h3>
-          <p class="proj-sum">An Android app that counts reps and checks form through the phone camera, coaches by voice, and turns short daily workouts into a game with a global leaderboard.</p>
+          <div class="proj-kicker">flutter · on-device pose detection · 2026</div>
+          <h3 class="proj-title"><a href="./projects/gym-guru.html">TOFU: AI Personal Trainer with Camera-Based Form Tracking</a></h3>
+          <p class="proj-sum">An Android app that counts reps and checks form through the phone camera with ML Kit pose detection, gives feedback by voice, and tracks progress with levels, streaks and a global leaderboard.</p>
           
           <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
         </div>
@@ -301,9 +322,9 @@
           <img src="./assets/projects/padel/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
-          <div class="proj-kicker">Layman AI · intern, now Junior AI Engineer · 2026</div>
+          <div class="proj-kicker">Layman AI · client project · 2026</div>
           <h3 class="proj-title"><a href="./projects/padel.html">Padel Match Analytics</a></h3>
-          <p class="proj-sum">Turning ordinary padel match footage into the things players and coaches actually ask about: who hit what, where everyone stood, and which points broke the rules.</p>
+          <p class="proj-sum">A computer-vision backend for a padel analytics company. From one match video it reports where each player stood, every ball hit and its shot type, and points that broke the rules.</p>
           
           <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
         </div>
@@ -318,10 +339,18 @@
       </div>
       <ul class="more-list">
         <li class="more-item">
+          <div class="more-thumb"><span class="more-tile">k xa khabar?</span></div>
+          <div class="more-main">
+            <h3>KurakaniLM (in progress)</h3>
+            <p>A language model for Romanised Nepali, as people type it in chats and comments (&quot;k xa khabar?&quot;), often mixed with English. Still at the data stage: 1.5M cleaned documents (184M characters) from Reddit, YouTube comments and the web, filtered by a Nepali language detector I built that scores 95% precision and recall on human-labelled tweets.</p>
+          </div>
+          <div class="more-links"></div>
+        </li>
+        <li class="more-item">
           <div class="more-thumb"><span class="more-tile">pip install ragchatbot</span></div>
           <div class="more-main">
             <h3>ragchatbot</h3>
-            <p>Open-source RAG SDK (v1.1.3 on PyPI): point it at a folder of docs and get a semantic-search chatbot API, no ML setup. Gemini, OpenAI or local Ollama behind one interface, ChromaDB with MD5-based incremental indexing, token streaming, 25 tests.</p>
+            <p>Open-source RAG SDK (v1.1.3 on PyPI): point it at a folder of docs and get a semantic-search chatbot API without any ML setup. Gemini, OpenAI or local Ollama behind one interface, ChromaDB with MD5-based incremental indexing, token streaming, 25 tests.</p>
           </div>
           <div class="more-links"><a href="https://pypi.org/project/ragchatbot/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#box"/></svg><span>pypi</span></a><a href="https://github.com/ankitpokhrel08/ragchatbot" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#github"/></svg><span>source</span></a></div>
         </li>
@@ -350,7 +379,7 @@
           <div class="more-links"><a href="https://ankitpokhrel08.github.io/pm-study/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right-from-square"/></svg><span>live</span></a><a href="https://github.com/ankitpokhrel08/pm-study" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#github"/></svg><span>source</span></a></div>
         </li>
         <li class="more-item">
-          <div class="more-thumb"><img src="./assets/projects/more/mcp.webp" width="1000" height="690" alt="" loading="lazy" decoding="async" /></div>
+          <div class="more-thumb"><img src="./assets/projects/more/mcp.webp" width="640" height="400" alt="" loading="lazy" decoding="async" /></div>
           <div class="more-main">
             <h3>MCP Multi-Server Chat</h3>
             <p>A chatbot wired to several Model Context Protocol servers: math tools, a remote expense tracker and Manim animation generation, through a LangChain MCP client.</p>

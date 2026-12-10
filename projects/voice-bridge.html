@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js')</script>
-  <title>Voice Bridge: Calls Without a Language Barrier | Ankit Pokhrel</title>
-  <meta name="description" content="A video-calling app where each person speaks their own language and reads the other in theirs, as live captions." />
+  <title>Voice Bridge: Video Calls with Live Translated Captions | Ankit Pokhrel</title>
+  <meta name="description" content="A WebRTC video-calling app that transcribes each person's speech with faster-whisper and shows it to the other person as captions in their chosen language." />
   <link rel="canonical" href="https://www.pokhrelankit.com.np/projects/voice-bridge.html" />
   <meta name="author" content="Ankit Pokhrel" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -13,17 +13,17 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.pokhrelankit.com.np/projects/voice-bridge.html" />
-  <meta property="og:title" content="Voice Bridge: Calls Without a Language Barrier | Ankit Pokhrel" />
-  <meta property="og:description" content="A video-calling app where each person speaks their own language and reads the other in theirs, as live captions." />
+  <meta property="og:title" content="Voice Bridge: Video Calls with Live Translated Captions | Ankit Pokhrel" />
+  <meta property="og:description" content="A WebRTC video-calling app that transcribes each person's speech with faster-whisper and shows it to the other person as captions in their chosen language." />
   <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/projects/voice-bridge/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Voice Bridge: Calls Without a Language Barrier" />
+  <meta property="og:image:alt" content="Voice Bridge: Video Calls with Live Translated Captions" />
   <meta property="og:site_name" content="Ankit Pokhrel" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Voice Bridge: Calls Without a Language Barrier | Ankit Pokhrel" />
-  <meta name="twitter:description" content="A video-calling app where each person speaks their own language and reads the other in theirs, as live captions." />
+  <meta name="twitter:title" content="Voice Bridge: Video Calls with Live Translated Captions | Ankit Pokhrel" />
+  <meta name="twitter:description" content="A WebRTC video-calling app that transcribes each person's speech with faster-whisper and shows it to the other person as captions in their chosen language." />
   <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/projects/voice-bridge/og.jpg" />
   <meta name="twitter:site" content="@_pokhrelankit" />
   <meta name="twitter:creator" content="@_pokhrelankit" />
@@ -36,7 +36,7 @@
         "@type": "WebPage",
         "@id": "https://www.pokhrelankit.com.np/projects/voice-bridge.html#webpage",
         "url": "https://www.pokhrelankit.com.np/projects/voice-bridge.html",
-        "name": "Voice Bridge: Calls Without a Language Barrier | Ankit Pokhrel",
+        "name": "Voice Bridge: Video Calls with Live Translated Captions | Ankit Pokhrel",
         "isPartOf": {
           "@id": "https://www.pokhrelankit.com.np/#website"
         },
@@ -47,8 +47,8 @@
       {
         "@type": "SoftwareSourceCode",
         "@id": "https://www.pokhrelankit.com.np/projects/voice-bridge.html#work",
-        "name": "Voice Bridge: Calls Without a Language Barrier",
-        "description": "A video-calling app where each person speaks their own language and reads the other in theirs, as live captions.",
+        "name": "Voice Bridge: Video Calls with Live Translated Captions",
+        "description": "A WebRTC video-calling app that transcribes each person's speech with faster-whisper and shows it to the other person as captions in their chosen language.",
         "url": "https://www.pokhrelankit.com.np/projects/voice-bridge.html",
         "image": "https://www.pokhrelankit.com.np/assets/projects/voice-bridge/og.jpg",
         "dateCreated": "2026",
@@ -76,7 +76,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Voice Bridge: Calls Without a Language Barrier",
+            "name": "Voice Bridge: Video Calls with Live Translated Captions",
             "item": "https://www.pokhrelankit.com.np/projects/voice-bridge.html"
           }
         ]
@@ -88,7 +88,8 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -99,8 +100,9 @@
       <a href="../" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
       <div class="nav-links">
         <a href="../">home</a>
-        <a href="../projects.html" class="active">projects</a>
         <a href="../about.html">about</a>
+        <a href="../projects.html" class="active">projects</a>
+        <a href="../writing.html">writing</a>
         <a href="../gallery.html">gallery</a>
         <a href="../contact.html">contact</a>
       </div>
@@ -111,8 +113,9 @@
   </nav>
   <div class="nav-mobile" id="nav-mobile">
     <a href="../">home</a>
-    <a href="../projects.html" class="active">projects</a>
     <a href="../about.html">about</a>
+    <a href="../projects.html" class="active">projects</a>
+    <a href="../writing.html">writing</a>
     <a href="../gallery.html">gallery</a>
     <a href="../contact.html">contact</a>
   </div>
@@ -120,9 +123,9 @@
   <main id="main" class="cs article">
     <a class="art-back" href="../projects.html">← all projects</a>
     <header class="art-head">
-      <div class="art-kicker">real-time speech · webrtc</div>
-      <h1>Voice Bridge: Calls Without a Language Barrier</h1>
-      <p class="art-sub">A video-calling app where each person speaks their own language and reads the other in theirs, as live captions.</p>
+      <div class="art-kicker">webrtc · speech recognition</div>
+      <h1>Voice Bridge: Video Calls with Live Translated Captions</h1>
+      <p class="art-sub">A WebRTC video-calling app that transcribes each person's speech with faster-whisper and shows it to the other person as captions in their chosen language.</p>
       <div class="byline">
         <img src="../assets/profile.webp" width="44" height="44" alt="" />
         <div>
@@ -136,7 +139,7 @@
       <button class="zoom" type="button" data-full="../assets/projects/voice-bridge/login.webp" aria-label="Enlarge image: Voice Bridge sign-in screen: pick the language you speak and the language for captions">
         <img src="../assets/projects/voice-bridge/login.webp" width="1800" height="1125" alt="Voice Bridge sign-in screen: pick the language you speak and the language for captions" fetchpriority="high" decoding="async" />
       </button>
-      <figcaption>You pick the language you speak and the one you want to read.</figcaption>
+      <figcaption>The join screen, where each person picks the language they speak and the language they want to read.</figcaption>
     </figure>
 
     <article class="art-body">
@@ -156,7 +159,7 @@
           </button>
           <figcaption>In-call view from a test call with fake camera devices: captions and translated chat on the right.</figcaption>
         </figure>
-        <h2>Honest limits</h2>
+        <h2>Limitations</h2>
         <p>Two-party calls only, no auth, and state lives in memory, so a server restart drops the call. Captions arrive per phrase, after you pause, not word by word. Calls behind strict mobile NATs need TURN, so free relay servers are already wired in.</p>
     </article>
 
@@ -170,8 +173,8 @@
 
     <div class="art-more" role="navigation" aria-label="more case studies">
       <div class="art-more-label">More from Ankit</div>
-      <a href="aakha.html"><span>previous</span>Aakha: Walking Guidance for Blind Users</a>
-      <a href="kanun-sathi.html"><span>next</span>Kanun Sathi: Nepal's Law, With Sources</a>
+      <a href="aakha.html"><span>previous</span>Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users</a>
+      <a href="kanun-sathi.html"><span>next</span>Kanun Sathi: Bilingual Legal Assistant for Nepali Law</a>
     </div>
   </main>
 

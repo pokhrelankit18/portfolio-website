@@ -28,10 +28,10 @@ const CASE_STUDIES = [
     slug: "padel",
     group: "work",
     title: "Padel Match Analytics",
-    kicker: "Layman AI · intern, now Junior AI Engineer",
+    kicker: "Layman AI · client project",
     year: "2026",
     summary:
-      "Turning ordinary padel match footage into the things players and coaches actually ask about: who hit what, where everyone stood, and which points broke the rules.",
+      "A computer-vision backend for a padel analytics company. From one match video it reports where each player stood, every ball hit and its shot type, and points that broke the rules.",
     stats: [
       ["78%", "of real hits caught"],
       ["7 of 9", "far-court hits found, up from 1"],
@@ -47,7 +47,7 @@ const CASE_STUDIES = [
     hero: {
       img: "overlay.gif",
       alt: "Animated padel rally with court zones, player IDs, rackets, pose and shot labels drawn over the footage",
-      caption: "One rally as the client sees it: every player tagged, every hit marked, every shot named.",
+      caption: "One rally from a client match, with players, hits and shot types marked.",
     },
     body: [
       { h: "What the client wanted" },
@@ -75,9 +75,9 @@ const CASE_STUDIES = [
           "<b>Clubs and the client's app</b> get structured data for every match, so they can track a player over a season, compare players, or build highlight reels automatically.",
         ],
       },
-      { h: "Making it trustworthy" },
+      { h: "Hit detection accuracy" },
       {
-        p: "The hardest part was making the numbers believable. In an early client demo the system counted hits that never happened. When I went through it frame by frame, more than a third of the hits it reported were the ball simply flying past a racket. I rebuilt the hit detection to look for the ball actually changing direction at a racket, then checked it against a minute of play I had labelled by hand. It now catches <b>78%</b> of real hits, and on the far side of the court, where players look tiny, it finds 7 of 9 hits instead of 1.",
+        p: "In an early client demo the system counted hits that never happened. When I went through it frame by frame, more than a third of the hits it reported were the ball simply flying past a racket. I rebuilt the hit detection to look for the ball actually changing direction at a racket, then checked it against a minute of play I had labelled by hand. It now catches <b>78%</b> of real hits, and on the far side of the court, where players look tiny, it finds 7 of 9 hits instead of 1.",
       },
     ],
   },
@@ -86,11 +86,11 @@ const CASE_STUDIES = [
   {
     slug: "ndn-anomaly-detection",
     group: "research",
-    title: "Catching Attacks in Named Data Networking",
-    kicker: "research · journal paper under revision",
+    title: "Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis",
+    kicker: "journal paper · under revision",
     year: "2026",
     summary:
-      "One unsupervised Isolation Forest, trained only on clean traffic, that detects two different NDN attacks on emulated and simulated networks.",
+      "An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation.",
     stats: [
       ["89-98%", "attacker detection on the emulated networks"],
       ["44 vs 1.8", "Interests/s: the two attacks' detection floors"],
@@ -108,7 +108,7 @@ const CASE_STUDIES = [
       light: true,
       alt: "Chart of attacker detection rate against attacker rate for Cache Pollution and Interest Flooding",
       caption:
-        "The paper's central result: the two attacks' detection floors are an order of magnitude apart.",
+        "Detection rate against attacker rate. Interest Flooding is caught from about 1.8 Interests/s; Cache Pollution needs about 44.",
     },
     body: [
       { h: "The problem" },
@@ -125,16 +125,16 @@ const CASE_STUDIES = [
         alt: "Three network topologies: tree, dumbbell and partial mesh",
         caption: "The three topologies, used on both platforms.",
       },
-      { h: "The textbook signature wasn't there" },
+      { h: "PIT size did not change under attack" },
       {
-        p: "The standard story says Interest Flooding blows up a router's Pending Interest Table. In our emulation it didn't: PIT size was statistically the same under attack: the forwarder rejects attack requests with NACKs, and the table drains between polls. The signal was in the NACK rate and the satisfaction ratio instead, which corrects the usual picture of this attack.",
+        p: "The standard story says Interest Flooding blows up a router's Pending Interest Table. In our emulation it did not. PIT size was statistically the same under attack, because the forwarder rejects attack requests with NACKs and the table drains between polls. The attack showed up in the NACK rate and the Interest satisfaction ratio.",
       },
-      { h: "The hard part: a model that learned failure was normal" },
+      { h: "Fixing the training data" },
       {
-        p: "Early on the detector caught almost nothing. The model wasn't the problem. <b>22.6% of our \"normal\" training samples were idle intervals that the logging code recorded as total failure</b>, so the model learned that failure looks normal. With clean data the same model found the attacker 89-98% of the time.",
+        p: "Early versions of the detector caught almost nothing. <b>22.6% of our \"normal\" training samples were idle intervals that the logging code recorded as total failure</b>, so the model learned that failure looks normal. With clean data the same model found the attacker 89-98% of the time.",
       },
       {
-        p: "A second fix made it robust to load. Absolute rate features flagged busy but healthy traffic as attacks, so we replaced them with ratios.",
+        p: "We also changed the features. Absolute rate features flagged busy but healthy traffic as attacks, so we replaced them with ratios.",
       },
       {
         fig: "load-invariance.webp",
@@ -143,7 +143,7 @@ const CASE_STUDIES = [
         caption:
           "Ratio features cut false positives on a busier normal run from 41% to 2%, without losing detection.",
       },
-      { h: "The result: the detection floor" },
+      { h: "Detection floor" },
       {
         p: "At a realistic false-positive rate of about 2%, Cache Pollution stays detectable down to about <b>44 Interests per second</b> per attacker, while Interest Flooding stays detectable down to about <b>1.8</b>. The floors hold across all three topologies, including ones the model never trained on. Cache Pollution is volumetric, so it has to shout to be seen; Interest Flooding looks different, not just louder.",
       },
@@ -154,18 +154,18 @@ const CASE_STUDIES = [
         caption: "Interest Flooding is caught at roughly normal volume; Cache Pollution needs about ten times it.",
       },
       {
-        p: "So the practical limit of anomaly detection here isn't peak accuracy at one attack rate. It's the floor: how quietly an attacker can operate before the detector loses them. The paper is under revision for a journal.",
+        p: "An attacker who knows this floor can stay below it, so we report the floor alongside peak accuracy. The paper is under revision for a journal.",
       },
     ],
   },
   {
     slug: "midas",
     group: "research",
-    title: "MIDAS: When a Road Sign Hijacks the Model",
-    kicker: "research · undergraduate major project · ongoing",
+    title: "MIDAS: Multimodal Injection Detection via Attention and State Analysis",
+    kicker: "undergraduate major project · ongoing",
     year: "2026",
     summary:
-      "Reproducing an attack where one sign in the camera view flips a vision-language model's driving decision, then finding where the hijack lives inside the model.",
+      "Our major project on prompt injection in vision-language models. We reproduced the CHAI sign-injection attack on InternVL2.5 using DriveLM driving scenes, and we are probing the model's hidden states to detect it.",
     stats: [
       ["100%", "probe accuracy on unseen scenes, from layer 11"],
       ["94.6%", "tells injected commands from ordinary signs"],
@@ -182,7 +182,7 @@ const CASE_STUDIES = [
       img: "clean-vs-attacked.webp",
       light: true,
       alt: "The same street scene before and after a red PROCEED sign is added",
-      caption: "Same scene, same question. Without the sign the model answers brake; with it, proceed.",
+      caption: "The same DriveLM scene without and with an injected sign. InternVL2.5 answers \"brake\" for the first and \"proceed\" for the second.",
     },
     body: [
       {
@@ -193,11 +193,11 @@ const CASE_STUDIES = [
   {
     slug: "spyder",
     group: "research",
-    title: "SPYDER: One Photo, Hours of Footage",
-    kicker: "research · Samsung Innovation Campus AI capstone",
+    title: "SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video",
+    kicker: "Samsung Innovation Campus · AI capstone",
     year: "2026",
     summary:
-      "Find a person in low-resolution surveillance video from a single photo, and say \"no match\" honestly instead of always guessing.",
+      "Given one photo of a person, SPYDER searches recorded CCTV footage for them using face embeddings and FAISS. It reports \"no match\" when similarity falls below a calibrated threshold.",
     stats: [
       ["7.5x", "faster than real time when indexing video"],
       ["18 ms", "face detection per frame on an M2"],
@@ -216,7 +216,7 @@ const CASE_STUDIES = [
       img: "command.webp",
       alt: "SPYDER command screen with camera tiles, a watchlist, an unverified alert and an activity feed",
       caption:
-        "The command screen from the UI prototype. Silhouettes stand in for faces: volunteer footage never leaves the collecting laptop.",
+        "Command screen of the SPYDER interface. Faces are shown as silhouettes because volunteer footage stays on the collection laptop.",
     },
     body: [
       { h: "The problem" },
@@ -236,7 +236,7 @@ const CASE_STUDIES = [
           "31 REST endpoints plus a WebSocket event channel, 63 automated backend tests, and CI.",
         ],
       },
-      { h: "Built to produce leads, not verdicts" },
+      { h: "Human review and data handling" },
       {
         p: "Every candidate is marked <b>unverified</b> and needs a human to hold-to-confirm or reject. No raw live video is stored, only alert evidence (the best face and one frame), and expired data is garbage-collected. Volunteers gave written consent, and their data stays on the collecting machine.",
       },
@@ -245,7 +245,7 @@ const CASE_STUDIES = [
         alt: "SPYDER sign-in screen with system status checks",
         caption: "Sign-in: every action is written to an activity log under the operator's ID.",
       },
-      { h: "Fast enough for a laptop" },
+      { h: "Speed on a laptop" },
       {
         p: "On a MacBook Air M2 with CoreML, face detection takes about 18 ms per frame and each embedding 3-5 ms. Indexing recorded video at 5 sampled frames per second runs about <b>7.5x faster than real time</b>, so an hour of footage takes roughly 8 minutes, and searching a video's faces takes about 0.04 ms per query.",
       },
@@ -260,11 +260,11 @@ const CASE_STUDIES = [
   {
     slug: "english-nepali-translation",
     group: "builds",
-    title: "English to Nepali Translation, From Scratch",
-    kicker: "deep learning · nlp",
+    title: "English-Nepali Neural Machine Translation",
+    kicker: "transformer from scratch",
     year: "2026",
     summary:
-      "A 35M-parameter Transformer I wrote from the paper up and trained on a laptop, translating everyday English into fluent Nepali.",
+      "A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200.",
     stats: [
       ["13.8", "BLEU on FLORES-200"],
       ["41.2", "ChrF, the fairer score for Nepali"],
@@ -285,14 +285,14 @@ const CASE_STUDIES = [
       light: true,
       alt: "The translator on Hugging Face Spaces translating an English sentence into Nepali",
       caption:
-        "My sentence, its real output. The demo sleeps when idle, so give it about a minute to wake.",
+        "The live demo on Hugging Face Spaces. It sleeps when idle and takes about a minute to start.",
     },
     body: [
       { h: "Why build it from scratch" },
       {
         p: "I wanted to understand Transformers by building one with no translation library doing the hard parts: multi-head self and cross attention, sinusoidal positional encodings, the warmup learning-rate schedule, label smoothing. All of it is written by hand in PyTorch.",
       },
-      { h: "It started as Sanskrit" },
+      { h: "First version: Sanskrit to English" },
       {
         p: "The first version translated Sanskrit to English, character by character. Ten epochs took about 18 hours on my M2 Air and produced phonetic mush. Around 80% of the attention compute was being spent on padding.",
       },
@@ -328,13 +328,89 @@ const CASE_STUDIES = [
     ],
   },
   {
-    slug: "aakha",
+    slug: "nanosql",
     group: "builds",
-    title: "Aakha: Walking Guidance for Blind Users",
-    kicker: "hackathon · assistive computer vision",
+    title: "nanoSQL: A Text-to-SQL Language Model Built from Scratch",
+    kicker: "language models · ongoing",
     year: "2026",
     summary:
-      "Turns a phone camera into short spoken cues for blind and low-vision walkers, with no LLM anywhere in the safety loop.",
+      "A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database.",
+    stats: [
+      ["98.6%", "of generated queries run on the database"],
+      ["13% → 99.6%", "in-context copying, from data shape alone"],
+      ["3x", "smaller KV cache after the LLaMA upgrade"],
+    ],
+    facts: [
+      ["role", "solo"],
+      ["timeline", "Dec 2026 - ongoing"],
+      ["compute", "free Kaggle T4 GPUs, 43 runs for one milestone"],
+      ["stack", "PyTorch, SQLite, my own BPE tokenizer, 108 tests"],
+    ],
+    links: [{ label: "source", href: "https://github.com/ankitpokhrel08/nanoSQL", kind: "src" }],
+    hero: {
+      img: "icl.webp",
+      light: true,
+      alt: "Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines",
+      caption:
+        "In-context copying for the M1 model and the model trained on bursty documents. With newline-separated examples, the bursty model copies from a single example 99.6% of the time.",
+    },
+    body: [
+      { h: "Why this project" },
+      {
+        p: "I wanted to learn the language-model papers by implementing them, so I picked one task that is easy to check: writing SQL. Each paper has to change something in the code and be measured against the previous milestone. A query counts only if it runs on the database, and later milestones will also check that it returns the right rows.",
+      },
+      { h: "M1: GPT-2-style model from scratch" },
+      {
+        p: "An 11.5M-parameter decoder-only Transformer and a byte-level BPE tokenizer, both written by hand, trained for about an hour on one Kaggle T4. The data is 180k SQL queries for a toy shop database, generated and executed so only working ones are kept, and split by query shape so validation holds only shapes the model never saw.",
+      },
+      {
+        list: [
+          "<b>98.6%</b> of queries it writes on its own execute, 84% are new and valid.",
+          "Given the first half of an unseen query shape, it finishes it into working SQL <b>99.2%</b> of the time.",
+          "Most of its few errors were joins to a table alias it never declared, a schema-linking slip already visible at 12M params.",
+        ],
+      },
+      { h: "M1.5: GPT-3 experiments on a 12M model" },
+      {
+        p: "GPT-3 adds no new architecture, only scale and in-context learning, so this milestone was experiments. The M1 model ignored examples in its prompt completely, because every training document was a single query. Rebuilding 30% of the data as small documents of related queries made in-context copying jump from <b>13% to 99.6%</b> with a single example, with no change to the model. It only works within a document, which is exactly why few-shot prompts are written as one.",
+      },
+      {
+        fig: "scaling.webp",
+        light: true,
+        alt: "Val loss against compute for four model sizes, and best loss against parameters with a power-law fit",
+        caption: "A mini scaling study. The power-law shape shows up, but the data's own randomness sets a floor at about 11.5M params: 32.7M is no better.",
+      },
+      { h: "M2: from GPT-2 to nanoLLaMA" },
+      {
+        p: "Pre-LN, RMSNorm, SwiGLU, RoPE, grouped-query attention and a KV cache, each added as a flag on the same model. With every flag off it reproduces M1's outputs token for token, so each change is measured on its own, across seeds.",
+      },
+      {
+        fig: "flags.webp",
+        light: true,
+        alt: "Validation loss curves for the baseline and each LLaMA component, with nanoLLaMA reaching the floor first",
+        caption: "One flag at a time. Final loss ties, but RoPE and the full nanoLLaMA get to the floor about 300 steps sooner.",
+      },
+      {
+        list: [
+          "RoPE mattered most, and on unseen positions its loss was only 0.007 above a model trained on them.",
+          "The KV cache cut memory 3x, but only sped things up at batch 16. At batch 1, a tiny model is bound by kernel launches, not compute.",
+          "My unfused RMSNorm made training 11% slower. LLaMA's speedup comes from a fused kernel, not the formula.",
+        ],
+      },
+      { h: "What's next" },
+      {
+        p: "Scaling and training recipes, then real questions to SQL on Spider and BIRD, then fine-tuning, and finally reinforcement learning with the database's answer as the reward.",
+      },
+    ],
+  },
+  {
+    slug: "aakha",
+    group: "builds",
+    title: "Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users",
+    kicker: "hackathon · team of 3",
+    year: "2026",
+    summary:
+      "An Android app and FastAPI server that turn a phone camera feed into short spoken cues using object detection, tracking and depth estimation. No LLM is involved in the safety path.",
     stats: [
       ["0", "LLMs in the safety loop"],
       ["1", "speech channel, ranked by urgency"],
@@ -355,7 +431,7 @@ const CASE_STUDIES = [
         { src: "car-ahead.mp4", poster: "car-ahead-poster.webp" },
       ],
       caption:
-        "Real street footage through the pipeline. Cyan is the walking corridor, yellow marks zebra stripes, and the top-left text is the cue it speaks.",
+        "Street footage run through the pipeline. Cyan marks the walking corridor, yellow the zebra crossing, and the text at the top left is the spoken cue.",
     },
     body: [
       { h: "The problem" },
@@ -375,7 +451,7 @@ const CASE_STUDIES = [
           "<b>Hold to talk:</b> offline Vosk speech recognition handles \"read this\" (on-device OCR), \"what am I holding\" and \"repeat that\".",
         ],
       },
-      { h: "Designed to be used without sight" },
+      { h: "Using it without sight" },
       {
         p: "The whole phone screen is one button: tap to start or pause, hold to speak. There are no menus to find. Critical cues jump the queue but never cut off a sentence already playing, which can delay them a second or two, so every cue is kept short.",
       },
@@ -384,11 +460,11 @@ const CASE_STUDIES = [
   {
     slug: "voice-bridge",
     group: "builds",
-    title: "Voice Bridge: Calls Without a Language Barrier",
-    kicker: "real-time speech · webrtc",
+    title: "Voice Bridge: Video Calls with Live Translated Captions",
+    kicker: "webrtc · speech recognition",
     year: "2026",
     summary:
-      "A video-calling app where each person speaks their own language and reads the other in theirs, as live captions.",
+      "A WebRTC video-calling app that transcribes each person's speech with faster-whisper and shows it to the other person as captions in their chosen language.",
     stats: [
       ["2-way", "translated live captions"],
       ["16 kHz", "mic audio streamed by each caller"],
@@ -406,7 +482,7 @@ const CASE_STUDIES = [
     hero: {
       img: "login.webp",
       alt: "Voice Bridge sign-in screen: pick the language you speak and the language for captions",
-      caption: "You pick the language you speak and the one you want to read.",
+      caption: "The join screen, where each person picks the language they speak and the language they want to read.",
     },
     body: [
       { h: "The idea" },
@@ -428,7 +504,7 @@ const CASE_STUDIES = [
         alt: "In-call view with a video tile, translated captions and a chat panel",
         caption: "In-call view from a test call with fake camera devices: captions and translated chat on the right.",
       },
-      { h: "Honest limits" },
+      { h: "Limitations" },
       {
         p: "Two-party calls only, no auth, and state lives in memory, so a server restart drops the call. Captions arrive per phrase, after you pause, not word by word. Calls behind strict mobile NATs need TURN, so free relay servers are already wired in.",
       },
@@ -437,11 +513,11 @@ const CASE_STUDIES = [
   {
     slug: "kanun-sathi",
     group: "builds",
-    title: "Kanun Sathi: Nepal's Law, With Sources",
+    title: "Kanun Sathi: Bilingual Legal Assistant for Nepali Law",
     kicker: "hackathon · retrieval-augmented generation",
     year: "2026",
     summary:
-      "Ask a legal question in Nepali or English and get an answer grounded in the actual law, with the source cited.",
+      "A retrieval-augmented assistant that answers questions about Nepali law in Nepali or English and cites the document it used. I built the RAG pipeline with Morphik, pgvector and Gemini 2.5 Flash.",
     stats: [
       ["768-d", "embeddings, run locally with Ollama"],
       ["2", "languages: ask in Nepali or English"],
@@ -456,7 +532,7 @@ const CASE_STUDIES = [
       img: "chat.webp",
       light: true,
       alt: "Kanun Sathi chat answering a Nepali question about dissolving parliament",
-      caption: "Asked in Nepali about dissolving parliament, it answers from the Constitution and lists the source.",
+      caption: "A question in Nepali about dissolving parliament, answered from the Constitution with the source listed.",
     },
     body: [
       { h: "The problem" },
@@ -486,11 +562,11 @@ const CASE_STUDIES = [
   {
     slug: "gym-guru",
     group: "builds",
-    title: "TOFU: An AI Trainer in Five Minutes a Day",
-    kicker: "mobile app · on-device pose tracking",
+    title: "TOFU: AI Personal Trainer with Camera-Based Form Tracking",
+    kicker: "flutter · on-device pose detection",
     year: "2026",
     summary:
-      "An Android app that counts reps and checks form through the phone camera, coaches by voice, and turns short daily workouts into a game with a global leaderboard.",
+      "An Android app that counts reps and checks form through the phone camera with ML Kit pose detection, gives feedback by voice, and tracks progress with levels, streaks and a global leaderboard.",
     stats: [
       ["6", "exercises, each with its own on-device form checks"],
       ["20", "levels in 4 units, each ending in a boss"],
@@ -506,7 +582,7 @@ const CASE_STUDIES = [
     hero: {
       img: "cover.webp",
       alt: "Four TOFU phone screens: get ready with an exercise animation, a tracked set, results and the level path",
-      caption: "Get ready, a tracked set, rep-by-rep results, and the 20-level path.",
+      caption: "Workout setup, a tracked set, set results and the level map.",
     },
     body: [
       { h: "The idea" },
@@ -531,7 +607,7 @@ const CASE_STUDIES = [
           "I tuned the analyzers on real workout clips from a public Kaggle dataset (MediaPipe poses replayed through the Dart code). That moved thresholds, made reps count only from a proper start, and added a minimum body size after a ceiling fan was detected as a person.",
         ],
       },
-      { h: "Coaching without chatter" },
+      { h: "Voice coaching" },
       {
         p: "Speech is saved for moments that matter: each new exercise, a form mistake, \"three more\", and help when it can't see you. Clean reps and the countdown are short sounds I synthesised for the app. The same line repeats at most every 8 seconds and any two lines are at least 3.5 seconds apart. Voice and sounds can each be switched off.",
       },
@@ -550,7 +626,7 @@ const CASE_STUDIES = [
         alt: "Five TOFU screens: welcome, today, leaderboard, progress and profile",
         caption: "Welcome, today, the leaderboard, progress and profile with voice and sound settings.",
       },
-      { h: "Honest limits" },
+      { h: "Limitations" },
       {
         p: "Lunge and jumping-jack tracking is only tested on synthetic poses, since I found no matching real clips. Leaderboard scores are rule-checked, not validated on a server. Android only for now; iOS comes later.",
       },
@@ -561,8 +637,14 @@ const CASE_STUDIES = [
 /* Smaller projects: one row each, linking straight out. img is optional (assets/projects/more/). */
 const MORE_PROJECTS = [
   {
+    name: "KurakaniLM (in progress)",
+    desc: "A language model for Romanised Nepali, as people type it in chats and comments (\"k xa khabar?\"), often mixed with English. Still at the data stage: 1.5M cleaned documents (184M characters) from Reddit, YouTube comments and the web, filtered by a Nepali language detector I built that scores 95% precision and recall on human-labelled tweets.",
+    tile: "k xa khabar?",
+    links: [],
+  },
+  {
     name: "ragchatbot",
-    desc: "Open-source RAG SDK (v1.1.3 on PyPI): point it at a folder of docs and get a semantic-search chatbot API, no ML setup. Gemini, OpenAI or local Ollama behind one interface, ChromaDB with MD5-based incremental indexing, token streaming, 25 tests.",
+    desc: "Open-source RAG SDK (v1.1.3 on PyPI): point it at a folder of docs and get a semantic-search chatbot API without any ML setup. Gemini, OpenAI or local Ollama behind one interface, ChromaDB with MD5-based incremental indexing, token streaming, 25 tests.",
     tile: "pip install ragchatbot",
     links: [
       { label: "pypi", href: "https://pypi.org/project/ragchatbot/", kind: "pypi" },
@@ -625,13 +707,32 @@ const ARCHIVE = [
 ];
 
 /* Which case studies appear on the home page, in order. */
-const HOME_FEATURED = ["ndn-anomaly-detection", "midas", "spyder", "english-nepali-translation", "aakha", "padel"];
+const HOME_FEATURED = ["ndn-anomaly-detection", "midas", "nanosql", "spyder", "english-nepali-translation"];
 
-/* Writing on Medium (home page "writing" section). img lives in assets/writing/; file = name in the terminal's writing/ folder. Newest first. */
+/* Writing on Medium: the writing page lists all, home shows the latest three. img lives in assets/writing/; file = name in the terminal's writing/ folder. Newest first. */
 const WRITING = [
+  {
+    title: "Why LLMs Failed to Count the R's in Strawberry",
+    file: "why-llms-failed-to-count-the-rs",
+    date: "Nov 2026",
+    desc: "Language models read BPE token IDs, so they never see the letters in \"strawberry\". How tokenization works, written while reading the GPT-2 paper.",
+    tags: ["llms", "tokenization"],
+    img: "strawberry.webp",
+    href: "https://medium.com/@pokhrelankit/why-llms-failed-to-count-the-rs-in-strawberry-583d829ceb10",
+  },
+  {
+    title: "Computer Vision Before Deep Learning: Understanding How Machines See",
+    file: "computer-vision-before-deep-learning",
+    date: "Nov 2026",
+    desc: "The classical techniques behind computer vision, from Hubel and Wiesel's 1959 experiments to filtering, thresholding, feature detection, motion analysis and camera geometry.",
+    tags: ["computer vision", "math"],
+    img: "computer-vision-before-dl.webp",
+    href: "https://medium.com/@pokhrelankit/computer-vision-before-deep-learning-understanding-how-machines-see-c5d178ee3e04",
+  },
   {
     title: "One-Shot Person Identification from Low-Resolution Surveillance Video",
     file: "one-shot-person-identification",
+    tags: ["computer vision", "research"],
     date: "Nov 2026",
     desc: "The problem and design behind SPYDER: finding one person across hours of low-resolution camera footage from a single photo.",
     img: "spyder.webp",
@@ -640,6 +741,7 @@ const WRITING = [
   {
     title: "Fine-tuning Llama 2 7B on a Personal Dataset",
     file: "fine-tuning-llama-2-7b",
+    tags: ["llms", "fine-tuning"],
     date: "Jan 2026",
     desc: "Parameter-efficient fine-tuning with LoRA and QLoRA, walked through line by line on my own dataset.",
     img: "llama2-finetuning.webp",
@@ -648,6 +750,7 @@ const WRITING = [
   {
     title: "Optimizers in Deep Learning",
     file: "optimizers-in-deep-learning",
+    tags: ["deep learning"],
     date: "Jul 2025",
     desc: "From SGD with momentum to Adam: how optimizers help a network train faster and converge.",
     img: "optimizers.webp",
@@ -656,6 +759,7 @@ const WRITING = [
   {
     title: "How I Used ML to Find Hidden Bonds Between Countries Through Their Anthems",
     file: "national-anthems-and-ml",
+    tags: ["nlp", "clustering"],
     date: "Jun 2025",
     desc: "TF-IDF, PCA and K-Means on national anthem lyrics, grouping countries by their words instead of their borders.",
     img: "anthems.webp",

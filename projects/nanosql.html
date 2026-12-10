@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js')</script>
+  <title>nanoSQL: A Text-to-SQL Language Model Built from Scratch | Ankit Pokhrel</title>
+  <meta name="description" content="A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database." />
+  <link rel="canonical" href="https://www.pokhrelankit.com.np/projects/nanosql.html" />
+  <meta name="author" content="Ankit Pokhrel" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#f3efe6" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.pokhrelankit.com.np/projects/nanosql.html" />
+  <meta property="og:title" content="nanoSQL: A Text-to-SQL Language Model Built from Scratch | Ankit Pokhrel" />
+  <meta property="og:description" content="A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database." />
+  <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/projects/nanosql/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="nanoSQL: A Text-to-SQL Language Model Built from Scratch" />
+  <meta property="og:site_name" content="Ankit Pokhrel" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="nanoSQL: A Text-to-SQL Language Model Built from Scratch | Ankit Pokhrel" />
+  <meta name="twitter:description" content="A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database." />
+  <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/projects/nanosql/og.jpg" />
+  <meta name="twitter:site" content="@_pokhrelankit" />
+  <meta name="twitter:creator" content="@_pokhrelankit" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.pokhrelankit.com.np/projects/nanosql.html#webpage",
+        "url": "https://www.pokhrelankit.com.np/projects/nanosql.html",
+        "name": "nanoSQL: A Text-to-SQL Language Model Built from Scratch | Ankit Pokhrel",
+        "isPartOf": {
+          "@id": "https://www.pokhrelankit.com.np/#website"
+        },
+        "mainEntity": {
+          "@id": "https://www.pokhrelankit.com.np/projects/nanosql.html#work"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://www.pokhrelankit.com.np/projects/nanosql.html#work",
+        "name": "nanoSQL: A Text-to-SQL Language Model Built from Scratch",
+        "description": "A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database.",
+        "url": "https://www.pokhrelankit.com.np/projects/nanosql.html",
+        "image": "https://www.pokhrelankit.com.np/assets/projects/nanosql/og.jpg",
+        "dateCreated": "2026",
+        "keywords": "PyTorch, SQLite, my own BPE tokenizer, 108 tests",
+        "author": {
+          "@id": "https://www.pokhrelankit.com.np/#ankit"
+        },
+        "codeRepository": "https://github.com/ankitpokhrel08/nanoSQL"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.pokhrelankit.com.np/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Projects",
+            "item": "https://www.pokhrelankit.com.np/projects.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "nanoSQL: A Text-to-SQL Language Model Built from Scratch",
+            "item": "https://www.pokhrelankit.com.np/projects/nanosql.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
+      <div class="nav-links">
+        <a href="../">home</a>
+        <a href="../about.html">about</a>
+        <a href="../projects.html" class="active">projects</a>
+        <a href="../writing.html">writing</a>
+        <a href="../gallery.html">gallery</a>
+        <a href="../contact.html">contact</a>
+      </div>
+      <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="../">home</a>
+    <a href="../about.html">about</a>
+    <a href="../projects.html" class="active">projects</a>
+    <a href="../writing.html">writing</a>
+    <a href="../gallery.html">gallery</a>
+    <a href="../contact.html">contact</a>
+  </div>
+
+  <main id="main" class="cs article">
+    <a class="art-back" href="../projects.html">← all projects</a>
+    <header class="art-head">
+      <div class="art-kicker">language models · ongoing</div>
+      <h1>nanoSQL: A Text-to-SQL Language Model Built from Scratch</h1>
+      <p class="art-sub">A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database.</p>
+      <div class="byline">
+        <img src="../assets/profile.webp" width="44" height="44" alt="" />
+        <div>
+          <div class="by-name">Ankit Pokhrel</div>
+          <div class="by-meta">2 min read<span class="by-dot">·</span>2026<span class="by-dot">·</span><a href="https://github.com/ankitpokhrel08/nanoSQL" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>source</a></div>
+        </div>
+      </div>
+    </header>
+
+    <figure class="cs-hero is-light">
+      <button class="zoom" type="button" data-full="../assets/projects/nanosql/icl.webp" aria-label="Enlarge image: Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines">
+        <img src="../assets/projects/nanosql/icl.webp" width="1600" height="591" alt="Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines" fetchpriority="high" decoding="async" />
+      </button>
+      <figcaption>In-context copying for the M1 model and the model trained on bursty documents. With newline-separated examples, the bursty model copies from a single example 99.6% of the time.</figcaption>
+    </figure>
+
+    <article class="art-body">
+        <h2>Why this project</h2>
+        <p>I wanted to learn the language-model papers by implementing them, so I picked one task that is easy to check: writing SQL. Each paper has to change something in the code and be measured against the previous milestone. A query counts only if it runs on the database, and later milestones will also check that it returns the right rows.</p>
+        <h2>M1: GPT-2-style model from scratch</h2>
+        <p>An 11.5M-parameter decoder-only Transformer and a byte-level BPE tokenizer, both written by hand, trained for about an hour on one Kaggle T4. The data is 180k SQL queries for a toy shop database, generated and executed so only working ones are kept, and split by query shape so validation holds only shapes the model never saw.</p>
+        <ul>
+          <li><b>98.6%</b> of queries it writes on its own execute, 84% are new and valid.</li>
+          <li>Given the first half of an unseen query shape, it finishes it into working SQL <b>99.2%</b> of the time.</li>
+          <li>Most of its few errors were joins to a table alias it never declared, a schema-linking slip already visible at 12M params.</li>
+        </ul>
+        <h2>M1.5: GPT-3 experiments on a 12M model</h2>
+        <p>GPT-3 adds no new architecture, only scale and in-context learning, so this milestone was experiments. The M1 model ignored examples in its prompt completely, because every training document was a single query. Rebuilding 30% of the data as small documents of related queries made in-context copying jump from <b>13% to 99.6%</b> with a single example, with no change to the model. It only works within a document, which is exactly why few-shot prompts are written as one.</p>
+        <figure class="cs-fig is-light">
+          <button class="zoom" type="button" data-full="../assets/projects/nanosql/scaling.webp" aria-label="Enlarge image: Val loss against compute for four model sizes, and best loss against parameters with a power-law fit">
+            <img src="../assets/projects/nanosql/scaling.webp" width="1600" height="640" alt="Val loss against compute for four model sizes, and best loss against parameters with a power-law fit" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>A mini scaling study. The power-law shape shows up, but the data's own randomness sets a floor at about 11.5M params: 32.7M is no better.</figcaption>
+        </figure>
+        <h2>M2: from GPT-2 to nanoLLaMA</h2>
+        <p>Pre-LN, RMSNorm, SwiGLU, RoPE, grouped-query attention and a KV cache, each added as a flag on the same model. With every flag off it reproduces M1's outputs token for token, so each change is measured on its own, across seeds.</p>
+        <figure class="cs-fig is-light">
+          <button class="zoom" type="button" data-full="../assets/projects/nanosql/flags.webp" aria-label="Enlarge image: Validation loss curves for the baseline and each LLaMA component, with nanoLLaMA reaching the floor first">
+            <img src="../assets/projects/nanosql/flags.webp" width="1350" height="780" alt="Validation loss curves for the baseline and each LLaMA component, with nanoLLaMA reaching the floor first" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>One flag at a time. Final loss ties, but RoPE and the full nanoLLaMA get to the floor about 300 steps sooner.</figcaption>
+        </figure>
+        <ul>
+          <li>RoPE mattered most, and on unseen positions its loss was only 0.007 above a model trained on them.</li>
+          <li>The KV cache cut memory 3x, but only sped things up at batch 16. At batch 1, a tiny model is bound by kernel launches, not compute.</li>
+          <li>My unfused RMSNorm made training 11% slower. LLaMA's speedup comes from a fused kernel, not the formula.</li>
+        </ul>
+        <h2>What's next</h2>
+        <p>Scaling and training recipes, then real questions to SQL on Spider and BIRD, then fine-tuning, and finally reinforcement learning with the database's answer as the reward.</p>
+    </article>
+
+    <div class="art-foot">
+      <ul class="art-notes">
+          <li><span>role</span> solo</li>
+          <li><span>timeline</span> Dec 2026 - ongoing</li>
+          <li><span>compute</span> free Kaggle T4 GPUs, 43 runs for one milestone</li>
+        </ul>
+      <ul class="art-tags"><li>PyTorch</li><li>SQLite</li><li>my own BPE tokenizer</li><li>108 tests</li></ul>
+    </div>
+
+    <div class="art-more" role="navigation" aria-label="more case studies">
+      <div class="art-more-label">More from Ankit</div>
+      <a href="english-nepali-translation.html"><span>previous</span>English-Nepali Neural Machine Translation</a>
+      <a href="aakha.html"><span>next</span>Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users</a>
+    </div>
+  </main>
+
+  <dialog class="lightbox" aria-label="enlarged image">
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+  </dialog>
+
+  <footer>
+    <div class="foot-inner">
+      <span>lalitpur, np</span>
+      <span id="foot-clock"></span>
+      <div class="foot-right">
+        <span>© <span class="foot-year">2026</span> ankit pokhrel</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

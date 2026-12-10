@@ -178,9 +178,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap"
       rel="stylesheet"
     />
+    <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -194,8 +195,9 @@
         >
         <div class="nav-links">
           <a href="./" class="active">home</a>
-          <a href="./projects.html">projects</a>
           <a href="./about.html">about</a>
+          <a href="./projects.html">projects</a>
+          <a href="./writing.html">writing</a>
           <a href="./gallery.html">gallery</a>
           <a href="./contact.html">contact</a>
         </div>
@@ -211,8 +213,9 @@
     </nav>
     <div class="nav-mobile" id="nav-mobile">
       <a href="./" class="active">home</a>
-      <a href="./projects.html">projects</a>
       <a href="./about.html">about</a>
+      <a href="./projects.html">projects</a>
+      <a href="./writing.html">writing</a>
       <a href="./gallery.html">gallery</a>
       <a href="./contact.html">contact</a>
     </div>
@@ -220,69 +223,50 @@
     <main id="main">
       <!-- ============ HERO ============ -->
       <section class="hero">
-        <div>
-          <div class="hero-hi">junior ai engineer @ layman ai · lalitpur, np</div>
-          <h1 class="hero-name">Ankit Pokhrel</h1>
+        <div class="hero-main">
+          <div class="hero-hi"><span class="hero-dot" aria-hidden="true"></span>junior ai engineer at <b>layman ai</b> <span class="tag tag-lav">ai lead · locus 2027</span></div>
+          <h1 class="hero-name">Ankit<br />Pokhrel</h1>
+          <p class="hero-tag">From notebook<br /><mark>to production.</mark></p>
           <p class="hero-sub">
-            I take machine-learning models from notebook to production. Computer
-            Engineering at <b>IOE Pulchowk</b>, building computer vision at
-            <b>Layman AI</b>, and leading AI for the <b>LOCUS 2027</b> open source team.
-          </p>
-          <div class="hero-actions">
-            <a href="./projects.html" class="btn btn-solid">see projects →</a>
-            <a href="./contact.html" class="btn btn-line">say hello</a>
-          </div>
-          <div class="hero-social">
-            <a
-              href="https://github.com/ankitpokhrel08"
-              target="_blank"
-              rel="noopener"
-              ><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#github"/></svg> github</a
-            >
-            <a
-              href="https://www.linkedin.com/in/ankitpokhrel/"
-              target="_blank"
-              rel="noopener"
-              ><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#linkedin"/></svg> linkedin</a
-            >
-            <a
-              href="https://medium.com/@pokhrelankit"
-              target="_blank"
-              rel="noopener"
-              ><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#medium"/></svg> medium</a
-            >
-            <a href="https://x.com/_pokhrelankit" target="_blank" rel="noopener"
-              ><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#x-twitter"/></svg> x</a
-            >
-            <a
-              href="https://buymemomo.com/ankitpokhrel"
-              target="_blank"
-              rel="noopener"
-              class="momo"
-              ><img src="./assets/momo.webp" width="16" height="16" alt="" /> momo</a
-            >
-          </div>
-          <p class="hero-proof">
-            Latest: first-author journal paper on catching attacks in Named Data
-            Networking, now <b>under revision</b>.
-            <a href="./projects/ndn-anomaly-detection.html">Read the case study</a>
+            Computer Engineering at <b>IOE Pulchowk</b>, building computer vision at
+            <b>Layman AI</b>, and building <b>language models from scratch</b> on the side.
           </p>
         </div>
-
-        <div class="hero-visual">
-          <figure class="hero-polaroid">
+        <div class="hero-side">
+          <div class="hero-cta">
+            <div class="hero-actions">
+              <a href="./contact.html" class="btn btn-solid">Get in touch <span class="arr" aria-hidden="true">→</span></a>
+              <a href="./about.html" class="btn btn-line">More about me</a>
+            </div>
+            <div class="hero-social">
+              <a href="https://github.com/ankitpokhrel08" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#github"/></svg></a>
+              <a href="https://www.linkedin.com/in/ankitpokhrel/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#linkedin"/></svg></a>
+              <a href="https://medium.com/@pokhrelankit" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#medium"/></svg></a>
+              <a href="https://x.com/_pokhrelankit" target="_blank" rel="noopener" aria-label="X" title="X"><svg class="ic" aria-hidden="true"><use href="./assets/icons.svg#x-twitter"/></svg></a>
+              <a href="https://buymemomo.com/ankitpokhrel" target="_blank" rel="noopener" class="momo" aria-label="Buy me a momo" title="Buy me a momo"><img src="./assets/momo.webp" width="18" height="18" alt="" /></a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <figure class="hero-polaroid">
             <img src="./assets/gallery/web/shah_rukh-640.webp" width="640" height="640" alt="Ankit Pokhrel" fetchpriority="high" />
             <figcaption class="sig-home"><svg class="sig" viewBox="-64 -728 5684 994" role="img" aria-label="Signature: Pokhrel Ankit"><path class="sig-ink" d="M684 -640Q727 -616 754.5 -575.0Q782 -534 782.0 -483.0Q782 -432 718.0 -366.0Q654 -300 562.5 -253.5Q471 -207 403.5 -207.0Q336 -207 306 -263Q134 -32 112 17Q113 22 113.0 31.5Q113 41 102.0 41.0Q91 41 73.5 22.5Q56 4 56 -30Q56 -40 57 -46Q66 -112 240.5 -306.0Q415 -500 492 -542Q508 -550 516.0 -550.0Q524 -550 532.5 -545.0Q541 -540 541.0 -533.0Q541 -526 537 -522Q462 -444 447 -427L328 -289Q326 -286 326 -283Q326 -276 335 -276Q375 -276 443.5 -299.0Q512 -322 579.0 -356.5Q646 -391 695.0 -437.5Q744 -484 744 -524Q744 -557 681.0 -573.0Q618 -589 545.5 -589.0Q473 -589 389.0 -568.5Q305 -548 242.5 -518.0Q180 -488 130.0 -455.5Q80 -423 54.5 -398.5Q29 -374 29.0 -366.5Q29 -359 36.0 -359.0Q43 -359 74 -369Q174 -402 270 -458Q277 -462 279.5 -462.0Q282 -462 282.0 -459.5Q282 -457 269.5 -440.5Q257 -424 235.0 -400.5Q213 -377 187.0 -355.0Q161 -333 128.5 -317.5Q96 -302 65.5 -302.0Q35 -302 5.5 -326.5Q-24 -351 -24.0 -393.5Q-24 -436 18.0 -486.0Q60 -536 128.5 -581.0Q197 -626 299.0 -657.0Q401 -688 498.0 -688.0Q595 -688 684 -640ZM635 -44Q667 -44 714.0 -86.0Q761 -128 763 -144Q751 -154 737.5 -180.5Q724 -207 723 -207Q692 -178 668 -140Q630 -76 630 -52Q630 -44 635 -44ZM851 -289Q841 -289 809.5 -258.0Q778 -227 778 -215Q778 -212 784.0 -203.0Q790 -194 793 -194Q810 -194 831.5 -235.0Q853 -276 853.0 -282.5Q853 -289 851 -289ZM853 -160Q881 -160 940.5 -194.0Q1000 -228 1045 -262L1090 -297Q1099 -290 1099.0 -280.0Q1099 -270 1090 -262Q925 -109 840 -109Q834 -109 822 -111Q709 20 628 20Q574 12 560 -18Q552 -33 552 -56Q552 -122 628.0 -213.5Q704 -305 819 -348Q829 -348 834.0 -343.5Q839 -339 843.0 -338.5Q847 -338 853.5 -342.5Q860 -347 871.0 -347.5Q882 -348 894 -335Q910 -322 910 -303Q910 -247 853 -160ZM1403 -608Q1429 -608 1433 -596Q1433 -592 1383.5 -539.5Q1334 -487 1247.5 -395.5Q1161 -304 1099 -233Q1095 -230 1095.0 -225.0Q1095 -220 1097.5 -220.0Q1100 -220 1104 -224L1142 -254Q1183 -280 1232.5 -300.0Q1282 -320 1315 -320Q1335 -314 1352 -292Q1361 -283 1361 -271Q1361 -235 1272.5 -179.0Q1184 -123 1110 -112Q1109 -111 1109 -110Q1109 -102 1156.5 -53.5Q1204 -5 1230 10Q1251 20 1257 20Q1261 22 1261.0 25.0Q1261 28 1255 33Q1232 52 1208.0 52.0Q1184 52 1175.5 50.0Q1167 48 1159.0 45.0Q1151 42 1139.5 29.5Q1128 17 1116.5 4.5Q1105 -8 1079.0 -38.5Q1053 -69 1025 -99Q1021 -105 1016.0 -105.0Q1011 -105 1006 -100Q944 -53 924 4Q923 13 912 13H911Q870 13 856 -31Q856 -41 865 -59Q951 -188 1032.5 -277.0Q1114 -366 1323 -568Q1343 -584 1349.0 -589.0Q1355 -594 1361.5 -598.5Q1368 -603 1372 -604Q1380 -608 1392 -608ZM1264 -266Q1244 -265 1197.5 -238.0Q1151 -211 1114 -184L1078 -158Q1074 -154 1074.0 -151.5Q1074 -149 1077 -149Q1101 -149 1184.0 -199.5Q1267 -250 1267 -262ZM1563 -89Q1712 -169 1891 -302Q1900 -295 1900.0 -285.0Q1900 -275 1890.0 -266.0Q1880 -257 1861.5 -240.0Q1843 -223 1791.0 -179.0Q1739 -135 1694 -99Q1576 -4 1520 13Q1502 18 1481 18Q1447 18 1447 -35Q1447 -53 1469.0 -94.5Q1491 -136 1491 -155Q1491 -157 1488.0 -157.0Q1485 -157 1473 -148Q1334 -40 1304 2Q1298 11 1288 11Q1266 11 1260 -10Q1260 -40 1344.5 -162.0Q1429 -284 1543.0 -418.5Q1657 -553 1729 -608Q1750 -628 1827 -628Q1839 -625 1839.0 -618.0Q1839 -611 1832 -604Q1544 -326 1466 -219Q1462 -215 1455.5 -204.5Q1449 -194 1449 -191L1450 -190Q1454 -190 1513.0 -234.5Q1572 -279 1601 -298Q1610 -307 1639 -307Q1664 -304 1664 -291Q1664 -287 1662 -284Q1588 -179 1573 -150Q1543 -103 1543 -88Q1543 -83 1547.0 -83.0Q1551 -83 1563 -89ZM1746 -187Q1801 -225 1861 -269Q1829 -291 1820 -312Q1817 -319 1817 -322Q1817 -342 1830.0 -348.5Q1843 -355 1872 -355Q1883 -355 1937.0 -328.0Q1991 -301 2005.5 -301.0Q2020 -301 2046.0 -309.5Q2072 -318 2087.5 -318.0Q2103 -318 2110 -311Q2135 -278 2135.0 -271.0Q2135 -264 2128.5 -259.5Q2122 -255 2087.5 -231.0Q2053 -207 2020.0 -182.0Q1987 -157 1958.0 -126.0Q1929 -95 1929 -76Q1929 -73 1934 -73Q1988 -73 2298 -292Q2305 -292 2305.0 -279.5Q2305 -267 2226.0 -193.5Q2147 -120 2047.5 -49.5Q1948 21 1903 21Q1833 21 1833 -49Q1833 -87 1858.5 -122.5Q1884 -158 1966 -218Q1949 -218 1920.0 -226.5Q1891 -235 1883 -247Q1857 -224 1793 -170Q1778 -159 1754.0 -159.0Q1730 -159 1730.0 -166.5Q1730 -174 1746 -187ZM2434 -302Q2408 -302 2346.0 -248.5Q2284 -195 2284 -183Q2284 -181 2287 -181Q2309 -181 2374.5 -230.0Q2440 -279 2440 -297Q2440 -302 2434 -302ZM2221 18Q2144 18 2144 -76Q2144 -135 2195.5 -201.5Q2247 -268 2317.0 -310.5Q2387 -353 2441 -353Q2465 -353 2485.5 -334.0Q2506 -315 2506 -297Q2506 -264 2459.0 -222.5Q2412 -181 2360.5 -155.5Q2309 -130 2292.5 -130.0Q2276 -130 2268 -145Q2264 -148 2257.0 -148.0Q2250 -148 2234.0 -121.5Q2218 -95 2218.0 -78.5Q2218 -62 2230 -58Q2306 -58 2395.0 -102.5Q2484 -147 2641 -259Q2652 -267 2674.5 -283.0Q2697 -299 2701 -302Q2710 -295 2710.0 -285.0Q2710 -275 2701 -267Q2651 -217 2571.5 -155.0Q2492 -93 2389.0 -37.5Q2286 18 2221 18ZM2622 -66Q2655 -66 2752.5 -125.0Q2850 -184 2930 -243L3011 -302Q3020 -295 3020.0 -285.0Q3020 -275 3010.0 -266.0Q3000 -257 2981.5 -240.0Q2963 -223 2911.0 -179.0Q2859 -135 2814 -99Q2696 -4 2640 13Q2622 18 2603.0 18.0Q2584 18 2573.0 15.0Q2562 12 2549 2Q2523 -20 2523 -96Q2523 -117 2541.0 -160.0Q2559 -203 2600.5 -264.0Q2642 -325 2697.5 -386.0Q2753 -447 2838.5 -508.0Q2924 -569 3021 -607Q3036 -612 3048.0 -612.0Q3060 -612 3070.0 -601.5Q3080 -591 3084 -580L3089 -570Q3089 -547 3018 -469Q2945 -388 2849.5 -314.5Q2754 -241 2672 -189Q2605 -145 2605 -97Q2605 -66 2622 -66ZM2712 -273Q2737 -273 2863.5 -396.0Q2990 -519 2990 -533L2989 -535L2972 -527Q2920 -493 2833.5 -411.0Q2747 -329 2714 -283Q2710 -278 2710.0 -275.5Q2710 -273 2712 -273ZM3578 -152Q3579 -156 3579.0 -158.0Q3579 -160 3577.5 -160.0Q3576 -160 3571.5 -155.0Q3567 -150 3560.0 -141.0Q3553 -132 3530.5 -107.0Q3508 -82 3484 -60Q3419 2 3354 35Q3338 43 3319 43Q3246 43 3246 -67Q3246 -165 3339 -303Q3383 -367 3444.5 -428.5Q3506 -490 3575.0 -538.0Q3644 -586 3725.0 -615.5Q3806 -645 3883 -645Q3896 -645 3918 -636Q3955 -620 3955 -602Q3955 -592 3942 -591Q3937 -591 3937.0 -587.0Q3937 -583 3951.5 -571.5Q3966 -560 3966.0 -549.5Q3966 -539 3959 -531Q3909 -476 3879.0 -439.5Q3849 -403 3833.5 -385.0Q3818 -367 3798.5 -343.5Q3779 -320 3755.0 -284.5Q3731 -249 3711 -214Q3665 -129 3665.0 -58.5Q3665 12 3678.0 75.5Q3691 139 3705 153Q3705 156 3698 156Q3652 156 3619 120Q3559 53 3559 -56Q3559 -95 3578 -152ZM3709 -377 3901 -570Q3908 -577 3908.0 -580.0Q3908 -583 3903 -583Q3826 -571 3740.0 -520.0Q3654 -469 3584.0 -402.0Q3514 -335 3455.0 -265.0Q3396 -195 3363.5 -139.0Q3331 -83 3331 -59Q3331 -55 3336.5 -55.0Q3342 -55 3358.0 -62.5Q3374 -70 3468.5 -150.5Q3563 -231 3709 -377ZM3970 -331Q3978 -331 3996.5 -323.0Q4015 -315 4015 -305Q4015 -298 4010 -291L3935 -187Q3922 -171 3922.0 -169.0Q3922 -167 3923 -167L3928 -170Q4044 -251 4119 -312Q4133 -322 4142.5 -322.0Q4152 -322 4155 -320L4183 -312Q4193 -307 4193.0 -299.0Q4193 -291 4189 -286Q4170 -265 4145.5 -238.5Q4121 -212 4109.0 -198.5Q4097 -185 4082.0 -168.0Q4067 -151 4060.5 -142.0Q4054 -133 4046.0 -121.5Q4038 -110 4035 -102Q4029 -79 4029 -62Q4029 -53 4040.5 -53.0Q4052 -53 4082.5 -67.0Q4113 -81 4155.5 -110.0Q4198 -139 4268.5 -192.5Q4339 -246 4392 -283Q4401 -276 4401.0 -266.0Q4401 -256 4392 -248Q4360 -217 4311.0 -170.5Q4262 -124 4161.5 -46.0Q4061 32 4021 32Q3944 32 3944 -50Q3944 -81 3968 -115L4011 -174Q4017 -183 4017.0 -184.5Q4017 -186 4011 -181Q3837 -36 3789 -11Q3781 -6 3769 -6Q3736 -6 3736 -36Q3736 -46 3741 -54Q3815 -122 3845 -165Q3869 -189 3895.5 -232.0Q3922 -275 3940.5 -303.0Q3959 -331 3970 -331ZM4708 -608Q4734 -608 4738 -596Q4738 -592 4688.5 -539.5Q4639 -487 4552.5 -395.5Q4466 -304 4404 -233Q4400 -230 4400.0 -225.0Q4400 -220 4402.5 -220.0Q4405 -220 4409 -224L4447 -254Q4488 -280 4537.5 -300.0Q4587 -320 4620 -320Q4640 -314 4657 -292Q4666 -283 4666 -271Q4666 -235 4577.5 -179.0Q4489 -123 4415 -112Q4414 -111 4414 -110Q4414 -102 4461.5 -53.5Q4509 -5 4535 10Q4556 20 4562 20Q4566 22 4566.0 25.0Q4566 28 4560 33Q4537 52 4513.0 52.0Q4489 52 4480.5 50.0Q4472 48 4464.0 45.0Q4456 42 4444.5 29.5Q4433 17 4421.5 4.5Q4410 -8 4384.0 -38.5Q4358 -69 4330 -99Q4326 -105 4321.0 -105.0Q4316 -105 4311 -100Q4249 -53 4229 4Q4228 13 4217 13H4216Q4175 13 4161 -31Q4161 -41 4170 -59Q4256 -188 4337.5 -277.0Q4419 -366 4628 -568Q4648 -584 4654.0 -589.0Q4660 -594 4666.5 -598.5Q4673 -603 4677 -604Q4685 -608 4697 -608ZM4569 -266Q4549 -265 4502.5 -238.0Q4456 -211 4419 -184L4383 -158Q4379 -154 4379.0 -151.5Q4379 -149 4382 -149Q4406 -149 4489.0 -199.5Q4572 -250 4572 -262ZM4955 -495Q4965 -495 4968 -491Q4982 -474 4982.0 -463.5Q4982 -453 4976.0 -445.5Q4970 -438 4961.5 -428.5Q4953 -419 4927.5 -402.5Q4902 -386 4878 -386Q4860 -389 4860 -408Q4860 -438 4896.0 -466.5Q4932 -495 4955 -495ZM4715 -101Q4707 -87 4707.0 -76.0Q4707 -65 4719 -65Q4726 -65 4743 -71Q4930 -169 5109 -302Q5118 -295 5118.0 -285.0Q5118 -275 5108.0 -266.0Q5098 -257 5079.5 -240.0Q5061 -223 5009.0 -179.0Q4957 -135 4912 -99Q4794 -4 4738 13Q4720 18 4699 18Q4622 18 4622 -64Q4622 -96 4657.0 -155.5Q4692 -215 4729.0 -260.5Q4766 -306 4778 -311Q4796 -322 4817.0 -322.0Q4838 -322 4857 -314Q4863 -311 4863.0 -306.0Q4863 -301 4853.5 -291.0Q4844 -281 4824.5 -260.0Q4805 -239 4766.5 -187.5Q4728 -136 4715 -101ZM5363 -462 5414 -463Q5513 -463 5558 -435Q5580 -428 5580 -417Q5580 -409 5560.5 -406.0Q5541 -403 5425.5 -390.5Q5310 -378 5267 -376Q5248 -375 5179.5 -310.0Q5111 -245 5049.0 -167.0Q4987 -89 4987 -58Q4987 -53 4992.0 -49.5Q4997 -46 5004.5 -46.0Q5012 -46 5028 -52Q5218 -164 5397 -297Q5406 -290 5406.0 -280.0Q5406 -270 5396.0 -260.5Q5386 -251 5366.5 -233.0Q5347 -215 5294.0 -168.0Q5241 -121 5194 -84Q5068 18 5018 34Q5000 39 4975.5 39.0Q4951 39 4930.5 14.0Q4910 -11 4910.0 -54.0Q4910 -97 4965.5 -178.0Q5021 -259 5117 -344Q5126 -351 5126.0 -357.0Q5126 -363 5105 -363L5042 -361Q4909 -361 4905 -391Q4874 -397 4874 -409Q4874 -413 4878.0 -413.5Q4882 -414 4885.0 -414.5Q4888 -415 4895.0 -416.0Q4902 -417 5005.5 -432.0Q5109 -447 5241 -457L5310 -549Q5316 -561 5352.0 -561.0Q5388 -561 5388 -546Q5388 -541 5380 -528L5355 -493Q5350 -477 5349 -469Q5349 -462 5363 -462ZM648 178L754 184L860 189L965 194L1071 197L1177 201L1282 204L1388 206L1494 209L1599 211L1705 212L1811 213L1916 214L2022 215L2128 215L2233 215L2339 214L2445 213L2551 212L2656 210L2762 208L2868 206L2974 203L3079 200L3185 196L3291 192L3396 188L3502 184L3608 179L3713 173L3819 168L3925 162L4030 156L4136 150L4242 143L4347 136L4453 129L4559 121L4664 113L4770 106L4875 97L4981 89L5087 81L5192 72L5298 64L5403 55L5509 46L5615 37L5720 28L5720 24L5614 31L5508 38L5403 45L5297 51L5191 58L5085 64L4980 71L4874 77L4768 83L4663 89L4557 95L4451 101L4346 106L4240 111L4134 116L4029 121L3923 126L3817 130L3712 134L3606 138L3500 142L3395 146L3289 149L3184 152L3078 155L2972 158L2867 160L2761 162L2656 164L2550 166L2444 167L2339 169L2233 170L2128 171L2022 172L1916 172L1811 173L1705 173L1600 174L1494 174L1388 174L1283 174L1177 174L1071 174L966 174L860 173L754 173L649 174Z"/></svg></figcaption>
           </figure>
+          </div>
+          <div class="lately">
+            <div class="lately-head">Lately</div>
+            <ol>
+              <li><a href="./projects/nanosql.html"><span class="ln">01</span><span class="tag tag-lav">built</span><span class="lt"><b>nanoSQL: a text-to-SQL language model from scratch</b><small>December 2026</small></span></a></li>
+              <li><a href="https://medium.com/@pokhrelankit/why-llms-failed-to-count-the-rs-in-strawberry-583d829ceb10" target="_blank" rel="noopener"><span class="ln">02</span><span class="tag tag-mint">wrote</span><span class="lt"><b>Why LLMs failed to count the r's in strawberry</b><small>November 2026</small></span></a></li>
+              <li><a href="./projects/ndn-anomaly-detection.html"><span class="ln">03</span><span class="tag tag-sun">paper</span><span class="lt"><b>Network Anomaly Detection in Named Data Networking</b><small>First-author journal paper, under revision</small></span></a></li>
+            </ol>
+          </div>
         </div>
       </section>
-
       <!-- ============ FEATURED WORK ============ -->
       <section class="section">
         <div class="sec-head">
           <h2>Selected work</h2>
           <div class="sec-line"></div>
-          <a href="./projects.html" class="sec-more">all projects →</a>
         </div>
 
         <div class="proj-list proj-list-home">
@@ -292,9 +276,9 @@
               <img src="./assets/projects/ndn-anomaly-detection/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="proj-body">
-              <div class="proj-kicker">research · journal paper under revision · 2026</div>
-              <h3 class="proj-title"><a href="./projects/ndn-anomaly-detection.html">Catching Attacks in Named Data Networking</a></h3>
-              <p class="proj-sum">One unsupervised Isolation Forest, trained only on clean traffic, that detects two different NDN attacks on emulated and simulated networks.</p>
+              <div class="proj-kicker">journal paper · under revision · 2026</div>
+              <h3 class="proj-title"><a href="./projects/ndn-anomaly-detection.html">Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis</a></h3>
+              <p class="proj-sum">An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation.</p>
               
               <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
             </div>
@@ -304,9 +288,21 @@
               <img src="./assets/projects/midas/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="proj-body">
-              <div class="proj-kicker">research · undergraduate major project · ongoing · 2026</div>
-              <h3 class="proj-title"><a href="./projects/midas.html">MIDAS: When a Road Sign Hijacks the Model</a></h3>
-              <p class="proj-sum">Reproducing an attack where one sign in the camera view flips a vision-language model's driving decision, then finding where the hijack lives inside the model.</p>
+              <div class="proj-kicker">undergraduate major project · ongoing · 2026</div>
+              <h3 class="proj-title"><a href="./projects/midas.html">MIDAS: Multimodal Injection Detection via Attention and State Analysis</a></h3>
+              <p class="proj-sum">Our major project on prompt injection in vision-language models. We reproduced the CHAI sign-injection attack on InternVL2.5 using DriveLM driving scenes, and we are probing the model's hidden states to detect it.</p>
+              
+              <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
+            </div>
+          </article>
+          <article class="proj">
+            <div class="proj-media">
+              <img src="./assets/projects/nanosql/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="proj-body">
+              <div class="proj-kicker">language models · ongoing · 2026</div>
+              <h3 class="proj-title"><a href="./projects/nanosql.html">nanoSQL: A Text-to-SQL Language Model Built from Scratch</a></h3>
+              <p class="proj-sum">A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database.</p>
               
               <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
             </div>
@@ -316,9 +312,9 @@
               <img src="./assets/projects/spyder/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="proj-body">
-              <div class="proj-kicker">research · Samsung Innovation Campus AI capstone · 2026</div>
-              <h3 class="proj-title"><a href="./projects/spyder.html">SPYDER: One Photo, Hours of Footage</a></h3>
-              <p class="proj-sum">Find a person in low-resolution surveillance video from a single photo, and say &quot;no match&quot; honestly instead of always guessing.</p>
+              <div class="proj-kicker">Samsung Innovation Campus · AI capstone · 2026</div>
+              <h3 class="proj-title"><a href="./projects/spyder.html">SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video</a></h3>
+              <p class="proj-sum">Given one photo of a person, SPYDER searches recorded CCTV footage for them using face embeddings and FAISS. It reports &quot;no match&quot; when similarity falls below a calibrated threshold.</p>
               
               <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
             </div>
@@ -328,39 +324,16 @@
               <img src="./assets/projects/english-nepali-translation/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="proj-body">
-              <div class="proj-kicker">deep learning · nlp · 2026</div>
-              <h3 class="proj-title"><a href="./projects/english-nepali-translation.html">English to Nepali Translation, From Scratch</a></h3>
-              <p class="proj-sum">A 35M-parameter Transformer I wrote from the paper up and trained on a laptop, translating everyday English into fluent Nepali.</p>
-              
-              <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
-            </div>
-          </article>
-          <article class="proj">
-            <div class="proj-media">
-              <img src="./assets/projects/aakha/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-kicker">hackathon · assistive computer vision · 2026</div>
-              <h3 class="proj-title"><a href="./projects/aakha.html">Aakha: Walking Guidance for Blind Users</a></h3>
-              <p class="proj-sum">Turns a phone camera into short spoken cues for blind and low-vision walkers, with no LLM anywhere in the safety loop.</p>
-              
-              <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
-            </div>
-          </article>
-          <article class="proj">
-            <div class="proj-media">
-              <img src="./assets/projects/padel/cover.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-kicker">Layman AI · intern, now Junior AI Engineer · 2026</div>
-              <h3 class="proj-title"><a href="./projects/padel.html">Padel Match Analytics</a></h3>
-              <p class="proj-sum">Turning ordinary padel match footage into the things players and coaches actually ask about: who hit what, where everyone stood, and which points broke the rules.</p>
+              <div class="proj-kicker">transformer from scratch · 2026</div>
+              <h3 class="proj-title"><a href="./projects/english-nepali-translation.html">English-Nepali Neural Machine Translation</a></h3>
+              <p class="proj-sum">A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200.</p>
               
               <span class="proj-cta" aria-hidden="true">read the case study <span class="arr">→</span></span>
             </div>
           </article>
           <!-- featured:end -->
         </div>
+        <div class="sec-foot"><a href="./projects.html" class="btn btn-line">View all projects <span class="arr" aria-hidden="true">→</span></a></div>
       </section>
 
       <!-- ============ WRITING ============ -->
@@ -368,44 +341,36 @@
         <div class="sec-head">
           <h2>Writing</h2>
           <div class="sec-line"></div>
-          <a href="https://medium.com/@pokhrelankit" class="sec-more" target="_blank" rel="noopener">all on medium →</a>
         </div>
         <div class="post-grid">
           <!-- writing:start (generated by tools/build-projects.mjs from projects-data.js, do not edit by hand) -->
           <article class="post">
-            <div class="post-media"><img src="./assets/writing/spyder.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
+            <div class="post-body">
+              <div class="post-date">Nov 2026 · medium</div>
+              <h3 class="post-title"><a href="https://medium.com/@pokhrelankit/why-llms-failed-to-count-the-rs-in-strawberry-583d829ceb10" target="_blank" rel="noopener">Why LLMs Failed to Count the R's in Strawberry</a></h3>
+              <p>Language models read BPE token IDs, so they never see the letters in &quot;strawberry&quot;. How tokenization works, written while reading the GPT-2 paper.</p>
+              <div class="post-tags"><span class="tag tag-lav">llms</span><span class="tag tag-sky">tokenization</span></div>
+            </div>
+          </article>
+          <article class="post">
+            <div class="post-body">
+              <div class="post-date">Nov 2026 · medium</div>
+              <h3 class="post-title"><a href="https://medium.com/@pokhrelankit/computer-vision-before-deep-learning-understanding-how-machines-see-c5d178ee3e04" target="_blank" rel="noopener">Computer Vision Before Deep Learning: Understanding How Machines See</a></h3>
+              <p>The classical techniques behind computer vision, from Hubel and Wiesel's 1959 experiments to filtering, thresholding, feature detection, motion analysis and camera geometry.</p>
+              <div class="post-tags"><span class="tag tag-sky">computer vision</span><span class="tag tag-sun">math</span></div>
+            </div>
+          </article>
+          <article class="post">
             <div class="post-body">
               <div class="post-date">Nov 2026 · medium</div>
               <h3 class="post-title"><a href="https://medium.com/@pokhrelankit/one-shot-person-identification-from-low-resolution-surveillance-video-7aa439bb5fc3" target="_blank" rel="noopener">One-Shot Person Identification from Low-Resolution Surveillance Video</a></h3>
               <p>The problem and design behind SPYDER: finding one person across hours of low-resolution camera footage from a single photo.</p>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post-media"><img src="./assets/writing/llama2-finetuning.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
-            <div class="post-body">
-              <div class="post-date">Jan 2026 · medium</div>
-              <h3 class="post-title"><a href="https://medium.com/@pokhrelankit/fine-tuning-llama2-7b-on-personal-dataset-code-explanation-provided-4bcbfe956b3e" target="_blank" rel="noopener">Fine-tuning Llama 2 7B on a Personal Dataset</a></h3>
-              <p>Parameter-efficient fine-tuning with LoRA and QLoRA, walked through line by line on my own dataset.</p>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post-media"><img src="./assets/writing/optimizers.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
-            <div class="post-body">
-              <div class="post-date">Jul 2025 · medium</div>
-              <h3 class="post-title"><a href="https://medium.com/@pokhrelankit/optimizers-in-deep-learning-df988f1c8f21" target="_blank" rel="noopener">Optimizers in Deep Learning</a></h3>
-              <p>From SGD with momentum to Adam: how optimizers help a network train faster and converge.</p>
-            </div>
-          </article>
-          <article class="post">
-            <div class="post-media"><img src="./assets/writing/anthems.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
-            <div class="post-body">
-              <div class="post-date">Jun 2025 · medium</div>
-              <h3 class="post-title"><a href="https://medium.com/@pokhrelankit/how-i-used-ml-to-find-hidden-bonds-between-countries-through-their-anthems-b8b35122124a" target="_blank" rel="noopener">How I Used ML to Find Hidden Bonds Between Countries Through Their Anthems</a></h3>
-              <p>TF-IDF, PCA and K-Means on national anthem lyrics, grouping countries by their words instead of their borders.</p>
+              <div class="post-tags"><span class="tag tag-sky">computer vision</span><span class="tag tag-mint">research</span></div>
             </div>
           </article>
           <!-- writing:end -->
         </div>
+        <div class="sec-foot"><a href="./writing.html" class="btn btn-line">View all writing <span class="arr" aria-hidden="true">→</span></a></div>
       </section>
 
       <!-- a tiny Sanskrit end line, no translation; rotates per visit -->

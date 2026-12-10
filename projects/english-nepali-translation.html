@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js')</script>
-  <title>English to Nepali Translation, From Scratch | Ankit Pokhrel</title>
-  <meta name="description" content="A 35M-parameter Transformer I wrote from the paper up and trained on a laptop, translating everyday English into fluent Nepali." />
+  <title>English-Nepali Neural Machine Translation | Ankit Pokhrel</title>
+  <meta name="description" content="A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200." />
   <link rel="canonical" href="https://www.pokhrelankit.com.np/projects/english-nepali-translation.html" />
   <meta name="author" content="Ankit Pokhrel" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -13,17 +13,17 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.pokhrelankit.com.np/projects/english-nepali-translation.html" />
-  <meta property="og:title" content="English to Nepali Translation, From Scratch | Ankit Pokhrel" />
-  <meta property="og:description" content="A 35M-parameter Transformer I wrote from the paper up and trained on a laptop, translating everyday English into fluent Nepali." />
+  <meta property="og:title" content="English-Nepali Neural Machine Translation | Ankit Pokhrel" />
+  <meta property="og:description" content="A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200." />
   <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/projects/english-nepali-translation/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="English to Nepali Translation, From Scratch" />
+  <meta property="og:image:alt" content="English-Nepali Neural Machine Translation" />
   <meta property="og:site_name" content="Ankit Pokhrel" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="English to Nepali Translation, From Scratch | Ankit Pokhrel" />
-  <meta name="twitter:description" content="A 35M-parameter Transformer I wrote from the paper up and trained on a laptop, translating everyday English into fluent Nepali." />
+  <meta name="twitter:title" content="English-Nepali Neural Machine Translation | Ankit Pokhrel" />
+  <meta name="twitter:description" content="A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200." />
   <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/projects/english-nepali-translation/og.jpg" />
   <meta name="twitter:site" content="@_pokhrelankit" />
   <meta name="twitter:creator" content="@_pokhrelankit" />
@@ -36,7 +36,7 @@
         "@type": "WebPage",
         "@id": "https://www.pokhrelankit.com.np/projects/english-nepali-translation.html#webpage",
         "url": "https://www.pokhrelankit.com.np/projects/english-nepali-translation.html",
-        "name": "English to Nepali Translation, From Scratch | Ankit Pokhrel",
+        "name": "English-Nepali Neural Machine Translation | Ankit Pokhrel",
         "isPartOf": {
           "@id": "https://www.pokhrelankit.com.np/#website"
         },
@@ -47,8 +47,8 @@
       {
         "@type": "SoftwareSourceCode",
         "@id": "https://www.pokhrelankit.com.np/projects/english-nepali-translation.html#work",
-        "name": "English to Nepali Translation, From Scratch",
-        "description": "A 35M-parameter Transformer I wrote from the paper up and trained on a laptop, translating everyday English into fluent Nepali.",
+        "name": "English-Nepali Neural Machine Translation",
+        "description": "A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200.",
         "url": "https://www.pokhrelankit.com.np/projects/english-nepali-translation.html",
         "image": "https://www.pokhrelankit.com.np/assets/projects/english-nepali-translation/og.jpg",
         "dateCreated": "2026",
@@ -76,7 +76,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "English to Nepali Translation, From Scratch",
+            "name": "English-Nepali Neural Machine Translation",
             "item": "https://www.pokhrelankit.com.np/projects/english-nepali-translation.html"
           }
         ]
@@ -88,7 +88,8 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -99,8 +100,9 @@
       <a href="../" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
       <div class="nav-links">
         <a href="../">home</a>
-        <a href="../projects.html" class="active">projects</a>
         <a href="../about.html">about</a>
+        <a href="../projects.html" class="active">projects</a>
+        <a href="../writing.html">writing</a>
         <a href="../gallery.html">gallery</a>
         <a href="../contact.html">contact</a>
       </div>
@@ -111,8 +113,9 @@
   </nav>
   <div class="nav-mobile" id="nav-mobile">
     <a href="../">home</a>
-    <a href="../projects.html" class="active">projects</a>
     <a href="../about.html">about</a>
+    <a href="../projects.html" class="active">projects</a>
+    <a href="../writing.html">writing</a>
     <a href="../gallery.html">gallery</a>
     <a href="../contact.html">contact</a>
   </div>
@@ -120,9 +123,9 @@
   <main id="main" class="cs article">
     <a class="art-back" href="../projects.html">← all projects</a>
     <header class="art-head">
-      <div class="art-kicker">deep learning · nlp</div>
-      <h1>English to Nepali Translation, From Scratch</h1>
-      <p class="art-sub">A 35M-parameter Transformer I wrote from the paper up and trained on a laptop, translating everyday English into fluent Nepali.</p>
+      <div class="art-kicker">transformer from scratch</div>
+      <h1>English-Nepali Neural Machine Translation</h1>
+      <p class="art-sub">A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200.</p>
       <div class="byline">
         <img src="../assets/profile.webp" width="44" height="44" alt="" />
         <div>
@@ -136,13 +139,13 @@
       <button class="zoom" type="button" data-full="../assets/projects/english-nepali-translation/demo.webp" aria-label="Enlarge image: The translator on Hugging Face Spaces translating an English sentence into Nepali">
         <img src="../assets/projects/english-nepali-translation/demo.webp" width="1600" height="438" alt="The translator on Hugging Face Spaces translating an English sentence into Nepali" fetchpriority="high" decoding="async" />
       </button>
-      <figcaption>My sentence, its real output. The demo sleeps when idle, so give it about a minute to wake.</figcaption>
+      <figcaption>The live demo on Hugging Face Spaces. It sleeps when idle and takes about a minute to start.</figcaption>
     </figure>
 
     <article class="art-body">
         <h2>Why build it from scratch</h2>
         <p>I wanted to understand Transformers by building one with no translation library doing the hard parts: multi-head self and cross attention, sinusoidal positional encodings, the warmup learning-rate schedule, label smoothing. All of it is written by hand in PyTorch.</p>
-        <h2>It started as Sanskrit</h2>
+        <h2>First version: Sanskrit to English</h2>
         <p>The first version translated Sanskrit to English, character by character. Ten epochs took about 18 hours on my M2 Air and produced phonetic mush. Around 80% of the attention compute was being spent on padding.</p>
         <p>Switching to BPE tokens and length-bucketed batches made epochs <b>about 12x faster</b> and the English fluent, but the scores stayed in single digits. The model wasn't the problem. The corpus was 73k pairs of epic verse with loose, literary translations. In low-resource translation the data is the model, so I moved to a language pair with about 20 times more data and a standard benchmark.</p>
         <h2>What I built</h2>
@@ -179,8 +182,8 @@ HYP : रिमोट स्थानहरूमा, सेल फोन कभ
 
     <div class="art-more" role="navigation" aria-label="more case studies">
       <div class="art-more-label">More from Ankit</div>
-      <a href="spyder.html"><span>previous</span>SPYDER: One Photo, Hours of Footage</a>
-      <a href="aakha.html"><span>next</span>Aakha: Walking Guidance for Blind Users</a>
+      <a href="spyder.html"><span>previous</span>SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video</a>
+      <a href="nanosql.html"><span>next</span>nanoSQL: A Text-to-SQL Language Model Built from Scratch</a>
     </div>
   </main>
 

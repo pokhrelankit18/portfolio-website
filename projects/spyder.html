@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js')</script>
-  <title>SPYDER: One Photo, Hours of Footage | Ankit Pokhrel</title>
-  <meta name="description" content="Find a person in low-resolution surveillance video from a single photo, and say &quot;no match&quot; honestly instead of always guessing." />
+  <title>SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video | Ankit Pokhrel</title>
+  <meta name="description" content="Given one photo of a person, SPYDER searches recorded CCTV footage for them using face embeddings and FAISS. It reports &quot;no match&quot; when similarity falls below a calibrated threshold." />
   <link rel="canonical" href="https://www.pokhrelankit.com.np/projects/spyder.html" />
   <meta name="author" content="Ankit Pokhrel" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -13,17 +13,17 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.pokhrelankit.com.np/projects/spyder.html" />
-  <meta property="og:title" content="SPYDER: One Photo, Hours of Footage | Ankit Pokhrel" />
-  <meta property="og:description" content="Find a person in low-resolution surveillance video from a single photo, and say &quot;no match&quot; honestly instead of always guessing." />
+  <meta property="og:title" content="SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video | Ankit Pokhrel" />
+  <meta property="og:description" content="Given one photo of a person, SPYDER searches recorded CCTV footage for them using face embeddings and FAISS. It reports &quot;no match&quot; when similarity falls below a calibrated threshold." />
   <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/projects/spyder/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="SPYDER: One Photo, Hours of Footage" />
+  <meta property="og:image:alt" content="SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video" />
   <meta property="og:site_name" content="Ankit Pokhrel" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SPYDER: One Photo, Hours of Footage | Ankit Pokhrel" />
-  <meta name="twitter:description" content="Find a person in low-resolution surveillance video from a single photo, and say &quot;no match&quot; honestly instead of always guessing." />
+  <meta name="twitter:title" content="SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video | Ankit Pokhrel" />
+  <meta name="twitter:description" content="Given one photo of a person, SPYDER searches recorded CCTV footage for them using face embeddings and FAISS. It reports &quot;no match&quot; when similarity falls below a calibrated threshold." />
   <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/projects/spyder/og.jpg" />
   <meta name="twitter:site" content="@_pokhrelankit" />
   <meta name="twitter:creator" content="@_pokhrelankit" />
@@ -36,7 +36,7 @@
         "@type": "WebPage",
         "@id": "https://www.pokhrelankit.com.np/projects/spyder.html#webpage",
         "url": "https://www.pokhrelankit.com.np/projects/spyder.html",
-        "name": "SPYDER: One Photo, Hours of Footage | Ankit Pokhrel",
+        "name": "SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video | Ankit Pokhrel",
         "isPartOf": {
           "@id": "https://www.pokhrelankit.com.np/#website"
         },
@@ -47,8 +47,8 @@
       {
         "@type": "CreativeWork",
         "@id": "https://www.pokhrelankit.com.np/projects/spyder.html#work",
-        "name": "SPYDER: One Photo, Hours of Footage",
-        "description": "Find a person in low-resolution surveillance video from a single photo, and say \"no match\" honestly instead of always guessing.",
+        "name": "SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video",
+        "description": "Given one photo of a person, SPYDER searches recorded CCTV footage for them using face embeddings and FAISS. It reports \"no match\" when similarity falls below a calibrated threshold.",
         "url": "https://www.pokhrelankit.com.np/projects/spyder.html",
         "image": "https://www.pokhrelankit.com.np/assets/projects/spyder/og.jpg",
         "dateCreated": "2026",
@@ -75,7 +75,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "SPYDER: One Photo, Hours of Footage",
+            "name": "SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video",
             "item": "https://www.pokhrelankit.com.np/projects/spyder.html"
           }
         ]
@@ -87,7 +87,8 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -98,8 +99,9 @@
       <a href="../" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
       <div class="nav-links">
         <a href="../">home</a>
-        <a href="../projects.html" class="active">projects</a>
         <a href="../about.html">about</a>
+        <a href="../projects.html" class="active">projects</a>
+        <a href="../writing.html">writing</a>
         <a href="../gallery.html">gallery</a>
         <a href="../contact.html">contact</a>
       </div>
@@ -110,8 +112,9 @@
   </nav>
   <div class="nav-mobile" id="nav-mobile">
     <a href="../">home</a>
-    <a href="../projects.html" class="active">projects</a>
     <a href="../about.html">about</a>
+    <a href="../projects.html" class="active">projects</a>
+    <a href="../writing.html">writing</a>
     <a href="../gallery.html">gallery</a>
     <a href="../contact.html">contact</a>
   </div>
@@ -119,9 +122,9 @@
   <main id="main" class="cs article">
     <a class="art-back" href="../projects.html">← all projects</a>
     <header class="art-head">
-      <div class="art-kicker">research · Samsung Innovation Campus AI capstone</div>
-      <h1>SPYDER: One Photo, Hours of Footage</h1>
-      <p class="art-sub">Find a person in low-resolution surveillance video from a single photo, and say &quot;no match&quot; honestly instead of always guessing.</p>
+      <div class="art-kicker">Samsung Innovation Campus · AI capstone</div>
+      <h1>SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video</h1>
+      <p class="art-sub">Given one photo of a person, SPYDER searches recorded CCTV footage for them using face embeddings and FAISS. It reports &quot;no match&quot; when similarity falls below a calibrated threshold.</p>
       <div class="byline">
         <img src="../assets/profile.webp" width="44" height="44" alt="" />
         <div>
@@ -135,7 +138,7 @@
       <button class="zoom" type="button" data-full="../assets/projects/spyder/command.webp" aria-label="Enlarge image: SPYDER command screen with camera tiles, a watchlist, an unverified alert and an activity feed">
         <img src="../assets/projects/spyder/command.webp" width="1800" height="1125" alt="SPYDER command screen with camera tiles, a watchlist, an unverified alert and an activity feed" fetchpriority="high" decoding="async" />
       </button>
-      <figcaption>The command screen from the UI prototype. Silhouettes stand in for faces: volunteer footage never leaves the collecting laptop.</figcaption>
+      <figcaption>Command screen of the SPYDER interface. Faces are shown as silhouettes because volunteer footage stays on the collection laptop.</figcaption>
     </figure>
 
     <article class="art-body">
@@ -150,7 +153,7 @@
           <li><b>A calibrated threshold</b> set from strangers' scores at a target false-alarm rate, so "no match" is a real answer.</li>
           <li>31 REST endpoints plus a WebSocket event channel, 63 automated backend tests, and CI.</li>
         </ul>
-        <h2>Built to produce leads, not verdicts</h2>
+        <h2>Human review and data handling</h2>
         <p>Every candidate is marked <b>unverified</b> and needs a human to hold-to-confirm or reject. No raw live video is stored, only alert evidence (the best face and one frame), and expired data is garbage-collected. Volunteers gave written consent, and their data stays on the collecting machine.</p>
         <figure class="cs-fig">
           <button class="zoom" type="button" data-full="../assets/projects/spyder/boot.webp" aria-label="Enlarge image: SPYDER sign-in screen with system status checks">
@@ -158,7 +161,7 @@
           </button>
           <figcaption>Sign-in: every action is written to an activity log under the operator's ID.</figcaption>
         </figure>
-        <h2>Fast enough for a laptop</h2>
+        <h2>Speed on a laptop</h2>
         <p>On a MacBook Air M2 with CoreML, face detection takes about 18 ms per frame and each embedding 3-5 ms. Indexing recorded video at 5 sampled frames per second runs about <b>7.5x faster than real time</b>, so an hour of footage takes roughly 8 minutes, and searching a video's faces takes about 0.04 ms per query.</p>
         <h2>Status</h2>
         <p>All software milestones are built and tested. What's left is the evaluation itself: recording the consented volunteer gallery and running the degradation, calibration and subgroup experiments.</p>
@@ -175,8 +178,8 @@
 
     <div class="art-more" role="navigation" aria-label="more case studies">
       <div class="art-more-label">More from Ankit</div>
-      <a href="midas.html"><span>previous</span>MIDAS: When a Road Sign Hijacks the Model</a>
-      <a href="english-nepali-translation.html"><span>next</span>English to Nepali Translation, From Scratch</a>
+      <a href="midas.html"><span>previous</span>MIDAS: Multimodal Injection Detection via Attention and State Analysis</a>
+      <a href="english-nepali-translation.html"><span>next</span>English-Nepali Neural Machine Translation</a>
     </div>
   </main>
 

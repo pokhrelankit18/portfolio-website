@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js')</script>
+  <title>Writing | Ankit Pokhrel</title>
+  <meta name="description" content="Articles by Ankit Pokhrel on Medium about language models, computer vision and machine learning." />
+  <link rel="canonical" href="https://www.pokhrelankit.com.np/writing.html" />
+  <meta name="author" content="Ankit Pokhrel" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#f3efe6" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.pokhrelankit.com.np/writing.html" />
+  <meta property="og:title" content="Writing | Ankit Pokhrel" />
+  <meta property="og:description" content="Articles by Ankit Pokhrel on Medium about language models, computer vision and machine learning." />
+  <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ankit Pokhrel" />
+  <meta property="og:site_name" content="Ankit Pokhrel" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Writing | Ankit Pokhrel" />
+  <meta name="twitter:description" content="Articles by Ankit Pokhrel on Medium about language models, computer vision and machine learning." />
+  <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/og-card.jpg" />
+  <meta name="twitter:site" content="@_pokhrelankit" />
+  <meta name="twitter:creator" content="@_pokhrelankit" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Writing",
+    "url": "https://www.pokhrelankit.com.np/writing.html",
+    "author": {
+      "@type": "Person",
+      "name": "Ankit Pokhrel",
+      "url": "https://www.pokhrelankit.com.np/"
+    },
+    "hasPart": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Why LLMs Failed to Count the R's in Strawberry",
+        "url": "https://medium.com/@pokhrelankit/why-llms-failed-to-count-the-rs-in-strawberry-583d829ceb10",
+        "description": "Language models read BPE token IDs, so they never see the letters in \"strawberry\". How tokenization works, written while reading the GPT-2 paper."
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Computer Vision Before Deep Learning: Understanding How Machines See",
+        "url": "https://medium.com/@pokhrelankit/computer-vision-before-deep-learning-understanding-how-machines-see-c5d178ee3e04",
+        "description": "The classical techniques behind computer vision, from Hubel and Wiesel's 1959 experiments to filtering, thresholding, feature detection, motion analysis and camera geometry."
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "One-Shot Person Identification from Low-Resolution Surveillance Video",
+        "url": "https://medium.com/@pokhrelankit/one-shot-person-identification-from-low-resolution-surveillance-video-7aa439bb5fc3",
+        "description": "The problem and design behind SPYDER: finding one person across hours of low-resolution camera footage from a single photo."
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Fine-tuning Llama 2 7B on a Personal Dataset",
+        "url": "https://medium.com/@pokhrelankit/fine-tuning-llama2-7b-on-personal-dataset-code-explanation-provided-4bcbfe956b3e",
+        "description": "Parameter-efficient fine-tuning with LoRA and QLoRA, walked through line by line on my own dataset."
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Optimizers in Deep Learning",
+        "url": "https://medium.com/@pokhrelankit/optimizers-in-deep-learning-df988f1c8f21",
+        "description": "From SGD with momentum to Adam: how optimizers help a network train faster and converge."
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "How I Used ML to Find Hidden Bonds Between Countries Through Their Anthems",
+        "url": "https://medium.com/@pokhrelankit/how-i-used-ml-to-find-hidden-bonds-between-countries-through-their-anthems-b8b35122124a",
+        "description": "TF-IDF, PCA and K-Means on national anthem lyrics, grouping countries by their words instead of their borders."
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="./" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
+      <div class="nav-links">
+        <a href="./">home</a>
+        <a href="./about.html">about</a>
+        <a href="./projects.html">projects</a>
+        <a href="./writing.html" class="active">writing</a>
+        <a href="./gallery.html">gallery</a>
+        <a href="./contact.html">contact</a>
+      </div>
+      <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="./">home</a>
+    <a href="./about.html">about</a>
+    <a href="./projects.html">projects</a>
+    <a href="./writing.html" class="active">writing</a>
+    <a href="./gallery.html">gallery</a>
+    <a href="./contact.html">contact</a>
+  </div>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="crumb"><b>~/ankit</b> $ ls ./writing</div>
+      <h1>Writing.</h1>
+      <p>Notes on what I'm learning and building, mostly about language models and computer vision. Everything is on <a href="https://medium.com/@pokhrelankit" target="_blank" rel="noopener">Medium</a>.</p>
+    </div>
+    <section class="section">
+      <div class="sec-head"><h2>All posts</h2><div class="sec-line"></div><span class="sec-note">6 articles</span></div>
+      <div class="wpost-list">
+        <article class="wpost">
+          <div class="wpost-media"><img src="./assets/writing/strawberry.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
+          <div class="wpost-body">
+            <div class="post-date">Nov 2026 · medium</div>
+            <h2 class="wpost-title"><a href="https://medium.com/@pokhrelankit/why-llms-failed-to-count-the-rs-in-strawberry-583d829ceb10" target="_blank" rel="noopener">Why LLMs Failed to Count the R's in Strawberry</a></h2>
+            <p>Language models read BPE token IDs, so they never see the letters in &quot;strawberry&quot;. How tokenization works, written while reading the GPT-2 paper.</p>
+            <div class="post-tags"><span class="tag tag-lav">llms</span><span class="tag tag-sky">tokenization</span><span class="wpost-cta">Read on Medium <span aria-hidden="true">↗</span></span></div>
+          </div>
+        </article>
+        <article class="wpost">
+          <div class="wpost-media"><img src="./assets/writing/computer-vision-before-dl.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
+          <div class="wpost-body">
+            <div class="post-date">Nov 2026 · medium</div>
+            <h2 class="wpost-title"><a href="https://medium.com/@pokhrelankit/computer-vision-before-deep-learning-understanding-how-machines-see-c5d178ee3e04" target="_blank" rel="noopener">Computer Vision Before Deep Learning: Understanding How Machines See</a></h2>
+            <p>The classical techniques behind computer vision, from Hubel and Wiesel's 1959 experiments to filtering, thresholding, feature detection, motion analysis and camera geometry.</p>
+            <div class="post-tags"><span class="tag tag-sky">computer vision</span><span class="tag tag-sun">math</span><span class="wpost-cta">Read on Medium <span aria-hidden="true">↗</span></span></div>
+          </div>
+        </article>
+        <article class="wpost">
+          <div class="wpost-media"><img src="./assets/writing/spyder.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
+          <div class="wpost-body">
+            <div class="post-date">Nov 2026 · medium</div>
+            <h2 class="wpost-title"><a href="https://medium.com/@pokhrelankit/one-shot-person-identification-from-low-resolution-surveillance-video-7aa439bb5fc3" target="_blank" rel="noopener">One-Shot Person Identification from Low-Resolution Surveillance Video</a></h2>
+            <p>The problem and design behind SPYDER: finding one person across hours of low-resolution camera footage from a single photo.</p>
+            <div class="post-tags"><span class="tag tag-sky">computer vision</span><span class="tag tag-mint">research</span><span class="wpost-cta">Read on Medium <span aria-hidden="true">↗</span></span></div>
+          </div>
+        </article>
+        <article class="wpost">
+          <div class="wpost-media"><img src="./assets/writing/llama2-finetuning.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
+          <div class="wpost-body">
+            <div class="post-date">Jan 2026 · medium</div>
+            <h2 class="wpost-title"><a href="https://medium.com/@pokhrelankit/fine-tuning-llama2-7b-on-personal-dataset-code-explanation-provided-4bcbfe956b3e" target="_blank" rel="noopener">Fine-tuning Llama 2 7B on a Personal Dataset</a></h2>
+            <p>Parameter-efficient fine-tuning with LoRA and QLoRA, walked through line by line on my own dataset.</p>
+            <div class="post-tags"><span class="tag tag-lav">llms</span><span class="tag tag-lav">fine-tuning</span><span class="wpost-cta">Read on Medium <span aria-hidden="true">↗</span></span></div>
+          </div>
+        </article>
+        <article class="wpost">
+          <div class="wpost-media"><img src="./assets/writing/optimizers.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
+          <div class="wpost-body">
+            <div class="post-date">Jul 2025 · medium</div>
+            <h2 class="wpost-title"><a href="https://medium.com/@pokhrelankit/optimizers-in-deep-learning-df988f1c8f21" target="_blank" rel="noopener">Optimizers in Deep Learning</a></h2>
+            <p>From SGD with momentum to Adam: how optimizers help a network train faster and converge.</p>
+            <div class="post-tags"><span class="tag tag-sun">deep learning</span><span class="wpost-cta">Read on Medium <span aria-hidden="true">↗</span></span></div>
+          </div>
+        </article>
+        <article class="wpost">
+          <div class="wpost-media"><img src="./assets/writing/anthems.webp" width="960" height="600" alt="" loading="lazy" decoding="async" /></div>
+          <div class="wpost-body">
+            <div class="post-date">Jun 2025 · medium</div>
+            <h2 class="wpost-title"><a href="https://medium.com/@pokhrelankit/how-i-used-ml-to-find-hidden-bonds-between-countries-through-their-anthems-b8b35122124a" target="_blank" rel="noopener">How I Used ML to Find Hidden Bonds Between Countries Through Their Anthems</a></h2>
+            <p>TF-IDF, PCA and K-Means on national anthem lyrics, grouping countries by their words instead of their borders.</p>
+            <div class="post-tags"><span class="tag tag-sun">nlp</span><span class="tag tag-lav">clustering</span><span class="wpost-cta">Read on Medium <span aria-hidden="true">↗</span></span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <span>lalitpur, np</span>
+      <span id="foot-clock"></span>
+      <div class="foot-right">
+        <span>© <span class="foot-year">2026</span> ankit pokhrel</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js')</script>
   <title>Padel Match Analytics | Ankit Pokhrel</title>
-  <meta name="description" content="Turning ordinary padel match footage into the things players and coaches actually ask about: who hit what, where everyone stood, and which points broke the rules." />
+  <meta name="description" content="A computer-vision backend for a padel analytics company. From one match video it reports where each player stood, every ball hit and its shot type, and points that broke the rules." />
   <link rel="canonical" href="https://www.pokhrelankit.com.np/projects/padel.html" />
   <meta name="author" content="Ankit Pokhrel" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.pokhrelankit.com.np/projects/padel.html" />
   <meta property="og:title" content="Padel Match Analytics | Ankit Pokhrel" />
-  <meta property="og:description" content="Turning ordinary padel match footage into the things players and coaches actually ask about: who hit what, where everyone stood, and which points broke the rules." />
+  <meta property="og:description" content="A computer-vision backend for a padel analytics company. From one match video it reports where each player stood, every ball hit and its shot type, and points that broke the rules." />
   <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/projects/padel/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Padel Match Analytics | Ankit Pokhrel" />
-  <meta name="twitter:description" content="Turning ordinary padel match footage into the things players and coaches actually ask about: who hit what, where everyone stood, and which points broke the rules." />
+  <meta name="twitter:description" content="A computer-vision backend for a padel analytics company. From one match video it reports where each player stood, every ball hit and its shot type, and points that broke the rules." />
   <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/projects/padel/og.jpg" />
   <meta name="twitter:site" content="@_pokhrelankit" />
   <meta name="twitter:creator" content="@_pokhrelankit" />
@@ -48,7 +48,7 @@
         "@type": "CreativeWork",
         "@id": "https://www.pokhrelankit.com.np/projects/padel.html#work",
         "name": "Padel Match Analytics",
-        "description": "Turning ordinary padel match footage into the things players and coaches actually ask about: who hit what, where everyone stood, and which points broke the rules.",
+        "description": "A computer-vision backend for a padel analytics company. From one match video it reports where each player stood, every ball hit and its shot type, and points that broke the rules.",
         "url": "https://www.pokhrelankit.com.np/projects/padel.html",
         "image": "https://www.pokhrelankit.com.np/assets/projects/padel/og.jpg",
         "dateCreated": "2026",
@@ -87,7 +87,8 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -98,8 +99,9 @@
       <a href="../" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
       <div class="nav-links">
         <a href="../">home</a>
-        <a href="../projects.html" class="active">projects</a>
         <a href="../about.html">about</a>
+        <a href="../projects.html" class="active">projects</a>
+        <a href="../writing.html">writing</a>
         <a href="../gallery.html">gallery</a>
         <a href="../contact.html">contact</a>
       </div>
@@ -110,8 +112,9 @@
   </nav>
   <div class="nav-mobile" id="nav-mobile">
     <a href="../">home</a>
-    <a href="../projects.html" class="active">projects</a>
     <a href="../about.html">about</a>
+    <a href="../projects.html" class="active">projects</a>
+    <a href="../writing.html">writing</a>
     <a href="../gallery.html">gallery</a>
     <a href="../contact.html">contact</a>
   </div>
@@ -119,9 +122,9 @@
   <main id="main" class="cs article">
     <a class="art-back" href="../projects.html">← all projects</a>
     <header class="art-head">
-      <div class="art-kicker">Layman AI · intern, now Junior AI Engineer</div>
+      <div class="art-kicker">Layman AI · client project</div>
       <h1>Padel Match Analytics</h1>
-      <p class="art-sub">Turning ordinary padel match footage into the things players and coaches actually ask about: who hit what, where everyone stood, and which points broke the rules.</p>
+      <p class="art-sub">A computer-vision backend for a padel analytics company. From one match video it reports where each player stood, every ball hit and its shot type, and points that broke the rules.</p>
       <div class="byline">
         <img src="../assets/profile.webp" width="44" height="44" alt="" />
         <div>
@@ -135,7 +138,7 @@
       <button class="zoom" type="button" data-full="../assets/projects/padel/overlay.gif" aria-label="Enlarge image: Animated padel rally with court zones, player IDs, rackets, pose and shot labels drawn over the footage">
         <img src="../assets/projects/padel/overlay.gif" width="640" height="360" alt="Animated padel rally with court zones, player IDs, rackets, pose and shot labels drawn over the footage" fetchpriority="high" decoding="async" />
       </button>
-      <figcaption>One rally as the client sees it: every player tagged, every hit marked, every shot named.</figcaption>
+      <figcaption>One rally from a client match, with players, hits and shot types marked.</figcaption>
     </figure>
 
     <article class="art-body">
@@ -156,8 +159,8 @@
           <li><b>Coaches</b> jump straight to the moments worth talking about, such as every serve or every lost point, instead of scrubbing through an hour of video. Heatmaps make positioning problems obvious at a glance.</li>
           <li><b>Clubs and the client's app</b> get structured data for every match, so they can track a player over a season, compare players, or build highlight reels automatically.</li>
         </ul>
-        <h2>Making it trustworthy</h2>
-        <p>The hardest part was making the numbers believable. In an early client demo the system counted hits that never happened. When I went through it frame by frame, more than a third of the hits it reported were the ball simply flying past a racket. I rebuilt the hit detection to look for the ball actually changing direction at a racket, then checked it against a minute of play I had labelled by hand. It now catches <b>78%</b> of real hits, and on the far side of the court, where players look tiny, it finds 7 of 9 hits instead of 1.</p>
+        <h2>Hit detection accuracy</h2>
+        <p>In an early client demo the system counted hits that never happened. When I went through it frame by frame, more than a third of the hits it reported were the ball simply flying past a racket. I rebuilt the hit detection to look for the ball actually changing direction at a racket, then checked it against a minute of play I had labelled by hand. It now catches <b>78%</b> of real hits, and on the far side of the court, where players look tiny, it finds 7 of 9 hits instead of 1.</p>
     </article>
 
     <div class="art-foot">
@@ -172,8 +175,8 @@
 
     <div class="art-more" role="navigation" aria-label="more case studies">
       <div class="art-more-label">More from Ankit</div>
-      <a href="gym-guru.html"><span>previous</span>TOFU: An AI Trainer in Five Minutes a Day</a>
-      <a href="ndn-anomaly-detection.html"><span>next</span>Catching Attacks in Named Data Networking</a>
+      <a href="gym-guru.html"><span>previous</span>TOFU: AI Personal Trainer with Camera-Based Form Tracking</a>
+      <a href="ndn-anomaly-detection.html"><span>next</span>Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis</a>
     </div>
   </main>
 

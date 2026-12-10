@@ -45,14 +45,16 @@ Each case study has its own page under https://www.pokhrelankit.com.np/projects/
   hit detection against hand-labelled ground truth: 78% recall / 66%
   precision, far-court hits 1/9 -> 7/9. Fixed-roster player tracking with
   motion + appearance + Hungarian assignment. /projects/padel.html
-- **Network Anomaly Detection in Named Data Networking** (first author;
+- **Network Anomaly Detection in Named Data Networking through Isolation
+  Forest-Based Behavioral Analysis** (first author;
   journal paper under revision; with Babu R. Dawadi and Dibakar Raj Pant):
   one unsupervised Isolation Forest trained on clean traffic, evaluated on
   miniNDN emulation and ndnSIM simulation. 89.1-98.3% IFA attacker
   detection at <4.7% FPR; detection floors of ~44 Interests/s (Cache
   Pollution) vs ~1.8 Interests/s (Interest Flooding) across 297 runs.
   /projects/ndn-anomaly-detection.html
-- **MIDAS** (undergraduate major project, ongoing, supervised by Assoc.
+- **MIDAS: Multimodal Injection Detection via Attention and State Analysis**
+  (undergraduate major project, ongoing, supervised by Assoc.
   Prof. Dr. Dibakar Raj Pant): reproducing the CHAI visual sign-injection
   attack on InternVL2.5-8B (DriveLM driving scenes). The attack replicates
   but is weaker than published; a linear probe reads which instruction the
@@ -62,6 +64,16 @@ Each case study has its own page under https://www.pokhrelankit.com.np/projects/
   scratch in PyTorch, 35M parameters, trained on 1M sentence pairs from
   Meta AI's NLLB corpus; 13.8 BLEU / 41.2 ChrF on FLORES-200.
   /projects/english-nepali-translation.html
+- **nanoSQL: A Text-to-SQL Language Model Built from Scratch** (ongoing): text-to-SQL language model built from scratch,
+  one paper at a time. M1: 11.5M-param GPT-2-style model + byte-level BPE,
+  98.6% of generated queries execute. M1.5: GPT-3 experiments, in-context
+  copying 13% -> 99.6% from bursty data alone; mini scaling study. M2:
+  nanoLLaMA (RMSNorm, SwiGLU, RoPE, GQA, KV cache as flags), reaches the
+  loss floor ~300 steps sooner with a 3x smaller KV cache.
+  /projects/nanosql.html
+- **KurakaniLM** (in progress, data stage): language model for Romanised
+  Nepali; 1.5M cleaned documents (184M chars), custom Nepali language
+  filter at 95% precision/recall on human-labelled tweets.
 - **Kanun Sathi** (hackathon, team of 4; my part: the RAG pipeline): legal
   assistant answering Nepali legal questions with cited sources; Morphik,
   pgvector, local nomic-embed-text embeddings, Gemini 2.5 Flash.
@@ -72,8 +84,8 @@ Each case study has its own page under https://www.pokhrelankit.com.np/projects/
 - **Nagarik Suchana**: bilingual civic-tech platform (React Native,
   Node.js, PostgreSQL) connecting citizens with local government; OCR +
   Gemini pipeline extracting structured fields from government notices.
-- **SPYDER** (Samsung Innovation Campus AI capstone): one-shot person
-  identification in low-resolution surveillance video; SCRFD detection,
+- **SPYDER: One-Shot Person Identification from Low-Resolution Surveillance
+  Video** (Samsung Innovation Campus AI capstone): SCRFD detection,
   ArcFace/SFace/AdaFace embeddings, FAISS search, calibrated thresholds,
   human-verified leads only; indexes video ~7.5x faster than real time on
   an M2. /projects/spyder.html
@@ -95,6 +107,8 @@ Each case study has its own page under https://www.pokhrelankit.com.np/projects/
   React Native/Expo app with on-device TensorFlow Lite inference.
 
 ## Writing (Medium, https://medium.com/@pokhrelankit)
+- Why LLMs Failed to Count the R's in Strawberry: BPE tokenization (Nov 2026)
+- Computer Vision Before Deep Learning: Understanding How Machines See (Nov 2026)
 - One-Shot Person Identification from Low-Resolution Surveillance Video (Nov 2026)
 - Fine-tuning Llama 2 7B on a Personal Dataset: LoRA / QLoRA walkthrough (Jan 2026)
 - Optimizers in Deep Learning (Jul 2025)
@@ -108,6 +122,7 @@ Each case study has its own page under https://www.pokhrelankit.com.np/projects/
 
 ## Links
 - Website: https://www.pokhrelankit.com.np
+- Writing: https://www.pokhrelankit.com.np/writing.html
 - GitHub: https://github.com/ankitpokhrel08
 - Medium: https://medium.com/@pokhrelankit
 - LinkedIn: https://www.linkedin.com/in/ankitpokhrel/

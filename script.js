@@ -140,23 +140,29 @@ if (burger && mobileNav) {
   matchMedia('(min-width: 881px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 }
 
-/* ---------- scroll reveal ---------- */
-const revealEls = document.querySelectorAll('.reveal');
+/* ---------- reveal: things fade up as they enter the view ----------
+   Group children are tagged here, so generated pages need no markup changes.
+   Items that arrive in the same frame are staggered 80ms apart. */
+if (!REDUCED_MOTION && 'IntersectionObserver' in window) {
+  const GROUPS = '.hero-main, .proj-list, .post-grid, .wpost-list, .more-list, .also-list, .ach-list, .cert-list, .contact-grid, .skills, .tl-cols, .page-head, .art-head, .cs-stats';
+  const SINGLES = '.sec-head, .sec-foot, .hero-cta, .hero-visual, .lately, .cs-hero, .cs-fig, .art-more, .about-layout, .endline';
+  document.querySelectorAll(GROUPS).forEach(g => [...g.children].forEach(c => c.classList.add('reveal')));
+  document.querySelectorAll(SINGLES).forEach(el => el.classList.add('reveal'));
 
-if (revealEls.length) {
-  const io = new IntersectionObserver(
-    entries => entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    }),
-    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-  );
-  revealEls.forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 4) * 70}ms`;
-    io.observe(el);
-  });
+  const io = new IntersectionObserver(entries => {
+    const arriving = entries.filter(e => e.isIntersecting).map(e => e.target);
+    arriving
+      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      .forEach((el, i) => {
+        el.style.setProperty('--d', `${Math.min(i, 8) * 80}ms`);
+        el.classList.add('in');
+        io.unobserve(el);
+      });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 }
 
 /* ---------- nav: hairline + shadow only once content scrolls under it ---------- */
@@ -341,17 +347,40 @@ if (galleryItems.length && window.matchMedia('(hover: none)').matches) {
   });
 }
 
-/* ---------- terminal: icon in the nav, full-screen shell loaded on demand ---------- */
+/* ---------- light / dark: the head script already set the class, this is the switch ---------- */
 const navInner = document.querySelector('.nav-inner');
 
 if (navInner) {
+  const root = document.documentElement;
+  const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  const theme = document.createElement('button');
+  theme.type = 'button';
+  theme.className = 'nav-icon nav-theme';
+  const paint = () => {
+    const dark = root.classList.contains('dark');
+    theme.innerHTML = dark ? SUN : MOON;
+    theme.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    theme.title = dark ? 'light mode' : 'dark mode';
+  };
+  paint();
+  theme.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    paint();
+  });
+  navInner.insertBefore(theme, document.getElementById('burger'));
+}
+
+/* ---------- terminal: icon in the nav, full-screen shell loaded on demand ---------- */
+if (navInner) {
   const btn = document.createElement('button');
   btn.type = 'button';
-  btn.className = 'nav-term';
+  btn.className = 'nav-icon nav-term';
   btn.setAttribute('aria-label', 'Open terminal');
   btn.title = 'terminal (ctrl + `)';
   btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  navInner.insertBefore(btn, document.getElementById('burger'));
+  navInner.insertBefore(btn, navInner.querySelector('.nav-theme'));
 
   let loading = null;
   const openTerminal = () => {

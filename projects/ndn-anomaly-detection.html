@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js')</script>
-  <title>Catching Attacks in Named Data Networking | Ankit Pokhrel</title>
-  <meta name="description" content="One unsupervised Isolation Forest, trained only on clean traffic, that detects two different NDN attacks on emulated and simulated networks." />
+  <title>Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis | Ankit Pokhrel</title>
+  <meta name="description" content="An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation." />
   <link rel="canonical" href="https://www.pokhrelankit.com.np/projects/ndn-anomaly-detection.html" />
   <meta name="author" content="Ankit Pokhrel" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -13,17 +13,17 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.pokhrelankit.com.np/projects/ndn-anomaly-detection.html" />
-  <meta property="og:title" content="Catching Attacks in Named Data Networking | Ankit Pokhrel" />
-  <meta property="og:description" content="One unsupervised Isolation Forest, trained only on clean traffic, that detects two different NDN attacks on emulated and simulated networks." />
+  <meta property="og:title" content="Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis | Ankit Pokhrel" />
+  <meta property="og:description" content="An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation." />
   <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/projects/ndn-anomaly-detection/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Catching Attacks in Named Data Networking" />
+  <meta property="og:image:alt" content="Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis" />
   <meta property="og:site_name" content="Ankit Pokhrel" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Catching Attacks in Named Data Networking | Ankit Pokhrel" />
-  <meta name="twitter:description" content="One unsupervised Isolation Forest, trained only on clean traffic, that detects two different NDN attacks on emulated and simulated networks." />
+  <meta name="twitter:title" content="Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis | Ankit Pokhrel" />
+  <meta name="twitter:description" content="An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation." />
   <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/projects/ndn-anomaly-detection/og.jpg" />
   <meta name="twitter:site" content="@_pokhrelankit" />
   <meta name="twitter:creator" content="@_pokhrelankit" />
@@ -36,7 +36,7 @@
         "@type": "WebPage",
         "@id": "https://www.pokhrelankit.com.np/projects/ndn-anomaly-detection.html#webpage",
         "url": "https://www.pokhrelankit.com.np/projects/ndn-anomaly-detection.html",
-        "name": "Catching Attacks in Named Data Networking | Ankit Pokhrel",
+        "name": "Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis | Ankit Pokhrel",
         "isPartOf": {
           "@id": "https://www.pokhrelankit.com.np/#website"
         },
@@ -47,8 +47,8 @@
       {
         "@type": "SoftwareSourceCode",
         "@id": "https://www.pokhrelankit.com.np/projects/ndn-anomaly-detection.html#work",
-        "name": "Catching Attacks in Named Data Networking",
-        "description": "One unsupervised Isolation Forest, trained only on clean traffic, that detects two different NDN attacks on emulated and simulated networks.",
+        "name": "Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis",
+        "description": "An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation.",
         "url": "https://www.pokhrelankit.com.np/projects/ndn-anomaly-detection.html",
         "image": "https://www.pokhrelankit.com.np/assets/projects/ndn-anomaly-detection/og.jpg",
         "dateCreated": "2026",
@@ -76,7 +76,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Catching Attacks in Named Data Networking",
+            "name": "Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis",
             "item": "https://www.pokhrelankit.com.np/projects/ndn-anomaly-detection.html"
           }
         ]
@@ -88,7 +88,8 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -99,8 +100,9 @@
       <a href="../" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
       <div class="nav-links">
         <a href="../">home</a>
-        <a href="../projects.html" class="active">projects</a>
         <a href="../about.html">about</a>
+        <a href="../projects.html" class="active">projects</a>
+        <a href="../writing.html">writing</a>
         <a href="../gallery.html">gallery</a>
         <a href="../contact.html">contact</a>
       </div>
@@ -111,8 +113,9 @@
   </nav>
   <div class="nav-mobile" id="nav-mobile">
     <a href="../">home</a>
-    <a href="../projects.html" class="active">projects</a>
     <a href="../about.html">about</a>
+    <a href="../projects.html" class="active">projects</a>
+    <a href="../writing.html">writing</a>
     <a href="../gallery.html">gallery</a>
     <a href="../contact.html">contact</a>
   </div>
@@ -120,9 +123,9 @@
   <main id="main" class="cs article">
     <a class="art-back" href="../projects.html">← all projects</a>
     <header class="art-head">
-      <div class="art-kicker">research · journal paper under revision</div>
-      <h1>Catching Attacks in Named Data Networking</h1>
-      <p class="art-sub">One unsupervised Isolation Forest, trained only on clean traffic, that detects two different NDN attacks on emulated and simulated networks.</p>
+      <div class="art-kicker">journal paper · under revision</div>
+      <h1>Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis</h1>
+      <p class="art-sub">An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation.</p>
       <div class="byline">
         <img src="../assets/profile.webp" width="44" height="44" alt="" />
         <div>
@@ -136,7 +139,7 @@
       <button class="zoom" type="button" data-full="../assets/projects/ndn-anomaly-detection/floor-headline.webp" aria-label="Enlarge image: Chart of attacker detection rate against attacker rate for Cache Pollution and Interest Flooding">
         <img src="../assets/projects/ndn-anomaly-detection/floor-headline.webp" width="1600" height="981" alt="Chart of attacker detection rate against attacker rate for Cache Pollution and Interest Flooding" fetchpriority="high" decoding="async" />
       </button>
-      <figcaption>The paper's central result: the two attacks' detection floors are an order of magnitude apart.</figcaption>
+      <figcaption>Detection rate against attacker rate. Interest Flooding is caught from about 1.8 Interests/s; Cache Pollution needs about 44.</figcaption>
     </figure>
 
     <article class="art-body">
@@ -150,18 +153,18 @@
           </button>
           <figcaption>The three topologies, used on both platforms.</figcaption>
         </figure>
-        <h2>The textbook signature wasn't there</h2>
-        <p>The standard story says Interest Flooding blows up a router's Pending Interest Table. In our emulation it didn't: PIT size was statistically the same under attack: the forwarder rejects attack requests with NACKs, and the table drains between polls. The signal was in the NACK rate and the satisfaction ratio instead, which corrects the usual picture of this attack.</p>
-        <h2>The hard part: a model that learned failure was normal</h2>
-        <p>Early on the detector caught almost nothing. The model wasn't the problem. <b>22.6% of our "normal" training samples were idle intervals that the logging code recorded as total failure</b>, so the model learned that failure looks normal. With clean data the same model found the attacker 89-98% of the time.</p>
-        <p>A second fix made it robust to load. Absolute rate features flagged busy but healthy traffic as attacks, so we replaced them with ratios.</p>
+        <h2>PIT size did not change under attack</h2>
+        <p>The standard story says Interest Flooding blows up a router's Pending Interest Table. In our emulation it did not. PIT size was statistically the same under attack, because the forwarder rejects attack requests with NACKs and the table drains between polls. The attack showed up in the NACK rate and the Interest satisfaction ratio.</p>
+        <h2>Fixing the training data</h2>
+        <p>Early versions of the detector caught almost nothing. <b>22.6% of our "normal" training samples were idle intervals that the logging code recorded as total failure</b>, so the model learned that failure looks normal. With clean data the same model found the attacker 89-98% of the time.</p>
+        <p>We also changed the features. Absolute rate features flagged busy but healthy traffic as attacks, so we replaced them with ratios.</p>
         <figure class="cs-fig is-light">
           <button class="zoom" type="button" data-full="../assets/projects/ndn-anomaly-detection/load-invariance.webp" aria-label="Enlarge image: Bar charts comparing false-positive rate and detection for absolute-rate and ratio features">
             <img src="../assets/projects/ndn-anomaly-detection/load-invariance.webp" width="1800" height="681" alt="Bar charts comparing false-positive rate and detection for absolute-rate and ratio features" loading="lazy" decoding="async" />
           </button>
           <figcaption>Ratio features cut false positives on a busier normal run from 41% to 2%, without losing detection.</figcaption>
         </figure>
-        <h2>The result: the detection floor</h2>
+        <h2>Detection floor</h2>
         <p>At a realistic false-positive rate of about 2%, Cache Pollution stays detectable down to about <b>44 Interests per second</b> per attacker, while Interest Flooding stays detectable down to about <b>1.8</b>. The floors hold across all three topologies, including ones the model never trained on. Cache Pollution is volumetric, so it has to shout to be seen; Interest Flooding looks different, not just louder.</p>
         <figure class="cs-fig is-light">
           <button class="zoom" type="button" data-full="../assets/projects/ndn-anomaly-detection/mechanism.webp" aria-label="Enlarge image: Detection rate against attacker volume as a multiple of legitimate traffic">
@@ -169,7 +172,7 @@
           </button>
           <figcaption>Interest Flooding is caught at roughly normal volume; Cache Pollution needs about ten times it.</figcaption>
         </figure>
-        <p>So the practical limit of anomaly detection here isn't peak accuracy at one attack rate. It's the floor: how quietly an attacker can operate before the detector loses them. The paper is under revision for a journal.</p>
+        <p>An attacker who knows this floor can stay below it, so we report the floor alongside peak accuracy. The paper is under revision for a journal.</p>
     </article>
 
     <div class="art-foot">
@@ -184,7 +187,7 @@
     <div class="art-more" role="navigation" aria-label="more case studies">
       <div class="art-more-label">More from Ankit</div>
       <a href="padel.html"><span>previous</span>Padel Match Analytics</a>
-      <a href="midas.html"><span>next</span>MIDAS: When a Road Sign Hijacks the Model</a>
+      <a href="midas.html"><span>next</span>MIDAS: Multimodal Injection Detection via Attention and State Analysis</a>
     </div>
   </main>
 
