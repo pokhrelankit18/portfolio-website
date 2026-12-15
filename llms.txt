@@ -64,16 +64,27 @@ Each case study has its own page under https://www.pokhrelankit.com.np/projects/
   scratch in PyTorch, 35M parameters, trained on 1M sentence pairs from
   Meta AI's NLLB corpus; 13.8 BLEU / 41.2 ChrF on FLORES-200.
   /projects/english-nepali-translation.html
-- **nanoSQL: A Text-to-SQL Language Model Built from Scratch** (ongoing): text-to-SQL language model built from scratch,
-  one paper at a time. M1: 11.5M-param GPT-2-style model + byte-level BPE,
-  98.6% of generated queries execute. M1.5: GPT-3 experiments, in-context
-  copying 13% -> 99.6% from bursty data alone; mini scaling study. M2:
-  nanoLLaMA (RMSNorm, SwiGLU, RoPE, GQA, KV cache as flags), reaches the
-  loss floor ~300 steps sooner with a 3x smaller KV cache.
+- **nanoSQL: A Text-to-SQL Language Model Built from Scratch** (live demo):
+  plain English to SQL, built one paper at a time. From scratch to learn: an
+  11.5M GPT-2-style model + own BPE tokenizer (98.6% of generated queries
+  run), GPT-3-style in-context learning (13% -> 99.6% from data shape
+  alone), nanoLLaMA (RMSNorm, SwiGLU, RoPE, GQA, KV cache). Then pretrained
+  models to scale: Qwen2.5-Coder-1.5B + LoRA on Spider, then reinforcement
+  learning (GRPO, reward = right rows): 69.0% on Spider's unseen test
+  databases (70.9% with voting); hand-written questions 28% -> 90%.
+  Demo: https://nanosql.streamlit.app ; model:
+  https://huggingface.co/ankitpokhrel/nanoSQL-Coder-1.5B-RL
   /projects/nanosql.html
-- **KurakaniLM** (in progress, data stage): language model for Romanised
-  Nepali; 1.5M cleaned documents (184M chars), custom Nepali language
-  filter at 95% precision/recall on human-labelled tweets.
+- **Kurakani: Language Models for Romanised Nepali** (live): a 38M model
+  trained from scratch with its own tokenizer (1.76 bits per character on
+  held-out Romanised Nepali vs 2.87 for Qwen3.5-2B); a 2B chat assistant
+  (Qwen3.5-2B + LoRA SFT on ~9,900 examples, Romanised Nepali answers 8% ->
+  92%) then hand-written DPO for safety and honesty (harmful compliance
+  34% -> 12%, confidently wrong facts 56% -> 43%); a portfolio bot about
+  Ankit. Runs on a free CPU as 5-bit GGUF files with llama.cpp.
+  App: https://kurakani.streamlit.app ; models:
+  https://huggingface.co/ankitpokhrel
+  /projects/kurakani.html
 - **Kanun Sathi** (hackathon, team of 4; my part: the RAG pipeline): legal
   assistant answering Nepali legal questions with cited sources; Morphik,
   pgvector, local nomic-embed-text embeddings, Gemini 2.5 Flash.
@@ -107,6 +118,7 @@ Each case study has its own page under https://www.pokhrelankit.com.np/projects/
   React Native/Expo app with on-device TensorFlow Lite inference.
 
 ## Writing (Medium, https://medium.com/@pokhrelankit)
+- Learning LLMs by Rebuilding Them: Project nanoSQL: from a GPT written from scratch to reinforcement learning (Dec 2026)
 - Why LLMs Failed to Count the R's in Strawberry: BPE tokenization (Nov 2026)
 - Computer Vision Before Deep Learning: Understanding How Machines See (Nov 2026)
 - One-Shot Person Identification from Low-Resolution Surveillance Video (Nov 2026)
