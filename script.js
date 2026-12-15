@@ -146,8 +146,15 @@ if (burger && mobileNav) {
 if (!REDUCED_MOTION && 'IntersectionObserver' in window) {
   const GROUPS = '.hero-main, .proj-list, .post-grid, .wpost-list, .more-list, .also-list, .ach-list, .cert-list, .contact-grid, .skills, .tl-cols, .page-head, .art-head, .cs-stats';
   const SINGLES = '.sec-head, .sec-foot, .hero-cta, .hero-visual, .lately, .cs-hero, .cs-fig, .art-more, .about-layout, .endline';
-  document.querySelectorAll(GROUPS).forEach(g => [...g.children].forEach(c => c.classList.add('reveal')));
-  document.querySelectorAll(SINGLES).forEach(el => el.classList.add('reveal'));
+  // Only content below the first screen gets the fade-in. Hiding what is already on screen would
+  // make it pop in late, and that late paint is what Google times as the page's load (LCP).
+  // The polaroid keeps its pinned drop-in: it is small and never the element Google times.
+  const fold = window.innerHeight * 0.9;
+  const tag = el => {
+    if (el.classList.contains('hero-visual') || el.getBoundingClientRect().top > fold) el.classList.add('reveal');
+  };
+  document.querySelectorAll(GROUPS).forEach(g => [...g.children].forEach(tag));
+  document.querySelectorAll(SINGLES).forEach(tag);
 
   const io = new IntersectionObserver(entries => {
     const arriving = entries.filter(e => e.isIntersecting).map(e => e.target);

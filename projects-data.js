@@ -426,8 +426,8 @@ const CASE_STUDIES = [
       { label: "models", href: "https://huggingface.co/ankitpokhrel", kind: "live" },
     ],
     hero: {
-      img: "demo.gif",
-      light: true,
+      video: "demo.mp4",
+      poster: "demo-poster.webp",
       alt: "Screen recording of the Kurakani app: the assistant answering in Romanised Nepali, declining a harmful request, the portfolio bot answering about Ankit, and the from-scratch model continuing a sentence",
       caption: "The live app: three models, real answers at real speed.",
     },

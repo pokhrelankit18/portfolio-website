@@ -1,0 +1,9 @@
+name = "pokhrelankit-assets-cache"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# images, video and other media under /assets/* only; pages, CSS and JS keep their short cache
+routes = [
+  { pattern = "www.pokhrelankit.com.np/assets/*", zone_name = "pokhrelankit.com.np" },
+]

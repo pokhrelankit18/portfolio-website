@@ -90,7 +90,7 @@ const shell = ({ title, desc, url, ogImage, ogAlt, prefix, active, jsonld, main 
   <link rel="canonical" href="${url}" />
   <meta name="author" content="Ankit Pokhrel" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#f3efe6" />
+  <meta name="theme-color" content="#eee9df" />
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="${url}" />
@@ -465,7 +465,7 @@ writeFileSync(join(root, 'writing.html'), shell({
   title: 'Writing | Ankit Pokhrel',
   desc: 'Articles by Ankit Pokhrel on Medium about language models, computer vision and machine learning.',
   url: `${SITE}/writing.html`,
-  ogImage: `${SITE}/assets/og-card.jpg`,
+  ogImage: `${SITE}/assets/og-card-2026.jpg`,
   ogAlt: 'Ankit Pokhrel',
   prefix: './',
   active: 'writing',
