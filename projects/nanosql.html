@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js')</script>
   <title>nanoSQL: A Text-to-SQL Language Model Built from Scratch | Ankit Pokhrel</title>
-  <meta name="description" content="A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database." />
+  <meta name="description" content="Ask a database a question in plain English and get back SQL that runs. I built it one research paper at a time: first from scratch to learn how language models work, then on pretrained models to make it good enough to use. It ends at 69% on databases it has never seen, with a public demo." />
   <link rel="canonical" href="https://www.pokhrelankit.com.np/projects/nanosql.html" />
   <meta name="author" content="Ankit Pokhrel" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.pokhrelankit.com.np/projects/nanosql.html" />
   <meta property="og:title" content="nanoSQL: A Text-to-SQL Language Model Built from Scratch | Ankit Pokhrel" />
-  <meta property="og:description" content="A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database." />
+  <meta property="og:description" content="Ask a database a question in plain English and get back SQL that runs. I built it one research paper at a time: first from scratch to learn how language models work, then on pretrained models to make it good enough to use. It ends at 69% on databases it has never seen, with a public demo." />
   <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/projects/nanosql/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="nanoSQL: A Text-to-SQL Language Model Built from Scratch | Ankit Pokhrel" />
-  <meta name="twitter:description" content="A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database." />
+  <meta name="twitter:description" content="Ask a database a question in plain English and get back SQL that runs. I built it one research paper at a time: first from scratch to learn how language models work, then on pretrained models to make it good enough to use. It ends at 69% on databases it has never seen, with a public demo." />
   <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/projects/nanosql/og.jpg" />
   <meta name="twitter:site" content="@_pokhrelankit" />
   <meta name="twitter:creator" content="@_pokhrelankit" />
@@ -48,11 +48,11 @@
         "@type": "SoftwareSourceCode",
         "@id": "https://www.pokhrelankit.com.np/projects/nanosql.html#work",
         "name": "nanoSQL: A Text-to-SQL Language Model Built from Scratch",
-        "description": "A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database.",
+        "description": "Ask a database a question in plain English and get back SQL that runs. I built it one research paper at a time: first from scratch to learn how language models work, then on pretrained models to make it good enough to use. It ends at 69% on databases it has never seen, with a public demo.",
         "url": "https://www.pokhrelankit.com.np/projects/nanosql.html",
         "image": "https://www.pokhrelankit.com.np/assets/projects/nanosql/og.jpg",
         "dateCreated": "2026",
-        "keywords": "PyTorch, SQLite, my own BPE tokenizer, 108 tests",
+        "keywords": "PyTorch, Qwen2.5-Coder + LoRA, GRPO, llama.cpp, Streamlit, 280 tests",
         "author": {
           "@id": "https://www.pokhrelankit.com.np/#ankit"
         },
@@ -123,73 +123,67 @@
   <main id="main" class="cs article">
     <a class="art-back" href="../projects.html">← all projects</a>
     <header class="art-head">
-      <div class="art-kicker">language models · ongoing</div>
+      <div class="art-kicker">language models · live demo</div>
       <h1>nanoSQL: A Text-to-SQL Language Model Built from Scratch</h1>
-      <p class="art-sub">A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database.</p>
+      <p class="art-sub">Ask a database a question in plain English and get back SQL that runs. I built it one research paper at a time: first from scratch to learn how language models work, then on pretrained models to make it good enough to use. It ends at 69% on databases it has never seen, with a public demo.</p>
       <div class="byline">
         <img src="../assets/profile.webp" width="44" height="44" alt="" />
         <div>
           <div class="by-name">Ankit Pokhrel</div>
-          <div class="by-meta">2 min read<span class="by-dot">·</span>2026<span class="by-dot">·</span><a href="https://github.com/ankitpokhrel08/nanoSQL" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>source</a></div>
+          <div class="by-meta">2 min read<span class="by-dot">·</span>2026<span class="by-dot">·</span><a href="https://nanosql.streamlit.app/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right-from-square"/></svg>live demo</a><a href="https://huggingface.co/ankitpokhrel/nanoSQL-Coder-1.5B-RL" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right-from-square"/></svg>model</a><a href="https://github.com/ankitpokhrel08/nanoSQL" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>source</a><a href="https://medium.com/@pokhrelankit/learning-llms-by-rebuilding-them-project-nanosql-3e498fa4baec" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#medium"/></svg>article</a></div>
         </div>
       </div>
     </header>
 
     <figure class="cs-hero is-light">
-      <button class="zoom" type="button" data-full="../assets/projects/nanosql/icl.webp" aria-label="Enlarge image: Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines">
-        <img src="../assets/projects/nanosql/icl.webp" width="1600" height="591" alt="Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines" fetchpriority="high" decoding="async" />
+      <button class="zoom" type="button" data-full="../assets/projects/nanosql/progress.webp" aria-label="Enlarge image: Line chart of accuracy across milestones: hand-written questions from 28% at M3 to 90% at M6 and 85% at M7; unseen Spider databases from 48.5% at M5 to 67.9% at M7">
+        <img src="../assets/projects/nanosql/progress.webp" width="1600" height="720" alt="Line chart of accuracy across milestones: hand-written questions from 28% at M3 to 90% at M6 and 85% at M7; unseen Spider databases from 48.5% at M5 to 67.9% at M7" fetchpriority="high" decoding="async" />
       </button>
-      <figcaption>In-context copying for the M1 model and the model trained on bursty documents. With newline-separated examples, the bursty model copies from a single example 99.6% of the time.</figcaption>
+      <figcaption>What each milestone was worth. The database is the referee: an answer counts only if it returns the same rows as the reference query.</figcaption>
     </figure>
 
     <article class="art-body">
         <h2>Why this project</h2>
-        <p>I wanted to learn the language-model papers by implementing them, so I picked one task that is easy to check: writing SQL. Each paper has to change something in the code and be measured against the previous milestone. A query counts only if it runs on the database, and later milestones will also check that it returns the right rows.</p>
-        <h2>M1: GPT-2-style model from scratch</h2>
-        <p>An 11.5M-parameter decoder-only Transformer and a byte-level BPE tokenizer, both written by hand, trained for about an hour on one Kaggle T4. The data is 180k SQL queries for a toy shop database, generated and executed so only working ones are kept, and split by query shape so validation holds only shapes the model never saw.</p>
+        <p>I wanted to understand the road from the 2017 Transformer to today's models, and reading papers alone wasn't getting me there. So I picked one task that is easy to check, writing SQL, and made every paper change something in the code and be measured against the milestone before it.</p>
+        <h2>Part 1: from scratch, to learn</h2>
         <ul>
-          <li><b>98.6%</b> of queries it writes on its own execute, 84% are new and valid.</li>
-          <li>Given the first half of an unseen query shape, it finishes it into working SQL <b>99.2%</b> of the time.</li>
-          <li>Most of its few errors were joins to a table alias it never declared, a schema-linking slip already visible at 12M params.</li>
+          <li><b>M1, GPT-2 from scratch:</b> a byte-level BPE tokenizer and an 11.5M decoder, both written by hand, trained on 180k SQL queries for a toy shop database. <b>98.6%</b> of the queries it writes run.</li>
+          <li><b>M1.5, what GPT-3 added:</b> in-context learning. Rebuilding 30% of the data as small documents of related queries made copying from a prompt example jump from <b>13% to 99.6%</b>, with no change to the model.</li>
+          <li><b>M2, GPT-2 to nanoLLaMA:</b> RMSNorm, SwiGLU, RoPE, grouped-query attention and a KV cache, each a flag on the same model: same loss about 300 steps sooner, a 3x smaller cache.</li>
+          <li><b>M3, the first question:</b> 97% on questions worded like its training templates, but only <b>28%</b> on 100 I wrote myself. It had learned which sentence shape maps to which query, not what the words meant.</li>
+          <li><b>M3.5 and M4, finding the bottleneck:</b> Qwen 0.5B fine-tuned on the same data reached 66%, so the missing piece was English. Pretraining my own 27M model on 1B tokens of English moved it to <b>40.5%</b>. The rest of the gap is scale.</li>
         </ul>
-        <h2>M1.5: GPT-3 experiments on a 12M model</h2>
-        <p>GPT-3 adds no new architecture, only scale and in-context learning, so this milestone was experiments. The M1 model ignored examples in its prompt completely, because every training document was a single query. Rebuilding 30% of the data as small documents of related queries made in-context copying jump from <b>13% to 99.6%</b> with a single example, with no change to the model. It only works within a document, which is exactly why few-shot prompts are written as one.</p>
         <figure class="cs-fig is-light">
-          <button class="zoom" type="button" data-full="../assets/projects/nanosql/scaling.webp" aria-label="Enlarge image: Val loss against compute for four model sizes, and best loss against parameters with a power-law fit">
-            <img src="../assets/projects/nanosql/scaling.webp" width="1600" height="640" alt="Val loss against compute for four model sizes, and best loss against parameters with a power-law fit" loading="lazy" decoding="async" />
+          <button class="zoom" type="button" data-full="../assets/projects/nanosql/icl.webp" aria-label="Enlarge image: Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines">
+            <img src="../assets/projects/nanosql/icl.webp" width="1600" height="591" alt="Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines" loading="lazy" decoding="async" />
           </button>
-          <figcaption>A mini scaling study. The power-law shape shows up, but the data's own randomness sets a floor at about 11.5M params: 32.7M is no better.</figcaption>
+          <figcaption>M1.5: in-context copying appears from the shape of the training data alone.</figcaption>
         </figure>
-        <h2>M2: from GPT-2 to nanoLLaMA</h2>
-        <p>Pre-LN, RMSNorm, SwiGLU, RoPE, grouped-query attention and a KV cache, each added as a flag on the same model. With every flag off it reproduces M1's outputs token for token, so each change is measured on its own, across seeds.</p>
-        <figure class="cs-fig is-light">
-          <button class="zoom" type="button" data-full="../assets/projects/nanosql/flags.webp" aria-label="Enlarge image: Validation loss curves for the baseline and each LLaMA component, with nanoLLaMA reaching the floor first">
-            <img src="../assets/projects/nanosql/flags.webp" width="1350" height="780" alt="Validation loss curves for the baseline and each LLaMA component, with nanoLLaMA reaching the floor first" loading="lazy" decoding="async" />
-          </button>
-          <figcaption>One flag at a time. Final loss ties, but RoPE and the full nanoLLaMA get to the floor about 300 steps sooner.</figcaption>
-        </figure>
+        <h2>Part 2: pretrained, to scale</h2>
         <ul>
-          <li>RoPE mattered most, and on unseen positions its loss was only 0.007 above a model trained on them.</li>
-          <li>The KV cache cut memory 3x, but only sped things up at batch 16. At batch 1, a tiny model is bound by kernel launches, not compute.</li>
-          <li>My unfused RMSNorm made training 11% slower. LLaMA's speedup comes from a fused kernel, not the formula.</li>
+          <li><b>M5, any schema:</b> training on Spider (146 databases, each question with its own schema) taught it to read schemas it has never seen: <b>20% → 48.5%</b> on unseen databases.</li>
+          <li><b>M6, production:</b> code-pretrained Qwen2.5-Coder 1.5B and 3B with LoRA lifted unseen databases to <b>64% and 67%</b> and my hand-written questions to <b>90%</b>. Execution voting (write 9 queries, keep the answer most agree on) adds a few points.</li>
+          <li><b>M7, reinforcement learning:</b> GRPO, rewarded only when a query returns the right rows. On Spider's official test set, never used for any decision, one answer went from <b>64.6% to 69.0%</b> (70.9% with voting). The price: my shop questions dropped from 90% to 85%.</li>
         </ul>
-        <h2>What's next</h2>
-        <p>Scaling and training recipes, then real questions to SQL on Spider and BIRD, then fine-tuning, and finally reinforcement learning with the database's answer as the reward.</p>
+        <h2>Safe by design, and live</h2>
+        <p>Model output is treated as untrusted, so writes are blocked by the database, not by the prompt: read-only connections, a guard that allows exactly one SELECT, a timeout and a row cap. The public demo runs on Streamlit's free tier (2.7 GB): the model as an 8-bit GGUF file run by llama.cpp, no PyTorch, at almost no cost in accuracy (67.9% → 67.6%).</p>
+        <figure class="cs-fig"><video class="cs-video" src="../assets/projects/nanosql/demo.mp4" poster="../assets/projects/nanosql/demo-poster.webp" muted loop playsinline preload="none" controls data-autoplay></video><figcaption>The live demo: plain English in, SQL out, and DROP or DELETE refused by the database.</figcaption></figure>
+        <p>The whole story, with what each paper was actually worth, is in my article <a href="https://medium.com/@pokhrelankit/learning-llms-by-rebuilding-them-project-nanosql-3e498fa4baec" target="_blank" rel="noopener">Learning LLMs by rebuilding them</a>.</p>
     </article>
 
     <div class="art-foot">
       <ul class="art-notes">
           <li><span>role</span> solo</li>
-          <li><span>timeline</span> Dec 2026 - ongoing</li>
-          <li><span>compute</span> free Kaggle T4 GPUs, 43 runs for one milestone</li>
+          <li><span>timeline</span> Dec 2026</li>
+          <li><span>compute</span> free Kaggle T4 GPUs</li>
         </ul>
-      <ul class="art-tags"><li>PyTorch</li><li>SQLite</li><li>my own BPE tokenizer</li><li>108 tests</li></ul>
+      <ul class="art-tags"><li>PyTorch</li><li>Qwen2.5-Coder + LoRA</li><li>GRPO</li><li>llama.cpp</li><li>Streamlit</li><li>280 tests</li></ul>
     </div>
 
     <div class="art-more" role="navigation" aria-label="more case studies">
       <div class="art-more-label">More from Ankit</div>
       <a href="english-nepali-translation.html"><span>previous</span>English-Nepali Neural Machine Translation</a>
-      <a href="aakha.html"><span>next</span>Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users</a>
+      <a href="kurakani.html"><span>next</span>Kurakani: Language Models for Romanised Nepali</a>
     </div>
   </main>
 

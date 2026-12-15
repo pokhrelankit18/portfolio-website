@@ -331,75 +331,154 @@ const CASE_STUDIES = [
     slug: "nanosql",
     group: "builds",
     title: "nanoSQL: A Text-to-SQL Language Model Built from Scratch",
-    kicker: "language models · ongoing",
+    kicker: "language models · live demo",
     year: "2026",
     summary:
-      "A text-to-SQL language model I am building from scratch, one research paper at a time. Each paper becomes a module or an experiment on the same codebase, and a query only counts as correct if it runs on the database.",
+      "Ask a database a question in plain English and get back SQL that runs. I built it one research paper at a time: first from scratch to learn how language models work, then on pretrained models to make it good enough to use. It ends at 69% on databases it has never seen, with a public demo.",
     stats: [
-      ["98.6%", "of generated queries run on the database"],
-      ["13% → 99.6%", "in-context copying, from data shape alone"],
-      ["3x", "smaller KV cache after the LLaMA upgrade"],
+      ["28% → 90%", "on my own hand-written questions"],
+      ["69%", "on Spider's test databases it never saw"],
+      ["98.6%", "valid SQL from my 11.5M from-scratch model"],
     ],
     facts: [
       ["role", "solo"],
-      ["timeline", "Dec 2026 - ongoing"],
-      ["compute", "free Kaggle T4 GPUs, 43 runs for one milestone"],
-      ["stack", "PyTorch, SQLite, my own BPE tokenizer, 108 tests"],
+      ["timeline", "Dec 2026"],
+      ["compute", "free Kaggle T4 GPUs"],
+      ["stack", "PyTorch, Qwen2.5-Coder + LoRA, GRPO, llama.cpp, Streamlit, 280 tests"],
     ],
-    links: [{ label: "source", href: "https://github.com/ankitpokhrel08/nanoSQL", kind: "src" }],
+    links: [
+      { label: "live demo", href: "https://nanosql.streamlit.app/", kind: "live" },
+      { label: "model", href: "https://huggingface.co/ankitpokhrel/nanoSQL-Coder-1.5B-RL", kind: "live" },
+      { label: "source", href: "https://github.com/ankitpokhrel08/nanoSQL", kind: "src" },
+      { label: "article", href: "https://medium.com/@pokhrelankit/learning-llms-by-rebuilding-them-project-nanosql-3e498fa4baec", kind: "post" },
+    ],
     hero: {
-      img: "icl.webp",
+      img: "progress.webp",
       light: true,
-      alt: "Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines",
+      alt: "Line chart of accuracy across milestones: hand-written questions from 28% at M3 to 90% at M6 and 85% at M7; unseen Spider databases from 48.5% at M5 to 67.9% at M7",
       caption:
-        "In-context copying for the M1 model and the model trained on bursty documents. With newline-separated examples, the bursty model copies from a single example 99.6% of the time.",
+        "What each milestone was worth. The database is the referee: an answer counts only if it returns the same rows as the reference query.",
     },
     body: [
       { h: "Why this project" },
       {
-        p: "I wanted to learn the language-model papers by implementing them, so I picked one task that is easy to check: writing SQL. Each paper has to change something in the code and be measured against the previous milestone. A query counts only if it runs on the database, and later milestones will also check that it returns the right rows.",
+        p: "I wanted to understand the road from the 2017 Transformer to today's models, and reading papers alone wasn't getting me there. So I picked one task that is easy to check, writing SQL, and made every paper change something in the code and be measured against the milestone before it.",
       },
-      { h: "M1: GPT-2-style model from scratch" },
-      {
-        p: "An 11.5M-parameter decoder-only Transformer and a byte-level BPE tokenizer, both written by hand, trained for about an hour on one Kaggle T4. The data is 180k SQL queries for a toy shop database, generated and executed so only working ones are kept, and split by query shape so validation holds only shapes the model never saw.",
-      },
+      { h: "Part 1: from scratch, to learn" },
       {
         list: [
-          "<b>98.6%</b> of queries it writes on its own execute, 84% are new and valid.",
-          "Given the first half of an unseen query shape, it finishes it into working SQL <b>99.2%</b> of the time.",
-          "Most of its few errors were joins to a table alias it never declared, a schema-linking slip already visible at 12M params.",
+          "<b>M1, GPT-2 from scratch:</b> a byte-level BPE tokenizer and an 11.5M decoder, both written by hand, trained on 180k SQL queries for a toy shop database. <b>98.6%</b> of the queries it writes run.",
+          "<b>M1.5, what GPT-3 added:</b> in-context learning. Rebuilding 30% of the data as small documents of related queries made copying from a prompt example jump from <b>13% to 99.6%</b>, with no change to the model.",
+          "<b>M2, GPT-2 to nanoLLaMA:</b> RMSNorm, SwiGLU, RoPE, grouped-query attention and a KV cache, each a flag on the same model: same loss about 300 steps sooner, a 3x smaller cache.",
+          "<b>M3, the first question:</b> 97% on questions worded like its training templates, but only <b>28%</b> on 100 I wrote myself. It had learned which sentence shape maps to which query, not what the words meant.",
+          "<b>M3.5 and M4, finding the bottleneck:</b> Qwen 0.5B fine-tuned on the same data reached 66%, so the missing piece was English. Pretraining my own 27M model on 1B tokens of English moved it to <b>40.5%</b>. The rest of the gap is scale.",
         ],
       },
-      { h: "M1.5: GPT-3 experiments on a 12M model" },
       {
-        p: "GPT-3 adds no new architecture, only scale and in-context learning, so this milestone was experiments. The M1 model ignored examples in its prompt completely, because every training document was a single query. Rebuilding 30% of the data as small documents of related queries made in-context copying jump from <b>13% to 99.6%</b> with a single example, with no change to the model. It only works within a document, which is exactly why few-shot prompts are written as one.",
-      },
-      {
-        fig: "scaling.webp",
+        fig: "icl.webp",
         light: true,
-        alt: "Val loss against compute for four model sizes, and best loss against parameters with a power-law fit",
-        caption: "A mini scaling study. The power-law shape shows up, but the data's own randomness sets a floor at about 11.5M params: 32.7M is no better.",
+        alt: "Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines",
+        caption: "M1.5: in-context copying appears from the shape of the training data alone.",
       },
-      { h: "M2: from GPT-2 to nanoLLaMA" },
-      {
-        p: "Pre-LN, RMSNorm, SwiGLU, RoPE, grouped-query attention and a KV cache, each added as a flag on the same model. With every flag off it reproduces M1's outputs token for token, so each change is measured on its own, across seeds.",
-      },
-      {
-        fig: "flags.webp",
-        light: true,
-        alt: "Validation loss curves for the baseline and each LLaMA component, with nanoLLaMA reaching the floor first",
-        caption: "One flag at a time. Final loss ties, but RoPE and the full nanoLLaMA get to the floor about 300 steps sooner.",
-      },
+      { h: "Part 2: pretrained, to scale" },
       {
         list: [
-          "RoPE mattered most, and on unseen positions its loss was only 0.007 above a model trained on them.",
-          "The KV cache cut memory 3x, but only sped things up at batch 16. At batch 1, a tiny model is bound by kernel launches, not compute.",
-          "My unfused RMSNorm made training 11% slower. LLaMA's speedup comes from a fused kernel, not the formula.",
+          "<b>M5, any schema:</b> training on Spider (146 databases, each question with its own schema) taught it to read schemas it has never seen: <b>20% → 48.5%</b> on unseen databases.",
+          "<b>M6, production:</b> code-pretrained Qwen2.5-Coder 1.5B and 3B with LoRA lifted unseen databases to <b>64% and 67%</b> and my hand-written questions to <b>90%</b>. Execution voting (write 9 queries, keep the answer most agree on) adds a few points.",
+          "<b>M7, reinforcement learning:</b> GRPO, rewarded only when a query returns the right rows. On Spider's official test set, never used for any decision, one answer went from <b>64.6% to 69.0%</b> (70.9% with voting). The price: my shop questions dropped from 90% to 85%.",
         ],
       },
-      { h: "What's next" },
+      { h: "Safe by design, and live" },
       {
-        p: "Scaling and training recipes, then real questions to SQL on Spider and BIRD, then fine-tuning, and finally reinforcement learning with the database's answer as the reward.",
+        p: "Model output is treated as untrusted, so writes are blocked by the database, not by the prompt: read-only connections, a guard that allows exactly one SELECT, a timeout and a row cap. The public demo runs on Streamlit's free tier (2.7 GB): the model as an 8-bit GGUF file run by llama.cpp, no PyTorch, at almost no cost in accuracy (67.9% → 67.6%).",
+      },
+      {
+        video: "demo.mp4",
+        poster: "demo-poster.webp",
+        caption: "The live demo: plain English in, SQL out, and DROP or DELETE refused by the database.",
+      },
+      {
+        p: "The whole story, with what each paper was actually worth, is in my article <a href=\"https://medium.com/@pokhrelankit/learning-llms-by-rebuilding-them-project-nanosql-3e498fa4baec\" target=\"_blank\" rel=\"noopener\">Learning LLMs by rebuilding them</a>.",
+      },
+    ],
+  },
+  {
+    slug: "kurakani",
+    group: "builds",
+    title: "Kurakani: Language Models for Romanised Nepali",
+    kicker: "language models · live",
+    year: "2026",
+    summary:
+      "Language models for Nepali as people actually type it, in Latin letters (\"k cha khabar?\"). A 38M model I trained from scratch, a 2B chat assistant fine-tuned and then preference-trained for safety and honesty, and a portfolio bot that answers questions about me, all live in one app.",
+    stats: [
+      ["8% → 92%", "answers in Romanised Nepali, before vs. after fine-tuning"],
+      ["1.76", "bits per character from my 38M model, vs. 2.87 for Qwen3.5-2B"],
+      ["34% → 12%", "harmful requests it helps with, after DPO"],
+    ],
+    facts: [
+      ["role", "solo"],
+      ["timeline", "Dec 2026"],
+      ["compute", "free Kaggle T4 GPUs, two accounts in parallel"],
+      ["stack", "PyTorch, my own tokenizer + GPT, Qwen3.5-2B + LoRA, hand-written DPO, llama.cpp, Streamlit"],
+    ],
+    links: [
+      { label: "live app", href: "https://kurakani.streamlit.app/", kind: "live" },
+      { label: "models", href: "https://huggingface.co/ankitpokhrel", kind: "live" },
+    ],
+    hero: {
+      img: "demo.gif",
+      light: true,
+      alt: "Screen recording of the Kurakani app: the assistant answering in Romanised Nepali, declining a harmful request, the portfolio bot answering about Ankit, and the from-scratch model continuing a sentence",
+      caption: "The live app: three models, real answers at real speed.",
+    },
+    body: [
+      { h: "Why Romanised Nepali" },
+      {
+        p: "Millions of Nepalis write Nepali in Latin letters every day, in chats and comments, often mixed with English. Public models barely know it: asked in Romanised Nepali, Qwen3.5-2B answers in it only <b>8%</b> of the time and drifts into Hindi or Bengali the rest.",
+      },
+      { h: "Data" },
+      {
+        p: "There is no clean corpus, so I built one from where people type it: Nepali subreddits, YouTube comments and the web, <b>1.5M documents (184M characters)</b> after cleaning. The hard part is telling Romanised Nepali from Hindi and English in the same alphabet: a detector I built from hand-picked rules plus a 12.5K-word vocabulary learned from the data scores <b>95% precision and recall</b> on human-labelled tweets.",
+      },
+      { h: "A model from scratch" },
+      {
+        p: "My own byte-level BPE tokenizer (8,192 tokens) and a 38M LLaMA-style model, pretrained on 75M tokens in 2.7 hours on one free GPU. It predicts Romanised Nepali far better than models 50x its size, because they have hardly seen it. But 38M parameters can't hold much knowledge: chat versions of it wrote grammatical nonsense.",
+      },
+      {
+        fig: "bpc.webp",
+        light: true,
+        alt: "Bar chart of bits per character: Kurakani-38M 1.76, Gemma 4 E2B 2.80, Qwen3.5-2B-Base 2.87, Qwen3.5-0.8B-Base 2.96, SmolLM2-360M 3.10, Gemma 3 1B 3.14",
+        caption: "Bits per character on held-out Romanised Nepali (lower is better). The held-out text comes from the same kinds of sources, which flatters mine a little.",
+      },
+      { h: "A chat model that actually answers" },
+      {
+        p: "The first attempt fine-tuned a base model on YouTube creators' replies, and it answered like one (\"video banaula\"). The fix was the data: start from Qwen3.5-2B's chat model, and train on about <b>9,900 examples</b>: Q&A written by several teacher models to a detailed spec and checked automatically, 479 answers about Nepal I wrote myself, and strictly filtered real replies. Romanised Nepali in its answers went from 8% to <b>90-95%</b>.",
+      },
+      { h: "Safety and honesty with DPO" },
+      {
+        list: [
+          "A written <b>behaviour spec</b>: decline harmful requests briefly and point somewhere useful, answer harmless-but-scary questions normally, say \"pakka thaha chaina\" when unsure, correct false premises.",
+          "<b>493 spec-following answers and 996 honesty probes</b>, written by parallel agents to a shared brief and checked automatically, with held-out test sets.",
+          "An <b>LLM judge</b> labels every answer (88% agreement with my own labels). Each fact is asked 4 times: right at least once means it knows it, never means the honest answer is \"not sure\".",
+          "<b>DPO written by hand</b>: the rejected answers are the model's own mistakes, so it learns from what it would actually say.",
+        ],
+      },
+      {
+        p: "It took four rounds. The first made it safe and honest but it refused 1 in 5 harmless questions; the next two fixed that and lost the honesty, because half the \"unhelpful\" answers I penalised were hedges using the same words as an honest \"not sure\". The fourth penalised only clear refusals and rambling, and kept the balance.",
+      },
+      {
+        fig: "dpo.webp",
+        light: true,
+        alt: "Left: scatter of the four DPO rounds by harmful compliance and harmless refusal. Right: bar chart of six safety and honesty metrics before and after DPO",
+        caption: "Helpful vs. harmless is a real trade-off: round 1 was the safest, round 4 the best balance. DPO can't add knowledge, so about 31% of fact answers are right before and after.",
+      },
+      { h: "Live on a free CPU" },
+      {
+        p: "The app runs on Streamlit's free tier: 2.7 GB of memory and no GPU. Each 2B model is merged into one 5-bit GGUF file (1.4 GB) run by llama.cpp at 5-7 tokens a second, only one model is in memory at a time, and peak memory is 2.2 GB. The portfolio bot is one more LoRA on top of the assistant, trained to memorise my public profile: 201 of 203 profile questions answered right.",
+      },
+      { h: "A private version" },
+      {
+        p: "The same recipe also made a model that chats in my own style, trained on my Messenger chats with names, numbers and links scrubbed. It reproduced 0% of real messages word for word, and it stays on my laptop: it is never published.",
       },
     ],
   },
@@ -637,12 +716,6 @@ const CASE_STUDIES = [
 /* Smaller projects: one row each, linking straight out. img is optional (assets/projects/more/). */
 const MORE_PROJECTS = [
   {
-    name: "KurakaniLM (in progress)",
-    desc: "A language model for Romanised Nepali, as people type it in chats and comments (\"k xa khabar?\"), often mixed with English. Still at the data stage: 1.5M cleaned documents (184M characters) from Reddit, YouTube comments and the web, filtered by a Nepali language detector I built that scores 95% precision and recall on human-labelled tweets.",
-    tile: "k xa khabar?",
-    links: [],
-  },
-  {
     name: "ragchatbot",
     desc: "Open-source RAG SDK (v1.1.3 on PyPI): point it at a folder of docs and get a semantic-search chatbot API without any ML setup. Gemini, OpenAI or local Ollama behind one interface, ChromaDB with MD5-based incremental indexing, token streaming, 25 tests.",
     tile: "pip install ragchatbot",
@@ -707,10 +780,19 @@ const ARCHIVE = [
 ];
 
 /* Which case studies appear on the home page, in order. */
-const HOME_FEATURED = ["ndn-anomaly-detection", "midas", "nanosql", "spyder", "english-nepali-translation"];
+const HOME_FEATURED = ["kurakani", "nanosql", "ndn-anomaly-detection", "midas", "spyder"];
 
 /* Writing on Medium: the writing page lists all, home shows the latest three. img lives in assets/writing/; file = name in the terminal's writing/ folder. Newest first. */
 const WRITING = [
+  {
+    title: "Learning LLMs by Rebuilding Them: Project nanoSQL",
+    file: "learning-llms-by-rebuilding-them",
+    date: "Dec 2026",
+    desc: "The road from the 2017 Transformer to today's models, rebuilt step by step on one task: plain English to SQL. From a GPT written from scratch to reinforcement learning, and what each step was actually worth (28% to 90%).",
+    tags: ["llms", "nanosql"],
+    img: "learning-llms-nanosql.webp",
+    href: "https://medium.com/@pokhrelankit/learning-llms-by-rebuilding-them-project-nanosql-3e498fa4baec",
+  },
   {
     title: "Why LLMs Failed to Count the R's in Strawberry",
     file: "why-llms-failed-to-count-the-rs",

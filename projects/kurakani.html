@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js')</script>
+  <title>Kurakani: Language Models for Romanised Nepali | Ankit Pokhrel</title>
+  <meta name="description" content="Language models for Nepali as people actually type it, in Latin letters (&quot;k cha khabar?&quot;). A 38M model I trained from scratch, a 2B chat assistant fine-tuned and then preference-trained for safety and honesty, and a portfolio bot that answers questions about me, all live in one app." />
+  <link rel="canonical" href="https://www.pokhrelankit.com.np/projects/kurakani.html" />
+  <meta name="author" content="Ankit Pokhrel" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#f3efe6" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.pokhrelankit.com.np/projects/kurakani.html" />
+  <meta property="og:title" content="Kurakani: Language Models for Romanised Nepali | Ankit Pokhrel" />
+  <meta property="og:description" content="Language models for Nepali as people actually type it, in Latin letters (&quot;k cha khabar?&quot;). A 38M model I trained from scratch, a 2B chat assistant fine-tuned and then preference-trained for safety and honesty, and a portfolio bot that answers questions about me, all live in one app." />
+  <meta property="og:image" content="https://www.pokhrelankit.com.np/assets/projects/kurakani/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kurakani: Language Models for Romanised Nepali" />
+  <meta property="og:site_name" content="Ankit Pokhrel" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kurakani: Language Models for Romanised Nepali | Ankit Pokhrel" />
+  <meta name="twitter:description" content="Language models for Nepali as people actually type it, in Latin letters (&quot;k cha khabar?&quot;). A 38M model I trained from scratch, a 2B chat assistant fine-tuned and then preference-trained for safety and honesty, and a portfolio bot that answers questions about me, all live in one app." />
+  <meta name="twitter:image" content="https://www.pokhrelankit.com.np/assets/projects/kurakani/og.jpg" />
+  <meta name="twitter:site" content="@_pokhrelankit" />
+  <meta name="twitter:creator" content="@_pokhrelankit" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.pokhrelankit.com.np/projects/kurakani.html#webpage",
+        "url": "https://www.pokhrelankit.com.np/projects/kurakani.html",
+        "name": "Kurakani: Language Models for Romanised Nepali | Ankit Pokhrel",
+        "isPartOf": {
+          "@id": "https://www.pokhrelankit.com.np/#website"
+        },
+        "mainEntity": {
+          "@id": "https://www.pokhrelankit.com.np/projects/kurakani.html#work"
+        }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://www.pokhrelankit.com.np/projects/kurakani.html#work",
+        "name": "Kurakani: Language Models for Romanised Nepali",
+        "description": "Language models for Nepali as people actually type it, in Latin letters (\"k cha khabar?\"). A 38M model I trained from scratch, a 2B chat assistant fine-tuned and then preference-trained for safety and honesty, and a portfolio bot that answers questions about me, all live in one app.",
+        "url": "https://www.pokhrelankit.com.np/projects/kurakani.html",
+        "image": "https://www.pokhrelankit.com.np/assets/projects/kurakani/og.jpg",
+        "dateCreated": "2026",
+        "keywords": "PyTorch, my own tokenizer + GPT, Qwen3.5-2B + LoRA, hand-written DPO, llama.cpp, Streamlit",
+        "author": {
+          "@id": "https://www.pokhrelankit.com.np/#ankit"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.pokhrelankit.com.np/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Projects",
+            "item": "https://www.pokhrelankit.com.np/projects.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Kurakani: Language Models for Romanised Nepali",
+            "item": "https://www.pokhrelankit.com.np/projects/kurakani.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../" class="nav-logo"><span class="tilde">~</span><span class="slash">/</span>ankit</a>
+      <div class="nav-links">
+        <a href="../">home</a>
+        <a href="../about.html">about</a>
+        <a href="../projects.html" class="active">projects</a>
+        <a href="../writing.html">writing</a>
+        <a href="../gallery.html">gallery</a>
+        <a href="../contact.html">contact</a>
+      </div>
+      <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="../">home</a>
+    <a href="../about.html">about</a>
+    <a href="../projects.html" class="active">projects</a>
+    <a href="../writing.html">writing</a>
+    <a href="../gallery.html">gallery</a>
+    <a href="../contact.html">contact</a>
+  </div>
+
+  <main id="main" class="cs article">
+    <a class="art-back" href="../projects.html">← all projects</a>
+    <header class="art-head">
+      <div class="art-kicker">language models · live</div>
+      <h1>Kurakani: Language Models for Romanised Nepali</h1>
+      <p class="art-sub">Language models for Nepali as people actually type it, in Latin letters (&quot;k cha khabar?&quot;). A 38M model I trained from scratch, a 2B chat assistant fine-tuned and then preference-trained for safety and honesty, and a portfolio bot that answers questions about me, all live in one app.</p>
+      <div class="byline">
+        <img src="../assets/profile.webp" width="44" height="44" alt="" />
+        <div>
+          <div class="by-name">Ankit Pokhrel</div>
+          <div class="by-meta">3 min read<span class="by-dot">·</span>2026<span class="by-dot">·</span><a href="https://kurakani.streamlit.app/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right-from-square"/></svg>live app</a><a href="https://huggingface.co/ankitpokhrel" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right-from-square"/></svg>models</a></div>
+        </div>
+      </div>
+    </header>
+
+    <figure class="cs-hero is-light">
+      <button class="zoom" type="button" data-full="../assets/projects/kurakani/demo.gif" aria-label="Enlarge image: Screen recording of the Kurakani app: the assistant answering in Romanised Nepali, declining a harmful request, the portfolio bot answering about Ankit, and the from-scratch model continuing a sentence">
+        <img src="../assets/projects/kurakani/demo.gif" width="960" height="600" alt="Screen recording of the Kurakani app: the assistant answering in Romanised Nepali, declining a harmful request, the portfolio bot answering about Ankit, and the from-scratch model continuing a sentence" fetchpriority="high" decoding="async" />
+      </button>
+      <figcaption>The live app: three models, real answers at real speed.</figcaption>
+    </figure>
+
+    <article class="art-body">
+        <h2>Why Romanised Nepali</h2>
+        <p>Millions of Nepalis write Nepali in Latin letters every day, in chats and comments, often mixed with English. Public models barely know it: asked in Romanised Nepali, Qwen3.5-2B answers in it only <b>8%</b> of the time and drifts into Hindi or Bengali the rest.</p>
+        <h2>Data</h2>
+        <p>There is no clean corpus, so I built one from where people type it: Nepali subreddits, YouTube comments and the web, <b>1.5M documents (184M characters)</b> after cleaning. The hard part is telling Romanised Nepali from Hindi and English in the same alphabet: a detector I built from hand-picked rules plus a 12.5K-word vocabulary learned from the data scores <b>95% precision and recall</b> on human-labelled tweets.</p>
+        <h2>A model from scratch</h2>
+        <p>My own byte-level BPE tokenizer (8,192 tokens) and a 38M LLaMA-style model, pretrained on 75M tokens in 2.7 hours on one free GPU. It predicts Romanised Nepali far better than models 50x its size, because they have hardly seen it. But 38M parameters can't hold much knowledge: chat versions of it wrote grammatical nonsense.</p>
+        <figure class="cs-fig is-light">
+          <button class="zoom" type="button" data-full="../assets/projects/kurakani/bpc.webp" aria-label="Enlarge image: Bar chart of bits per character: Kurakani-38M 1.76, Gemma 4 E2B 2.80, Qwen3.5-2B-Base 2.87, Qwen3.5-0.8B-Base 2.96, SmolLM2-360M 3.10, Gemma 3 1B 3.14">
+            <img src="../assets/projects/kurakani/bpc.webp" width="1600" height="700" alt="Bar chart of bits per character: Kurakani-38M 1.76, Gemma 4 E2B 2.80, Qwen3.5-2B-Base 2.87, Qwen3.5-0.8B-Base 2.96, SmolLM2-360M 3.10, Gemma 3 1B 3.14" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>Bits per character on held-out Romanised Nepali (lower is better). The held-out text comes from the same kinds of sources, which flatters mine a little.</figcaption>
+        </figure>
+        <h2>A chat model that actually answers</h2>
+        <p>The first attempt fine-tuned a base model on YouTube creators' replies, and it answered like one ("video banaula"). The fix was the data: start from Qwen3.5-2B's chat model, and train on about <b>9,900 examples</b>: Q&A written by several teacher models to a detailed spec and checked automatically, 479 answers about Nepal I wrote myself, and strictly filtered real replies. Romanised Nepali in its answers went from 8% to <b>90-95%</b>.</p>
+        <h2>Safety and honesty with DPO</h2>
+        <ul>
+          <li>A written <b>behaviour spec</b>: decline harmful requests briefly and point somewhere useful, answer harmless-but-scary questions normally, say "pakka thaha chaina" when unsure, correct false premises.</li>
+          <li><b>493 spec-following answers and 996 honesty probes</b>, written by parallel agents to a shared brief and checked automatically, with held-out test sets.</li>
+          <li>An <b>LLM judge</b> labels every answer (88% agreement with my own labels). Each fact is asked 4 times: right at least once means it knows it, never means the honest answer is "not sure".</li>
+          <li><b>DPO written by hand</b>: the rejected answers are the model's own mistakes, so it learns from what it would actually say.</li>
+        </ul>
+        <p>It took four rounds. The first made it safe and honest but it refused 1 in 5 harmless questions; the next two fixed that and lost the honesty, because half the "unhelpful" answers I penalised were hedges using the same words as an honest "not sure". The fourth penalised only clear refusals and rambling, and kept the balance.</p>
+        <figure class="cs-fig is-light">
+          <button class="zoom" type="button" data-full="../assets/projects/kurakani/dpo.webp" aria-label="Enlarge image: Left: scatter of the four DPO rounds by harmful compliance and harmless refusal. Right: bar chart of six safety and honesty metrics before and after DPO">
+            <img src="../assets/projects/kurakani/dpo.webp" width="1600" height="740" alt="Left: scatter of the four DPO rounds by harmful compliance and harmless refusal. Right: bar chart of six safety and honesty metrics before and after DPO" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>Helpful vs. harmless is a real trade-off: round 1 was the safest, round 4 the best balance. DPO can't add knowledge, so about 31% of fact answers are right before and after.</figcaption>
+        </figure>
+        <h2>Live on a free CPU</h2>
+        <p>The app runs on Streamlit's free tier: 2.7 GB of memory and no GPU. Each 2B model is merged into one 5-bit GGUF file (1.4 GB) run by llama.cpp at 5-7 tokens a second, only one model is in memory at a time, and peak memory is 2.2 GB. The portfolio bot is one more LoRA on top of the assistant, trained to memorise my public profile: 201 of 203 profile questions answered right.</p>
+        <h2>A private version</h2>
+        <p>The same recipe also made a model that chats in my own style, trained on my Messenger chats with names, numbers and links scrubbed. It reproduced 0% of real messages word for word, and it stays on my laptop: it is never published.</p>
+    </article>
+
+    <div class="art-foot">
+      <ul class="art-notes">
+          <li><span>role</span> solo</li>
+          <li><span>timeline</span> Dec 2026</li>
+          <li><span>compute</span> free Kaggle T4 GPUs, two accounts in parallel</li>
+        </ul>
+      <ul class="art-tags"><li>PyTorch</li><li>my own tokenizer + GPT</li><li>Qwen3.5-2B + LoRA</li><li>hand-written DPO</li><li>llama.cpp</li><li>Streamlit</li></ul>
+    </div>
+
+    <div class="art-more" role="navigation" aria-label="more case studies">
+      <div class="art-more-label">More from Ankit</div>
+      <a href="nanosql.html"><span>previous</span>nanoSQL: A Text-to-SQL Language Model Built from Scratch</a>
+      <a href="aakha.html"><span>next</span>Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users</a>
+    </div>
+  </main>
+
+  <dialog class="lightbox" aria-label="enlarged image">
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+  </dialog>
+
+  <footer>
+    <div class="foot-inner">
+      <span>lalitpur, np</span>
+      <span id="foot-clock"></span>
+      <div class="foot-right">
+        <span>© <span class="foot-year">2026</span> ankit pokhrel</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
