@@ -2514,7 +2514,7 @@ html.dark.sig-intro .sig-loader { background: #eee9df; }
   width: 30px; height: 30px;
   border: 2px solid var(--edge);
   border-radius: 5px;
-  background: #fffdf8 url("assets/logo-mark.png") center / 76% no-repeat;
+  background: #fffdf8 url("assets/kurakani-mark.png") center / 72% no-repeat;  /* the chat is the Kurakani model */
 }
 .chat-fab.is-loading { cursor: progress; opacity: 0.8; }
 /* the button steps aside while the panel, the terminal or the intro is up */
@@ -2558,7 +2558,7 @@ html.menu-open .chat-fab { opacity: 0; pointer-events: none; transform: translat
   width: 36px; height: 36px;
   border: 2px solid var(--edge);
   border-radius: 6px;
-  background: var(--brand) url("assets/logo-mark.png") center / 74% no-repeat;
+  background: #fffdf8 url("assets/kurakani-mark.png") center / 70% no-repeat;
   box-shadow: 2px 2px 0 var(--shadow);
 }
 .chat-id { flex: 1; min-width: 0; }
