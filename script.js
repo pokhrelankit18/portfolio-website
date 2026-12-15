@@ -372,6 +372,33 @@ if (navInner) {
   navInner.insertBefore(theme, document.getElementById('burger'));
 }
 
+/* ---------- chat: a fixed button on every page, panel loaded on first click ---------- */
+{
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'chat-fab';
+  fab.setAttribute('aria-label', 'Chat with my AI');
+  fab.innerHTML = '<span class="chat-fab-mark" aria-hidden="true"></span><span class="chat-fab-text">Chat with my AI</span>';
+  document.body.appendChild(fab);
+
+  let loading = null;
+  fab.addEventListener('click', () => {
+    if (window.SiteChat) { window.SiteChat.toggle(fab); return; }
+    if (!loading) {
+      fab.classList.add('is-loading');
+      loading = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = '/chat.js';
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    loading.then(() => { fab.classList.remove('is-loading'); window.SiteChat.open(fab); })
+      .catch(() => { fab.classList.remove('is-loading'); loading = null; });
+  });
+}
+
 /* ---------- terminal: icon in the nav, full-screen shell loaded on demand ---------- */
 if (navInner) {
   const btn = document.createElement('button');

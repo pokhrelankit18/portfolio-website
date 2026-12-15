@@ -1,0 +1,35 @@
+name = "kurakani-portfolio-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# only the /api/* paths of the site go to the Worker; everything else stays on GitHub Pages
+routes = [
+  { pattern = "www.pokhrelankit.com.np/api/*", zone_name = "pokhrelankit.com.np" },
+  { pattern = "pokhrelankit.com.np/api/*", zone_name = "pokhrelankit.com.np" },
+]
+
+[vars]
+SPACE_URL = "https://ankitpokhrel-kurakani-portfolio-api.hf.space"
+
+# 10 questions per minute per IP
+[[ratelimits]]
+name = "ASK_LIMIT"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# the page pings /api/health once per panel open; 20 a minute is plenty
+[[ratelimits]]
+name = "HEALTH_LIMIT"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }
+
+# HF_TOKEN is a secret: wrangler secret put HF_TOKEN
+
+# every question that reaches the model, with its answer (no IPs stored)
+[[d1_databases]]
+binding = "DB"
+database_name = "kurakani-chat-log"
+database_id = "e35f0490-9d48-4c19-a51d-fe16526c6ffa"
+
+# ADMIN_PASSWORD is a secret: wrangler secret put ADMIN_PASSWORD (for /api/admin)

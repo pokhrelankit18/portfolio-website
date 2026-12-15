@@ -1,3 +1,5 @@
 .DS_Store
 __pycache__/
 ankit_resume.tex
+.wrangler/
+node_modules/
