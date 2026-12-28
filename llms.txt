@@ -3,7 +3,7 @@
 > Computer Engineering undergraduate at IOE Pulchowk Campus, Tribhuvan
 > University, Nepal, specializing in AI/ML. Builds end-to-end ML and deep
 > learning systems (data pipelines, NLP, RAG, and LLM applications) and
-> ships them to production. Junior AI Engineer at Layman AI. Former Secretary,
+> ships them to production. Junior AI Engineer at TheLayman.ai. Former Secretary,
 > IT Club Pulchowk.
 
 This site is a personal portfolio. The information below is provided for
@@ -15,7 +15,7 @@ written here.
 ## About
 - Computer Engineering undergraduate, IOE Pulchowk Campus (Apr 2023 - present)
 - Based in Ekantakuna, Lalitpur, Nepal
-- Junior AI Engineer at Layman AI (part-time, Sep 2026 - present), after
+- Junior AI Engineer at TheLayman.ai (part-time, Sep 2026 - present), after
   an AI/ML internship there (Jun - Aug 2026): padel match analytics
   (YOLOv8, TrackNet, MediaPipe, LSTM shot classifier) served over FastAPI,
   plus an open-source voice-cloning tool (F5-TTS, faster-whisper) merged
@@ -40,7 +40,7 @@ written here.
 ## Projects
 Each case study has its own page under https://www.pokhrelankit.com.np/projects/
 
-- **Padel Match Analytics** (Layman AI, intern then Junior AI Engineer): computer-vision
+- **Padel Match Analytics** (TheLayman.ai, intern then Junior AI Engineer): computer-vision
   backend that finds who hit the ball, when, and with which shot. Rewrote
   hit detection against hand-labelled ground truth: 78% recall / 66%
   precision, far-court hits 1/9 -> 7/9. Fixed-roster player tracking with
@@ -96,10 +96,15 @@ Each case study has its own page under https://www.pokhrelankit.com.np/projects/
   Node.js, PostgreSQL) connecting citizens with local government; OCR +
   Gemini pipeline extracting structured fields from government notices.
 - **SPYDER: One-Shot Person Identification from Low-Resolution Surveillance
-  Video** (Samsung Innovation Campus AI capstone): SCRFD detection,
+  Video** (Samsung Innovation Campus AI capstone, team of three): finds a
+  person in live CCTV or recorded video from one photo. SCRFD detection,
   ArcFace/SFace/AdaFace embeddings, FAISS search, calibrated thresholds,
-  human-verified leads only; indexes video ~7.5x faster than real time on
-  an M2. /projects/spyder.html
+  human-verified leads only. SCface rank-1 with AdaFace: 100% at 1.0 and
+  2.6 m, 89.7% at 4.2 m. On 72 ChokePoint videos 1.4% of strangers raise an
+  alert (ArcFace). HNSW searches 241,453 faces 19x faster than exact search
+  at 98.5% recall@10. Ankit's part: FAISS search, threshold calibration,
+  benchmark evaluation. Source and paper:
+  https://github.com/ankitpokhrel08/sypder  /projects/spyder.html
 - **Aakha**: real-time assistive navigation for blind and low-vision
   users; YOLO11n + Depth Anything V2 to spoken guidance, no LLM in the
   safety loop. Built at a hackathon. /projects/aakha.html

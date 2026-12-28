@@ -28,7 +28,7 @@ const CASE_STUDIES = [
     slug: "padel",
     group: "work",
     title: "Padel Match Analytics",
-    kicker: "Layman AI · client project",
+    kicker: "TheLayman.ai · client project",
     year: "2026",
     summary:
       "A computer-vision backend for a padel analytics company. From one match video it reports where each player stood, every ball hit and its shot type, and points that broke the rules.",
@@ -37,7 +37,7 @@ const CASE_STUDIES = [
       ["7 of 9", "far-court hits found, up from 1"],
     ],
     facts: [
-      ["client", "a padel analytics company, through Layman AI"],
+      ["client", "a padel analytics company, through TheLayman.ai"],
       ["role", "built most of the computer-vision side as an AI/ML intern; still working on it as a Junior AI Engineer"],
       ["timeline", "Jun 2026 - present"],
       ["delivered", "a backend they run themselves, with annotated videos, a tracking replay, charts and spreadsheet-ready data per match"],
@@ -197,19 +197,21 @@ const CASE_STUDIES = [
     kicker: "Samsung Innovation Campus · AI capstone",
     year: "2026",
     summary:
-      "Given one photo of a person, SPYDER searches recorded CCTV footage for them using face embeddings and FAISS. It reports \"no match\" when similarity falls below a calibrated threshold.",
+      "Give SPYDER one photo of a person and it looks for them in live CCTV and recorded footage, with no retraining. It picks the right person out of 130 in 89.7% of real surveillance shots taken 4.2 m away, says \"no match\" when it isn't sure enough, and leaves the final call to a human.",
     stats: [
-      ["7.5x", "faster than real time when indexing video"],
-      ["18 ms", "face detection per frame on an M2"],
-      ["3", "embedding models compared under identical conditions"],
+      ["89.7%", "rank-1 at 4.2 m on real surveillance cameras, from one mugshot"],
+      ["1.4%", "of strangers raise an alert on real CCTV video"],
+      ["19x", "faster search over 241,453 faces, at 98.5% recall"],
     ],
     facts: [
-      ["role", "built the system end to end"],
+      ["role", "FAISS search, threshold calibration and the benchmark evaluation"],
       ["team", "with Aman Dhaubanjar and Ayush Kumar Jha"],
-      ["timeline", "Oct 2026 - present"],
-      ["stack", "SCRFD, ArcFace / SFace / AdaFace (ONNX + CoreML), FAISS, FastAPI, WebSockets, React"],
+      ["timeline", "Oct - Dec 2026"],
+      ["stack", "Python, SCRFD, ArcFace / SFace / AdaFace (ONNX + CoreML), FAISS, FastAPI, WebSockets, SQLite, React"],
     ],
     links: [
+      { label: "source", href: "https://github.com/ankitpokhrel08/sypder", kind: "src" },
+      { label: "research paper", href: "https://github.com/ankitpokhrel08/sypder/blob/main/SPYDER_research_paper.pdf", kind: "live" },
       { label: "write-up on medium", href: "https://medium.com/@pokhrelankit/one-shot-person-identification-from-low-resolution-surveillance-video-7aa439bb5fc3", kind: "medium" },
     ],
     hero: {
@@ -221,37 +223,106 @@ const CASE_STUDIES = [
     body: [
       { h: "The problem" },
       {
-        p: "On clean photos face recognition is close to solved: NIST reports error rates around 0.15% for the best systems. Surveillance footage isn't clean. Faces are small, blurred, compressed, dark and turned away, and the same models fall hard there (one drops from 65.2% to 29.9% rank-1 on real CCTV). A system that always returns its closest guess will hand an investigator the wrong person.",
+        p: "Someone goes missing. The family has one photo, and there are hours of footage from cameras all over the area. Today a person has to sit and watch it.",
       },
-      { h: "What I built" },
       {
-        p: "A complete pipeline: video in, faces detected (SCRFD), tracked, filtered by a quality gate, aligned and embedded, then matched.",
+        p: "Face recognition is very good on clear photos, but CCTV breaks most of what it relies on. Faces are often under 40 pixels across, seen from above, blurred by motion and compressed by the camera. There is only one reference photo. And most people who walk past aren't the person you want, so a system that always returns its closest guess will keep pointing at strangers. It has to be able to say <b>\"no match\"</b>.",
+      },
+      { h: "How it works" },
+      {
+        list: [
+          "<b>Enrol:</b> one photo becomes one face embedding, a list of numbers that describes the face. No network is retrained when a person is added.",
+          "<b>Detect:</b> frames are sampled at 5 per second. SCRFD-10G finds each face and five landmarks, which are used to align it to a 112×112 crop.",
+          "<b>Track:</b> faces in consecutive frames are linked by how much their boxes overlap, so one person becomes a track, not a pile of separate detections.",
+          "<b>Embed:</b> one of three interchangeable models (ArcFace R50, SFace or AdaFace IR-101) turns the crop into an embedding.",
+          "<b>Match:</b> each embedding is compared with the watchlist by cosine similarity. At or above the threshold it becomes a candidate for a human to check. Below it, no match.",
+        ],
+      },
+      {
+        p: "There are two ways to use it. <b>Live Watch</b> follows a laptop camera, a phone or an RTSP CCTV camera and raises alerts with evidence. <b>Recorded Search</b> indexes a video once with FAISS, then answers any number of searches from that index.",
+      },
+      { h: "Does one photo really work?" },
+      {
+        p: "We tested on SCface: 130 people, one mugshot each, and 2,730 images from real surveillance cameras. Every image went through SPYDER's own detection and alignment, and none of the models was fine-tuned on the data.",
+      },
+      {
+        fig: "scface.webp",
+        light: true,
+        alt: "Bar chart of SCface rank-1 identification. AdaFace scores 100% at 1.0 and 2.6 m, 89.7% at 4.2 m and about 76% in infrared; ArcFace is slightly lower and SFace falls to 53.4% at 4.2 m",
+        caption: "How often the right person came out on top. At 4.2 m there are only about 12 pixels between the eyes.",
+      },
+      {
+        p: "Up to 2.6 m, one photo is enough for all three models. At 4.2 m they separate: AdaFace holds <b>89.7%</b> and ArcFace 86.2%, while the much smaller SFace drops to 53.4%. Infrared night cameras are the hardest case, at about 76% for the best model. The 4.2 m result is above the published numbers we compared with (73.3% and 75.1%), but the protocols differ, and most of the gain comes from newer public models rather than a new recognition method.",
+      },
+      {
+        p: "We also damaged photos on purpose, using 6,000 LFW pairs where only the camera-side image was degraded. With 8 pixels between the eyes, heavy blur, noise, strong JPEG compression or 20% light, AdaFace stayed above <b>99.3%</b>.",
+      },
+      { h: "Then we tried real video" },
+      {
+        p: "Still images skip the parts that make a video system hard. So we ran the full pipeline on 72 ChokePoint CCTV videos: 29 people and 1,281 walk-throughs past ceiling cameras at two doorways, each person enrolled from one still photo. All three models ranked the right person first in every walk-through. That dataset is small and indoors, so the more useful results were about everything around the recognition model.",
       },
       {
         list: [
-          "<b>Live Watch:</b> armed subjects are matched in real time and raise one alert per appearance, with evidence.",
-          "<b>Recorded Search:</b> each video gets a cached FAISS index, and one photo returns ranked candidate tracks or \"no match\".",
-          "<b>Three embedding models behind one interface</b> (ArcFace R50, SFace, AdaFace IR-101), so they can be compared under identical conditions.",
-          "<b>A calibrated threshold</b> set from strangers' scores at a target false-alarm rate, so \"no match\" is a real answer.",
-          "31 REST endpoints plus a WebSocket event channel, 63 automated backend tests, and CI.",
+          "<b>False alarms:</b> with the threshold fixed before we saw the data, 1.4% of strangers raised an alert with ArcFace, 1.6% with AdaFace and 5.6% with SFace. No alert named the wrong person.",
+          "<b>The threshold travels:</b> set for 5% false alarms at one doorway, it gave 4.7 to 5.1% at a different doorway filmed a month later, and still caught at least 99.8% of enrolled people.",
+          "<b>Each model needs its own threshold:</b> the calibrated value was about 0.26 for ArcFace and AdaFace, and 0.39 for SFace.",
         ],
       },
-      { h: "Human review and data handling" },
+      { h: "Two things that didn't go as planned" },
       {
-        p: "Every candidate is marked <b>unverified</b> and needs a human to hold-to-confirm or reject. No raw live video is stored, only alert evidence (the best face and one frame), and expired data is garbage-collected. Volunteers gave written consent, and their data stays on the collecting machine.",
+        p: "<b>The tracker was the weak link.</b> It never mixed up two people, but someone walking towards the camera moves and grows too much between sampled frames, so one walk-through broke into about 5.6 tracks. For an operator, that means 5 or 6 alerts for one person. Loosening the overlap rule from 0.3 to 0.1 cut it to 2.5 without mixing people.",
+      },
+      {
+        fig: "alerts.webp",
+        light: true,
+        alt: "Bar chart of alerts per person walking past: about 9 when matching every frame, 5.6 with the app tracker, 2.5 with a looser tracker and 1 with a perfect tracker",
+        caption: "Alerts per person walking past. The three models are almost identical: the tracker decides this, not the recogniser.",
+      },
+      {
+        p: "<b>The quality gate did more harm than good.</b> Skipping blurry faces sounds sensible, so we built a score from detector confidence, face size and sharpness. At a cut-off of 0.3 it missed 3.8% of people completely, and only brought ArcFace's false alarms from 1.4% down to 0.9%. We turned the gate off by default.",
+      },
+      {
+        fig: "gate.webp",
+        light: true,
+        alt: "Two line charts against the quality gate setting: people identified falls from 100% to about 89%, while strangers alerting falls slightly for ArcFace and AdaFace and from 5.6% to 3.4% for SFace",
+        caption: "A stricter gate lowers false alarms a little and loses people quickly.",
+      },
+      { h: "Searching 241,453 faces" },
+      {
+        p: "An archive grows quickly, so I compared FAISS indexes on 241,453 real face embeddings, one query at a time on one CPU core. Exact search takes 12.24 ms at full size. An HNSW graph index takes <b>0.65 ms, 19 times faster</b>, and still returns 98.5% of the true top ten. Up to 100,000 faces exact search stays under 5 ms, so it remains the default: for one site, there is no reason to give up any accuracy.",
+      },
+      {
+        fig: "vector-search.webp",
+        light: true,
+        alt: "Log-scale line chart of query time against index size: exact search rises to 12.24 ms at 241 thousand faces, while HNSW and IVF stay at 0.65 and 0.70 ms",
+        caption: "Query time as the index grows, on log scales.",
+      },
+      { h: "On a real CCTV camera" },
+      {
+        p: "We connected SPYDER to a Hikvision IP camera and enrolled one consenting volunteer from a single photo. When they walked in, seen from the side with glasses and a scarf on, it identified them at a similarity of 0.50 against a threshold of 0.36, followed them for 14.7 seconds, and raised one alert with its evidence saved. It is one trial with one person, so it shows the whole path works. It isn't a statistic.",
+      },
+      {
+        p: "All of this runs on a MacBook Air M2: about 18 ms to find the faces in a frame, 3 to 5 ms to embed each one, and recorded video indexed about <b>7.5x faster than real time</b>, so an hour of footage takes roughly 8 minutes.",
+      },
+      { h: "A lead, not a verdict" },
+      {
+        p: "A tool like this can do harm if people trust it too much, so the limits are part of the design. Every match is marked <b>unverified</b> until a person confirms or rejects it. No raw live video is stored, only the best face and one frame for each alert, and those are deleted after a retention period. Every enrolment, search and review goes into an append-only log. SPYDER is for research and education, and it should only be used lawfully and with consent.",
       },
       {
         fig: "boot.webp",
         alt: "SPYDER sign-in screen with system status checks",
         caption: "Sign-in: every action is written to an activity log under the operator's ID.",
       },
-      { h: "Speed on a laptop" },
+      { h: "What it can't do yet" },
       {
-        p: "On a MacBook Air M2 with CoreML, face detection takes about 18 ms per frame and each embedding 3-5 ms. Indexing recorded video at 5 sampled frames per second runs about <b>7.5x faster than real time</b>, so an hour of footage takes roughly 8 minutes, and searching a video's faces takes about 0.04 ms per query.",
+        list: [
+          "The test sets are small (130 and 29 people) and filmed indoors with cooperative people. Crowded scenes weren't measured.",
+          "We haven't measured whether accuracy differs across groups of people. That has to happen before anyone relies on a system like this.",
+          "It only knows faces. Someone who never turns towards a camera won't be found.",
+        ],
       },
-      { h: "Status" },
       {
-        p: "All software milestones are built and tested. What's left is the evaluation itself: recording the consented volunteer gallery and running the degradation, calibration and subgroup experiments.",
+        p: "Next come a tracker that copes with larger movements, scores that use the whole track instead of its best face, a learned quality measure, and trials with more cameras and outdoor scenes. The code is <a href=\"https://github.com/ankitpokhrel08/sypder\" target=\"_blank\" rel=\"noopener\">on GitHub</a>, and the full method and results are in the <a href=\"https://github.com/ankitpokhrel08/sypder/blob/main/SPYDER_research_paper.pdf\" target=\"_blank\" rel=\"noopener\">research paper</a>.",
       },
     ],
   },

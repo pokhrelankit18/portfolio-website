@@ -22,7 +22,7 @@ const { CASE_STUDIES, MORE_PROJECTS, ARCHIVE, HOME_FEATURED, WRITING } = loadDat
 const GROUPS = [
   ['research', 'Research', 'Papers, the major project and capstone work.'],
   ['builds', 'Builds', 'Apps and models, built alone or in small teams.'],
-  ['work', 'Work', 'Client work at Layman AI.'],
+  ['work', 'Work', 'Client work at TheLayman.ai.'],
 ];
 
 const ICON = { src: 'github', live: 'arrow-up-right-from-square', video: 'youtube', pypi: 'box', medium: 'medium', post: 'medium' };
