@@ -2316,7 +2316,7 @@ html.tty-open { overflow: hidden; }
   font-weight: 700;
 }
 .about-prose p { font-size: 1.02rem; line-height: 1.75; }
-.about-prose a, .page-head p a { color: var(--t0); border-bottom: 2px solid var(--brand); }
+.about-prose a, .tline-item h3 a, .tline-item .org a, .page-head p a { color: var(--t0); border-bottom: 2px solid var(--brand); }
 
 .tline { border-left: 2px solid var(--edge); }
 .tline-item::before {
