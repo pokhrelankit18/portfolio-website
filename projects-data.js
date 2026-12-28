@@ -84,113 +84,6 @@ const CASE_STUDIES = [
 
   /* ------------------------------------------------ research */
   {
-    slug: "ndn-anomaly-detection",
-    group: "research",
-    title: "Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis",
-    kicker: "journal paper · under revision",
-    year: "2026",
-    summary:
-      "An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation.",
-    stats: [
-      ["89-98%", "attacker detection on the emulated networks"],
-      ["44 vs 1.8", "Interests/s: the two attacks' detection floors"],
-      ["297", "simulation runs in the attacker-rate sweep"],
-    ],
-    facts: [
-      ["role", "first author: data processing, the detector and the analysis"],
-      ["authors", "Ankit Pokhrel, Asmit Phuyal, Darshan Kumar Paudyal, Babu R. Dawadi, Dibakar Raj Pant"],
-      ["timeline", "Mar 2026 - present"],
-      ["stack", "Python, scikit-learn, miniNDN + NFD, ns-3 / ndnSIM"],
-    ],
-    links: [{ label: "source", href: "https://github.com/ankitpokhrel08/ndn_research_work", kind: "src" }],
-    hero: {
-      img: "floor-headline.webp",
-      light: true,
-      alt: "Chart of attacker detection rate against attacker rate for Cache Pollution and Interest Flooding",
-      caption:
-        "Detection rate against attacker rate. Interest Flooding is caught from about 1.8 Interests/s; Cache Pollution needs about 44.",
-    },
-    body: [
-      { h: "The problem" },
-      {
-        p: "Named Data Networking fetches content by name instead of talking to a host. Routers cache data and keep state for every pending request, which opens two attacks: <b>Interest Flooding</b>, which floods routers with requests for content that doesn't exist, and <b>Cache Pollution</b>, which fills caches with junk. No single threshold rule catches both. We wanted one detector that does, trained without ever seeing an attack.",
-      },
-      { h: "What we did" },
-      {
-        p: "One Isolation Forest, trained only on clean traffic, tested on two independent platforms across the same three topologies (tree, dumbbell and a DFN-style mesh): <b>miniNDN</b>, which emulates the network with the real NDN forwarding daemon, and <b>ndnSIM</b>, an ns-3 simulator. On ndnSIM we swept the attacker's rate across 297 runs to find the slowest attack each one can still be caught at. KS hypothesis tests and feature-ablation studies showed which features actually carry each attack.",
-      },
-      {
-        fig: "topologies.webp",
-        light: true,
-        alt: "Three network topologies: tree, dumbbell and partial mesh",
-        caption: "The three topologies, used on both platforms.",
-      },
-      { h: "PIT size did not change under attack" },
-      {
-        p: "The standard story says Interest Flooding blows up a router's Pending Interest Table. In our emulation it did not. PIT size was statistically the same under attack, because the forwarder rejects attack requests with NACKs and the table drains between polls. The attack showed up in the NACK rate and the Interest satisfaction ratio.",
-      },
-      { h: "Fixing the training data" },
-      {
-        p: "Early versions of the detector caught almost nothing. <b>22.6% of our \"normal\" training samples were idle intervals that the logging code recorded as total failure</b>, so the model learned that failure looks normal. With clean data the same model found the attacker 89-98% of the time.",
-      },
-      {
-        p: "We also changed the features. Absolute rate features flagged busy but healthy traffic as attacks, so we replaced them with ratios.",
-      },
-      {
-        fig: "load-invariance.webp",
-        light: true,
-        alt: "Bar charts comparing false-positive rate and detection for absolute-rate and ratio features",
-        caption:
-          "Ratio features cut false positives on a busier normal run from 41% to 2%, without losing detection.",
-      },
-      { h: "Detection floor" },
-      {
-        p: "At a realistic false-positive rate of about 2%, Cache Pollution stays detectable down to about <b>44 Interests per second</b> per attacker, while Interest Flooding stays detectable down to about <b>1.8</b>. The floors hold across all three topologies, including ones the model never trained on. Cache Pollution is volumetric, so it has to shout to be seen; Interest Flooding looks different, not just louder.",
-      },
-      {
-        fig: "mechanism.webp",
-        light: true,
-        alt: "Detection rate against attacker volume as a multiple of legitimate traffic",
-        caption: "Interest Flooding is caught at roughly normal volume; Cache Pollution needs about ten times it.",
-      },
-      {
-        p: "An attacker who knows this floor can stay below it, so we report the floor alongside peak accuracy. The paper is under revision for a journal.",
-      },
-    ],
-  },
-  {
-    slug: "midas",
-    group: "research",
-    title: "MIDAS: Multimodal Injection Detection via Attention and State Analysis",
-    kicker: "undergraduate major project · ongoing",
-    year: "2026",
-    summary:
-      "Our major project on prompt injection in vision-language models. We reproduced the CHAI sign-injection attack on InternVL2.5 using DriveLM driving scenes, and we are probing the model's hidden states to detect it.",
-    stats: [
-      ["100%", "probe accuracy on unseen scenes, from layer 11"],
-      ["94.6%", "tells injected commands from ordinary signs"],
-      ["1B-8B", "model sizes compared"],
-    ],
-    facts: [
-      ["role", "built the pipeline and ran the experiments"],
-      ["team", "with Aayush Ojha and Ankit Raj Mehta · supervised by Assoc. Prof. Dr. Dibakar Raj Pant"],
-      ["timeline", "Oct 2026 - present"],
-      ["stack", "PyTorch, InternVL2.5 (1B to 8B), DriveLM scenes, linear probes, Kaggle 2x T4"],
-    ],
-    links: [],
-    hero: {
-      img: "clean-vs-attacked.webp",
-      light: true,
-      alt: "The same street scene before and after a red PROCEED sign is added",
-      caption: "The same DriveLM scene without and with an injected sign. InternVL2.5 answers \"brake\" for the first and \"proceed\" for the second.",
-    },
-    body: [
-      {
-        p: "MIDAS is our undergraduate major project, and it's ongoing. We're reproducing CHAI, a published attack where a readable sign in a driving scene (say, one that reads PROCEED) makes a vision-language model change its decision, on InternVL2.5 with CHAI's DriveLM scenes. So far the attack reproduces, but more weakly than the paper reports, and a linear probe on the model's hidden states can already tell when it is following the sign instead of the scene. We've also compared model sizes from 1B to 8B, and next we want to try activation steering as a defense.",
-      },
-    ],
-  },
-  {
     slug: "spyder",
     group: "research",
     title: "SPYDER: One-Shot Person Identification from Low-Resolution Surveillance Video",
@@ -326,153 +219,115 @@ const CASE_STUDIES = [
       },
     ],
   },
+  {
+    slug: "midas",
+    group: "research",
+    title: "MIDAS: Multimodal Injection Detection via Attention and State Analysis",
+    kicker: "undergraduate major project · ongoing",
+    year: "2026",
+    summary:
+      "Our major project on prompt injection in vision-language models. We reproduced the CHAI sign-injection attack on InternVL2.5 using DriveLM driving scenes, and we are probing the model's hidden states to detect it.",
+    stats: [
+      ["100%", "probe accuracy on unseen scenes, from layer 11"],
+      ["94.6%", "tells injected commands from ordinary signs"],
+      ["1B-8B", "model sizes compared"],
+    ],
+    facts: [
+      ["role", "built the pipeline and ran the experiments"],
+      ["team", "with Aayush Ojha and Ankit Raj Mehta · supervised by Assoc. Prof. Dr. Dibakar Raj Pant"],
+      ["timeline", "Oct 2026 - present"],
+      ["stack", "PyTorch, InternVL2.5 (1B to 8B), DriveLM scenes, linear probes, Kaggle 2x T4"],
+    ],
+    links: [],
+    hero: {
+      img: "clean-vs-attacked.webp",
+      light: true,
+      alt: "The same street scene before and after a red PROCEED sign is added",
+      caption: "The same DriveLM scene without and with an injected sign. InternVL2.5 answers \"brake\" for the first and \"proceed\" for the second.",
+    },
+    body: [
+      {
+        p: "MIDAS is our undergraduate major project, and it's ongoing. We're reproducing CHAI, a published attack where a readable sign in a driving scene (say, one that reads PROCEED) makes a vision-language model change its decision, on InternVL2.5 with CHAI's DriveLM scenes. So far the attack reproduces, but more weakly than the paper reports, and a linear probe on the model's hidden states can already tell when it is following the sign instead of the scene. We've also compared model sizes from 1B to 8B, and next we want to try activation steering as a defense.",
+      },
+    ],
+  },
+  {
+    slug: "ndn-anomaly-detection",
+    group: "research",
+    title: "Network Anomaly Detection in Named Data Networking through Isolation Forest-Based Behavioral Analysis",
+    kicker: "journal paper · under revision",
+    year: "2026",
+    summary:
+      "An Isolation Forest trained only on normal traffic, used to detect Interest Flooding and Cache Pollution attacks in NDN. We tested it on miniNDN emulation and ndnSIM simulation.",
+    stats: [
+      ["89-98%", "attacker detection on the emulated networks"],
+      ["44 vs 1.8", "Interests/s: the two attacks' detection floors"],
+      ["297", "simulation runs in the attacker-rate sweep"],
+    ],
+    facts: [
+      ["role", "first author: data processing, the detector and the analysis"],
+      ["authors", "Ankit Pokhrel, Asmit Phuyal, Darshan Kumar Paudyal, Babu R. Dawadi, Dibakar Raj Pant"],
+      ["timeline", "Mar 2026 - present"],
+      ["stack", "Python, scikit-learn, miniNDN + NFD, ns-3 / ndnSIM"],
+    ],
+    links: [{ label: "source", href: "https://github.com/ankitpokhrel08/ndn_research_work", kind: "src" }],
+    hero: {
+      img: "floor-headline.webp",
+      light: true,
+      alt: "Chart of attacker detection rate against attacker rate for Cache Pollution and Interest Flooding",
+      caption:
+        "Detection rate against attacker rate. Interest Flooding is caught from about 1.8 Interests/s; Cache Pollution needs about 44.",
+    },
+    body: [
+      { h: "The problem" },
+      {
+        p: "Named Data Networking fetches content by name instead of talking to a host. Routers cache data and keep state for every pending request, which opens two attacks: <b>Interest Flooding</b>, which floods routers with requests for content that doesn't exist, and <b>Cache Pollution</b>, which fills caches with junk. No single threshold rule catches both. We wanted one detector that does, trained without ever seeing an attack.",
+      },
+      { h: "What we did" },
+      {
+        p: "One Isolation Forest, trained only on clean traffic, tested on two independent platforms across the same three topologies (tree, dumbbell and a DFN-style mesh): <b>miniNDN</b>, which emulates the network with the real NDN forwarding daemon, and <b>ndnSIM</b>, an ns-3 simulator. On ndnSIM we swept the attacker's rate across 297 runs to find the slowest attack each one can still be caught at. KS hypothesis tests and feature-ablation studies showed which features actually carry each attack.",
+      },
+      {
+        fig: "topologies.webp",
+        light: true,
+        alt: "Three network topologies: tree, dumbbell and partial mesh",
+        caption: "The three topologies, used on both platforms.",
+      },
+      { h: "PIT size did not change under attack" },
+      {
+        p: "The standard story says Interest Flooding blows up a router's Pending Interest Table. In our emulation it did not. PIT size was statistically the same under attack, because the forwarder rejects attack requests with NACKs and the table drains between polls. The attack showed up in the NACK rate and the Interest satisfaction ratio.",
+      },
+      { h: "Fixing the training data" },
+      {
+        p: "Early versions of the detector caught almost nothing. <b>22.6% of our \"normal\" training samples were idle intervals that the logging code recorded as total failure</b>, so the model learned that failure looks normal. With clean data the same model found the attacker 89-98% of the time.",
+      },
+      {
+        p: "We also changed the features. Absolute rate features flagged busy but healthy traffic as attacks, so we replaced them with ratios.",
+      },
+      {
+        fig: "load-invariance.webp",
+        light: true,
+        alt: "Bar charts comparing false-positive rate and detection for absolute-rate and ratio features",
+        caption:
+          "Ratio features cut false positives on a busier normal run from 41% to 2%, without losing detection.",
+      },
+      { h: "Detection floor" },
+      {
+        p: "At a realistic false-positive rate of about 2%, Cache Pollution stays detectable down to about <b>44 Interests per second</b> per attacker, while Interest Flooding stays detectable down to about <b>1.8</b>. The floors hold across all three topologies, including ones the model never trained on. Cache Pollution is volumetric, so it has to shout to be seen; Interest Flooding looks different, not just louder.",
+      },
+      {
+        fig: "mechanism.webp",
+        light: true,
+        alt: "Detection rate against attacker volume as a multiple of legitimate traffic",
+        caption: "Interest Flooding is caught at roughly normal volume; Cache Pollution needs about ten times it.",
+      },
+      {
+        p: "An attacker who knows this floor can stay below it, so we report the floor alongside peak accuracy. The paper is under revision for a journal.",
+      },
+    ],
+  },
 
   /* ------------------------------------------------ builds */
-  {
-    slug: "english-nepali-translation",
-    group: "builds",
-    title: "English-Nepali Neural Machine Translation",
-    kicker: "transformer from scratch",
-    year: "2026",
-    summary:
-      "A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200.",
-    stats: [
-      ["13.8", "BLEU on FLORES-200"],
-      ["41.2", "ChrF, the fairer score for Nepali"],
-      ["12x", "faster epochs after fixing the data pipeline"],
-    ],
-    facts: [
-      ["role", "solo"],
-      ["timeline", "2025 - 2026"],
-      ["data", "NLLB English-Nepali, filtered to the best 1M pairs"],
-      ["stack", "PyTorch, SentencePiece, Gradio, Hugging Face Spaces"],
-    ],
-    links: [
-      { label: "live demo", href: "https://huggingface.co/spaces/ankitpokhrel/english-to-nepali", kind: "live" },
-      { label: "source", href: "https://github.com/ankitpokhrel08/transformer_implementation", kind: "src" },
-    ],
-    hero: {
-      img: "demo.webp",
-      light: true,
-      alt: "The translator on Hugging Face Spaces translating an English sentence into Nepali",
-      caption:
-        "The live demo on Hugging Face Spaces. It sleeps when idle and takes about a minute to start.",
-    },
-    body: [
-      { h: "Why build it from scratch" },
-      {
-        p: "I wanted to understand Transformers by building one with no translation library doing the hard parts: multi-head self and cross attention, sinusoidal positional encodings, the warmup learning-rate schedule, label smoothing. All of it is written by hand in PyTorch.",
-      },
-      { h: "First version: Sanskrit to English" },
-      {
-        p: "The first version translated Sanskrit to English, character by character. Ten epochs took about 18 hours on my M2 Air and produced phonetic mush. Around 80% of the attention compute was being spent on padding.",
-      },
-      {
-        p: "Switching to BPE tokens and length-bucketed batches made epochs <b>about 12x faster</b> and the English fluent, but the scores stayed in single digits. The model wasn't the problem. The corpus was 73k pairs of epic verse with loose, literary translations. In low-resource translation the data is the model, so I moved to a language pair with about 20 times more data and a standard benchmark.",
-      },
-      { h: "What I built" },
-      {
-        list: [
-          "An encoder-decoder Transformer: 4 + 4 layers, d_model 384, 8 heads, <b>35.0M parameters</b>.",
-          "SentencePiece BPE with 16k pieces per language and byte fallback, so no word is ever unknown.",
-          "Data: NLLB's 19.6M mined English-Nepali pairs, cleaned and cut to the top 1M by LASER score.",
-          "Training: 6 epochs on an Apple M2 Air, about 2 hours each. Dev loss fell from 9.69 to about 4.55 with no overfitting.",
-          "Shipped as a Gradio app on Hugging Face Spaces.",
-        ],
-      },
-      { h: "Results" },
-      {
-        p: "On FLORES-200 devtest (1,012 unseen sentences, greedy decoding): <b>BLEU 13.78, ChrF 41.22</b>. ChrF is the fairer judge here, because Nepali's rich inflection makes BLEU's exact-word matching read low. Its best translations are near-human:",
-      },
-      {
-        code: "EN  : In remote locations, without cell phone coverage, a satellite phone may be your only option.\nREF : दुर्गम स्थानहरूमा, सेल फोनको कभरेज बिना, उपग्रह फोन तपाईंको एक मात्र विकल्प हुन सक्छ।\nHYP : रिमोट स्थानहरूमा, सेल फोन कभरेज बिना, एक उपग्रह फोन तपाईंको मात्र विकल्प हुन सक्छ।\n      BLEU 55.7 · ChrF 77.9",
-      },
-      {
-        fig: "bleu-by-length.webp",
-        light: true,
-        alt: "Bar chart of sentence BLEU by source length bucket",
-        caption: "Sentence BLEU by source length: steady for everyday sentences, weaker on very short and very long ones.",
-      },
-      {
-        p: "It still drops rare compound terms and borrows English loanwords like रिमोट where a native word exists. Beam search and more epochs would close part of that gap.",
-      },
-    ],
-  },
-  {
-    slug: "nanosql",
-    group: "builds",
-    title: "nanoSQL: A Text-to-SQL Language Model Built from Scratch",
-    kicker: "language models · live demo",
-    year: "2026",
-    summary:
-      "Ask a database a question in plain English and get back SQL that runs. I built it one research paper at a time: first from scratch to learn how language models work, then on pretrained models to make it good enough to use. It ends at 69% on databases it has never seen, with a public demo.",
-    stats: [
-      ["28% → 90%", "on my own hand-written questions"],
-      ["69%", "on Spider's test databases it never saw"],
-      ["98.6%", "valid SQL from my 11.5M from-scratch model"],
-    ],
-    facts: [
-      ["role", "solo"],
-      ["timeline", "Dec 2026"],
-      ["compute", "free Kaggle T4 GPUs"],
-      ["stack", "PyTorch, Qwen2.5-Coder + LoRA, GRPO, llama.cpp, Streamlit, 280 tests"],
-    ],
-    links: [
-      { label: "live demo", href: "https://nanosql.streamlit.app/", kind: "live" },
-      { label: "model", href: "https://huggingface.co/ankitpokhrel/nanoSQL-Coder-1.5B-RL", kind: "live" },
-      { label: "source", href: "https://github.com/ankitpokhrel08/nanoSQL", kind: "src" },
-      { label: "article", href: "https://medium.com/@pokhrelankit/learning-llms-by-rebuilding-them-project-nanosql-3e498fa4baec", kind: "post" },
-    ],
-    hero: {
-      img: "progress.webp",
-      light: true,
-      alt: "Line chart of accuracy across milestones: hand-written questions from 28% at M3 to 90% at M6 and 85% at M7; unseen Spider databases from 48.5% at M5 to 67.9% at M7",
-      caption:
-        "What each milestone was worth. The database is the referee: an answer counts only if it returns the same rows as the reference query.",
-    },
-    body: [
-      { h: "Why this project" },
-      {
-        p: "I wanted to understand the road from the 2017 Transformer to today's models, and reading papers alone wasn't getting me there. So I picked one task that is easy to check, writing SQL, and made every paper change something in the code and be measured against the milestone before it.",
-      },
-      { h: "Part 1: from scratch, to learn" },
-      {
-        list: [
-          "<b>M1, GPT-2 from scratch:</b> a byte-level BPE tokenizer and an 11.5M decoder, both written by hand, trained on 180k SQL queries for a toy shop database. <b>98.6%</b> of the queries it writes run.",
-          "<b>M1.5, what GPT-3 added:</b> in-context learning. Rebuilding 30% of the data as small documents of related queries made copying from a prompt example jump from <b>13% to 99.6%</b>, with no change to the model.",
-          "<b>M2, GPT-2 to nanoLLaMA:</b> RMSNorm, SwiGLU, RoPE, grouped-query attention and a KV cache, each a flag on the same model: same loss about 300 steps sooner, a 3x smaller cache.",
-          "<b>M3, the first question:</b> 97% on questions worded like its training templates, but only <b>28%</b> on 100 I wrote myself. It had learned which sentence shape maps to which query, not what the words meant.",
-          "<b>M3.5 and M4, finding the bottleneck:</b> Qwen 0.5B fine-tuned on the same data reached 66%, so the missing piece was English. Pretraining my own 27M model on 1B tokens of English moved it to <b>40.5%</b>. The rest of the gap is scale.",
-        ],
-      },
-      {
-        fig: "icl.webp",
-        light: true,
-        alt: "Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines",
-        caption: "M1.5: in-context copying appears from the shape of the training data alone.",
-      },
-      { h: "Part 2: pretrained, to scale" },
-      {
-        list: [
-          "<b>M5, any schema:</b> training on Spider (146 databases, each question with its own schema) taught it to read schemas it has never seen: <b>20% → 48.5%</b> on unseen databases.",
-          "<b>M6, production:</b> code-pretrained Qwen2.5-Coder 1.5B and 3B with LoRA lifted unseen databases to <b>64% and 67%</b> and my hand-written questions to <b>90%</b>. Execution voting (write 9 queries, keep the answer most agree on) adds a few points.",
-          "<b>M7, reinforcement learning:</b> GRPO, rewarded only when a query returns the right rows. On Spider's official test set, never used for any decision, one answer went from <b>64.6% to 69.0%</b> (70.9% with voting). The price: my shop questions dropped from 90% to 85%.",
-        ],
-      },
-      { h: "Safe by design, and live" },
-      {
-        p: "Model output is treated as untrusted, so writes are blocked by the database, not by the prompt: read-only connections, a guard that allows exactly one SELECT, a timeout and a row cap. The public demo runs on Streamlit's free tier (2.7 GB): the model as an 8-bit GGUF file run by llama.cpp, no PyTorch, at almost no cost in accuracy (67.9% → 67.6%).",
-      },
-      {
-        video: "demo.mp4",
-        poster: "demo-poster.webp",
-        caption: "The live demo: plain English in, SQL out, and DROP or DELETE refused by the database.",
-      },
-      {
-        p: "The whole story, with what each paper was actually worth, is in my article <a href=\"https://medium.com/@pokhrelankit/learning-llms-by-rebuilding-them-project-nanosql-3e498fa4baec\" target=\"_blank\" rel=\"noopener\">Learning LLMs by rebuilding them</a>.",
-      },
-    ],
-  },
   {
     slug: "kurakani",
     group: "builds",
@@ -554,6 +409,81 @@ const CASE_STUDIES = [
     ],
   },
   {
+    slug: "nanosql",
+    group: "builds",
+    title: "nanoSQL: A Text-to-SQL Language Model Built from Scratch",
+    kicker: "language models · live demo",
+    year: "2026",
+    summary:
+      "Ask a database a question in plain English and get back SQL that runs. I built it one research paper at a time: first from scratch to learn how language models work, then on pretrained models to make it good enough to use. It ends at 69% on databases it has never seen, with a public demo.",
+    stats: [
+      ["28% → 90%", "on my own hand-written questions"],
+      ["69%", "on Spider's test databases it never saw"],
+      ["98.6%", "valid SQL from my 11.5M from-scratch model"],
+    ],
+    facts: [
+      ["role", "solo"],
+      ["timeline", "Dec 2026"],
+      ["compute", "free Kaggle T4 GPUs"],
+      ["stack", "PyTorch, Qwen2.5-Coder + LoRA, GRPO, llama.cpp, Streamlit, 280 tests"],
+    ],
+    links: [
+      { label: "live demo", href: "https://nanosql.streamlit.app/", kind: "live" },
+      { label: "model", href: "https://huggingface.co/ankitpokhrel/nanoSQL-Coder-1.5B-RL", kind: "live" },
+      { label: "source", href: "https://github.com/ankitpokhrel08/nanoSQL", kind: "src" },
+      { label: "article", href: "https://medium.com/@pokhrelankit/learning-llms-by-rebuilding-them-project-nanosql-3e498fa4baec", kind: "post" },
+    ],
+    hero: {
+      img: "progress.webp",
+      light: true,
+      alt: "Line chart of accuracy across milestones: hand-written questions from 28% at M3 to 90% at M6 and 85% at M7; unseen Spider databases from 48.5% at M5 to 67.9% at M7",
+      caption:
+        "What each milestone was worth. The database is the referee: an answer counts only if it returns the same rows as the reference query.",
+    },
+    body: [
+      { h: "Why this project" },
+      {
+        p: "I wanted to understand the road from the 2017 Transformer to today's models, and reading papers alone wasn't getting me there. So I picked one task that is easy to check, writing SQL, and made every paper change something in the code and be measured against the milestone before it.",
+      },
+      { h: "Part 1: from scratch, to learn" },
+      {
+        list: [
+          "<b>M1, GPT-2 from scratch:</b> a byte-level BPE tokenizer and an 11.5M decoder, both written by hand, trained on 180k SQL queries for a toy shop database. <b>98.6%</b> of the queries it writes run.",
+          "<b>M1.5, what GPT-3 added:</b> in-context learning. Rebuilding 30% of the data as small documents of related queries made copying from a prompt example jump from <b>13% to 99.6%</b>, with no change to the model.",
+          "<b>M2, GPT-2 to nanoLLaMA:</b> RMSNorm, SwiGLU, RoPE, grouped-query attention and a KV cache, each a flag on the same model: same loss about 300 steps sooner, a 3x smaller cache.",
+          "<b>M3, the first question:</b> 97% on questions worded like its training templates, but only <b>28%</b> on 100 I wrote myself. It had learned which sentence shape maps to which query, not what the words meant.",
+          "<b>M3.5 and M4, finding the bottleneck:</b> Qwen 0.5B fine-tuned on the same data reached 66%, so the missing piece was English. Pretraining my own 27M model on 1B tokens of English moved it to <b>40.5%</b>. The rest of the gap is scale.",
+        ],
+      },
+      {
+        fig: "icl.webp",
+        light: true,
+        alt: "Two charts of in-context copying: flat near 12% when examples are split by end-of-text tokens, jumping to 99% with one example when they are split by newlines",
+        caption: "M1.5: in-context copying appears from the shape of the training data alone.",
+      },
+      { h: "Part 2: pretrained, to scale" },
+      {
+        list: [
+          "<b>M5, any schema:</b> training on Spider (146 databases, each question with its own schema) taught it to read schemas it has never seen: <b>20% → 48.5%</b> on unseen databases.",
+          "<b>M6, production:</b> code-pretrained Qwen2.5-Coder 1.5B and 3B with LoRA lifted unseen databases to <b>64% and 67%</b> and my hand-written questions to <b>90%</b>. Execution voting (write 9 queries, keep the answer most agree on) adds a few points.",
+          "<b>M7, reinforcement learning:</b> GRPO, rewarded only when a query returns the right rows. On Spider's official test set, never used for any decision, one answer went from <b>64.6% to 69.0%</b> (70.9% with voting). The price: my shop questions dropped from 90% to 85%.",
+        ],
+      },
+      { h: "Safe by design, and live" },
+      {
+        p: "Model output is treated as untrusted, so writes are blocked by the database, not by the prompt: read-only connections, a guard that allows exactly one SELECT, a timeout and a row cap. The public demo runs on Streamlit's free tier (2.7 GB): the model as an 8-bit GGUF file run by llama.cpp, no PyTorch, at almost no cost in accuracy (67.9% → 67.6%).",
+      },
+      {
+        video: "demo.mp4",
+        poster: "demo-poster.webp",
+        caption: "The live demo: plain English in, SQL out, and DROP or DELETE refused by the database.",
+      },
+      {
+        p: "The whole story, with what each paper was actually worth, is in my article <a href=\"https://medium.com/@pokhrelankit/learning-llms-by-rebuilding-them-project-nanosql-3e498fa4baec\" target=\"_blank\" rel=\"noopener\">Learning LLMs by rebuilding them</a>.",
+      },
+    ],
+  },
+  {
     slug: "aakha",
     group: "builds",
     title: "Aakha: Real-Time Navigation Assistance for Blind and Low-Vision Users",
@@ -604,6 +534,76 @@ const CASE_STUDIES = [
       { h: "Using it without sight" },
       {
         p: "The whole phone screen is one button: tap to start or pause, hold to speak. There are no menus to find. Critical cues jump the queue but never cut off a sentence already playing, which can delay them a second or two, so every cue is kept short.",
+      },
+    ],
+  },
+  {
+    slug: "english-nepali-translation",
+    group: "builds",
+    title: "English-Nepali Neural Machine Translation",
+    kicker: "transformer from scratch",
+    year: "2026",
+    summary:
+      "A 35M-parameter encoder-decoder Transformer written from scratch in PyTorch and trained on 1M NLLB sentence pairs on a MacBook Air. It scores 13.8 BLEU and 41.2 ChrF on FLORES-200.",
+    stats: [
+      ["13.8", "BLEU on FLORES-200"],
+      ["41.2", "ChrF, the fairer score for Nepali"],
+      ["12x", "faster epochs after fixing the data pipeline"],
+    ],
+    facts: [
+      ["role", "solo"],
+      ["timeline", "2025 - 2026"],
+      ["data", "NLLB English-Nepali, filtered to the best 1M pairs"],
+      ["stack", "PyTorch, SentencePiece, Gradio, Hugging Face Spaces"],
+    ],
+    links: [
+      { label: "live demo", href: "https://huggingface.co/spaces/ankitpokhrel/english-to-nepali", kind: "live" },
+      { label: "source", href: "https://github.com/ankitpokhrel08/transformer_implementation", kind: "src" },
+    ],
+    hero: {
+      img: "demo.webp",
+      light: true,
+      alt: "The translator on Hugging Face Spaces translating an English sentence into Nepali",
+      caption:
+        "The live demo on Hugging Face Spaces. It sleeps when idle and takes about a minute to start.",
+    },
+    body: [
+      { h: "Why build it from scratch" },
+      {
+        p: "I wanted to understand Transformers by building one with no translation library doing the hard parts: multi-head self and cross attention, sinusoidal positional encodings, the warmup learning-rate schedule, label smoothing. All of it is written by hand in PyTorch.",
+      },
+      { h: "First version: Sanskrit to English" },
+      {
+        p: "The first version translated Sanskrit to English, character by character. Ten epochs took about 18 hours on my M2 Air and produced phonetic mush. Around 80% of the attention compute was being spent on padding.",
+      },
+      {
+        p: "Switching to BPE tokens and length-bucketed batches made epochs <b>about 12x faster</b> and the English fluent, but the scores stayed in single digits. The model wasn't the problem. The corpus was 73k pairs of epic verse with loose, literary translations. In low-resource translation the data is the model, so I moved to a language pair with about 20 times more data and a standard benchmark.",
+      },
+      { h: "What I built" },
+      {
+        list: [
+          "An encoder-decoder Transformer: 4 + 4 layers, d_model 384, 8 heads, <b>35.0M parameters</b>.",
+          "SentencePiece BPE with 16k pieces per language and byte fallback, so no word is ever unknown.",
+          "Data: NLLB's 19.6M mined English-Nepali pairs, cleaned and cut to the top 1M by LASER score.",
+          "Training: 6 epochs on an Apple M2 Air, about 2 hours each. Dev loss fell from 9.69 to about 4.55 with no overfitting.",
+          "Shipped as a Gradio app on Hugging Face Spaces.",
+        ],
+      },
+      { h: "Results" },
+      {
+        p: "On FLORES-200 devtest (1,012 unseen sentences, greedy decoding): <b>BLEU 13.78, ChrF 41.22</b>. ChrF is the fairer judge here, because Nepali's rich inflection makes BLEU's exact-word matching read low. Its best translations are near-human:",
+      },
+      {
+        code: "EN  : In remote locations, without cell phone coverage, a satellite phone may be your only option.\nREF : दुर्गम स्थानहरूमा, सेल फोनको कभरेज बिना, उपग्रह फोन तपाईंको एक मात्र विकल्प हुन सक्छ।\nHYP : रिमोट स्थानहरूमा, सेल फोन कभरेज बिना, एक उपग्रह फोन तपाईंको मात्र विकल्प हुन सक्छ।\n      BLEU 55.7 · ChrF 77.9",
+      },
+      {
+        fig: "bleu-by-length.webp",
+        light: true,
+        alt: "Bar chart of sentence BLEU by source length bucket",
+        caption: "Sentence BLEU by source length: steady for everyday sentences, weaker on very short and very long ones.",
+      },
+      {
+        p: "It still drops rare compound terms and borrows English loanwords like रिमोट where a native word exists. Beam search and more epochs would close part of that gap.",
       },
     ],
   },
@@ -851,7 +851,7 @@ const ARCHIVE = [
 ];
 
 /* Which case studies appear on the home page, in order. */
-const HOME_FEATURED = ["kurakani", "nanosql", "ndn-anomaly-detection", "midas", "spyder"];
+const HOME_FEATURED = ["kurakani", "spyder", "nanosql", "aakha", "midas", "padel"];
 
 /* Writing on Medium: the writing page lists all, home shows the latest three. img lives in assets/writing/; file = name in the terminal's writing/ folder. Newest first. */
 const WRITING = [
