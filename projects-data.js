@@ -851,7 +851,7 @@ const ARCHIVE = [
 ];
 
 /* Which case studies appear on the home page, in order. */
-const HOME_FEATURED = ["kurakani", "spyder", "nanosql", "aakha", "midas", "padel"];
+const HOME_FEATURED = ["kurakani", "spyder", "nanosql", "aakha", "midas", "padel", "ndn-anomaly-detection"];
 
 /* Writing on Medium: the writing page lists all, home shows the latest three. img lives in assets/writing/; file = name in the terminal's writing/ folder. Newest first. */
 const WRITING = [
